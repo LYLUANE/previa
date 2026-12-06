@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prévia · Carteiras recomendadas e independência financeira</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Fraunces:wght@600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#f4f1ea;color:#1d2b24}
+.top{background:#0f3d2e;color:#f4f1ea;padding:28px 20px}.top .in,.wrap{max-width:1100px;margin:0 auto}
+.top small{letter-spacing:.14em;text-transform:uppercase;color:#a7d3b9;font-size:12px}.top h1{font-family:Fraunces,serif;font-size:clamp(26px,4vw,40px);margin:6px 0}
+.tabs{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}.tabs button{border:1px solid #2f6b55;background:transparent;color:#f4f1ea;padding:9px 16px;border-radius:99px;font:600 14px Inter;cursor:pointer}
+.tabs button.on{background:#c9a24a;border-color:#c9a24a;color:#0f3d2e}
+.wrap{padding:24px 20px 50px}.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 1px 0 #e3ddcf}.card small{color:#6b7a72}.card strong{display:block;font-size:26px;margin-top:4px}
+.up{color:#1e8a5a}.row{display:grid;grid-template-columns:1fr 1.3fr;gap:14px;margin-top:14px}
+h2{font-size:16px;margin:0 0 14px}
+.donut{width:190px;height:190px;border-radius:50%;margin:6px auto;position:relative}.donut:after{content:"";position:absolute;inset:38px;background:#fff;border-radius:50%}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:13px;margin-top:12px}.leg span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:var(--c)}
+.bars{display:flex;align-items:flex-end;gap:10px;height:190px;padding-top:10px;border-bottom:1px solid #e3ddcf}
+.bars div{flex:1;display:flex;gap:3px;align-items:flex-end;height:100%}.bars i{flex:1;border-radius:6px 6px 0 0;background:#0f3d2e}.bars i+i{background:#c9a24a}
+.mes{display:flex;gap:10px;font-size:11px;color:#6b7a72;margin-top:6px}.mes span{flex:1;text-align:center}
+.sim{display:grid;grid-template-columns:repeat(3,1fr) 1.3fr;gap:12px;align-items:end;margin-top:14px}
+label{font-size:12px;color:#6b7a72;display:block}input{width:100%;padding:10px;border:1px solid #d9d2c1;border-radius:10px;font:600 16px Inter;margin-top:4px}
+.res{background:#0f3d2e;color:#f4f1ea;border-radius:14px;padding:14px}.res strong{font-size:24px;display:block;color:#c9a24a}
+footer{color:#8a958f;font-size:12px;margin-top:26px}
+@media(max-width:800px){.kpis{grid-template-columns:1fr 1fr}.row,.sim{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><div class="in"><small>Prévia · painel consultivo</small><h1>Carteiras Recomendadas</h1><div style="color:#cfe3d7">Rentabilidade de 100% dos ativos x CDI, alocação por classe e plano de independência financeira</div>
+<div class="tabs"><button class="on" data-p="0">Conservador</button><button data-p="1">Moderado</button><button data-p="2">Arrojado</button></div></div></div>
+<div class="wrap">
+<div class="kpis"><div class="card"><small>Rentabilidade 12 meses</small><strong class="up" id="k1">—</strong></div><div class="card"><small>% do CDI</small><strong id="k2">—</strong></div><div class="card"><small>Ativos contabilizados</small><strong id="k3">—</strong></div><div class="card"><small>Volatilidade</small><strong id="k4">—</strong></div></div>
+<div class="row"><div class="card"><h2>Alocação por classe</h2><div class="donut" id="dn"></div><div class="leg" id="lg"></div></div>
+<div class="card"><h2>Carteira x CDI (acumulado no mês, %)</h2><div class="bars" id="br"></div><div class="mes" id="ms"></div><div style="font-size:12px;margin-top:8px"><b style="color:#0f3d2e">■</b> Carteira &nbsp; <b style="color:#c9a24a">■</b> CDI</div></div></div>
+<div class="card" style="margin-top:14px"><h2>Simulador de independência financeira (previdência + investimentos)</h2>
+<div class="sim"><div><label>Aporte mensal (R$)<input id="ap" type="number" value="1500"></label></div><div><label>Retorno real ao ano (%)<input id="tx" type="number" value="5" step=".5"></label></div><div><label>Anos até a meta<input id="an" type="number" value="20"></label></div>
+<div class="res"><small>Patrimônio estimado</small><strong id="pt">—</strong><small id="rd"></small></div></div></div>
+<footer>Prévia com valores de exemplo, não é recomendação de investimento · layout para a planilha final em Excel</footer></div>
+<script>
+const P=[{k:["11,2%","104%","100% (18/18)","Baixa"],a:[["Renda fixa pós",55,"#0f3d2e"],["Inflação",25,"#2f6b55"],["Previdência",15,"#c9a24a"],["Multimercado",5,"#9bb8a8"]],c:[.9,.95,1,.92,.97,1.02]},
+{k:["13,4%","124%","100% (22/22)","Média"],a:[["Renda fixa pós",35,"#0f3d2e"],["Inflação",25,"#2f6b55"],["Previdência",20,"#c9a24a"],["Ações/FII",20,"#9bb8a8"]],c:[1.1,.8,1.3,1.05,1.2,1.15]},
+{k:["15,9%","147%","100% (26/26)","Alta"],a:[["Renda fixa pós",15,"#0f3d2e"],["Inflação",20,"#2f6b55"],["Previdência",20,"#c9a24a"],["Ações/FII",45,"#9bb8a8"]],c:[1.6,.4,1.9,.7,1.7,1.4]}];
+const cdi=[.9,.88,.92,.9,.91,.93],M=["Jun","Jul","Ago","Set","Out","Nov"];
+function show(i){const p=P[i];["k1","k2","k3","k4"].forEach((id,j)=>document.getElementById(id).textContent=p.k[j]);
+let s=0;document.getElementById("dn").style.background="conic-gradient("+p.a.map(x=>{const r=x[2]+" "+s+"% "+(s+x[1])+"%";s+=x[1];return r}).join(",")+")";
+document.getElementById("lg").innerHTML=p.a.map(x=>`<span style="--c:${x[2]}">${x[0]} ${x[1]}%</span>`).join("");
+document.getElementById("br").innerHTML=p.c.map((v,j)=>`<div><i style="height:${v/2*100}%"></i><i style="height:${cdi[j]/2*100}%"></i></div>`).join("");
+document.getElementById("ms").innerHTML=M.map(m=>`<span>${m}</span>`).join("");
+document.querySelectorAll(".tabs button").forEach((b,j)=>b.classList.toggle("on",j==i))}
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>show(+b.dataset.p));
+function sim(){const ap=+ap_.value,r=Math.pow(1+ +tx_.value/100,1/12)-1,n=+an_.value*12;const v=r?ap*((Math.pow(1+r,n)-1)/r):ap*n;
+pt.textContent=v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0});rd.textContent="Renda mensal possível (4% a.a.): "+(v*.04/12).toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits:0})}
+const ap_=document.getElementById("ap"),tx_=document.getElementById("tx"),an_=document.getElementById("an");[ap_,tx_,an_].forEach(e=>e.oninput=sim);show(1);sim();
+</script></body></html>

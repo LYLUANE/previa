@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prévia · Auditoria Supabase multi-tenant</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}h1{overflow-wrap:anywhere}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0b1020;color:#e6e9f2}
+.wrap{max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+header{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1px solid #222a44;padding-bottom:20px}
+h1{font-size:clamp(26px,4vw,40px);margin:6px 0 0;letter-spacing:-.02em}.tag{color:#3ecf8e;font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.sub{color:#9aa3c0;margin-top:6px}
+.score{display:flex;align-items:center;gap:14px}.ring{width:92px;height:92px;border-radius:50%;background:conic-gradient(#f5b83d 0 62%,#222a44 62%);display:grid;place-items:center}
+.ring b{width:72px;height:72px;border-radius:50%;background:#0b1020;display:grid;place-items:center;font-size:24px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0}
+.k{background:#121a33;border:1px solid #222a44;border-radius:14px;padding:16px}.k small{color:#9aa3c0}.k strong{display:block;font-size:28px;margin-top:4px}
+.crit{color:#ff6b6b}.alto{color:#f5b83d}.med{color:#7aa2ff}.ok{color:#3ecf8e}
+h2{font-size:20px;margin:34px 0 12px}
+table{width:100%;border-collapse:collapse;background:#121a33;border-radius:14px;overflow:hidden;font-size:14px}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid #222a44;vertical-align:top}th{color:#9aa3c0;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.pill{display:inline-block;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#222a44}
+code,pre{font-family:"JetBrains Mono",monospace}pre{background:#060912;border:1px solid #222a44;border-radius:14px;padding:18px;overflow:auto;font-size:13px;line-height:1.6;color:#c9d1ec}
+.cm{color:#5c6b94}.kw{color:#3ecf8e}.st{color:#f5b83d}
+.tenant{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;align-items:center;text-align:center;font-size:13px}
+.tenant div{background:#121a33;border:1px solid #2c3760;border-radius:10px;padding:12px 6px}.tenant i{color:#3ecf8e;font-style:normal}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.steps div{background:#121a33;border:1px solid #222a44;border-radius:14px;padding:16px}.steps b{color:#3ecf8e}
+footer{margin-top:40px;color:#5c6b94;font-size:12px}
+@media(max-width:760px){.wrap{max-width:100vw}pre{font-size:11px}.grid,.steps{grid-template-columns:1fr 1fr}.tenant{grid-template-columns:1fr}.tenant i{transform:rotate(90deg)}table{font-size:13px}th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body><div class="wrap">
+<header><div><div class="tag">Prévia do relatório · Auditoria de banco</div><h1>Plataforma White Label · Supabase</h1><div class="sub">Modelo do relatório que você recebe: multi-tenant, RLS, segurança e performance</div></div>
+<div class="score"><div class="ring"><b>62</b></div><div><small style="color:#9aa3c0">Nota de prontidão<br>para produção (exemplo)</small></div></div></header>
+<div class="grid"><div class="k"><small>Críticos</small><strong class="crit">3</strong></div><div class="k"><small>Altos</small><strong class="alto">5</strong></div><div class="k"><small>Médios</small><strong class="med">8</strong></div><div class="k"><small>Tabelas com RLS ok</small><strong class="ok">14/19</strong></div></div>
+<h2>Isolamento entre clientes (tenant → marca → empresa → filial)</h2>
+<div class="tenant"><div>tenants</div><i>→</i><div>brands</div><i>→</i><div>companies (CNPJ) → branches</div></div>
+<h2>Achados (exemplos do que a revisão aponta)</h2>
+<table><tr><th>Nível</th><th>Achado</th><th>Risco</th><th>Correção</th></tr>
+<tr><td><span class="pill crit">Crítico</span></td><td>Tabela <code>orders</code> sem RLS habilitado</td><td>Um cliente lê pedidos de outro pela API pública</td><td>Habilitar RLS + política por <code>tenant_id</code></td></tr>
+<tr><td><span class="pill crit">Crítico</span></td><td>Política usa <code>tenant_id</code> enviado pelo app</td><td>Usuário troca o ID e acessa outro tenant</td><td>Ler o tenant do JWT (<code>auth.jwt()</code>)</td></tr>
+<tr><td><span class="pill crit">Crítico</span></td><td>Função <code>SECURITY DEFINER</code> sem <code>search_path</code></td><td>Escalonamento de privilégio</td><td>Fixar <code>search_path</code> e revogar EXECUTE público</td></tr>
+<tr><td><span class="pill alto">Alto</span></td><td>Bucket de Storage público para notas e contratos</td><td>Arquivo acessível por link</td><td>Bucket privado + URL assinada</td></tr>
+<tr><td><span class="pill alto">Alto</span></td><td>Sem índice em <code>(tenant_id, created_at)</code></td><td>Lentidão com muitos clientes</td><td>Índice composto e revisão de queries</td></tr>
+<tr><td><span class="pill med">Médio</span></td><td>Chaves estrangeiras sem <code>ON DELETE</code> definido</td><td>Registros órfãos</td><td>Definir cascata ou restrição</td></tr></table>
+<h2>Exemplo de correção entregue</h2>
+<pre><span class="cm">-- Isolamento por tenant lido do token, nunca do app</span>
+<span class="kw">alter table</span> public.orders <span class="kw">enable row level security</span>;
+
+<span class="kw">create policy</span> <span class="st">"tenant_isolado"</span> <span class="kw">on</span> public.orders
+  <span class="kw">for all using</span> (tenant_id = (auth.jwt() -&gt;&gt; <span class="st">'tenant_id'</span>)::uuid)
+  <span class="kw">with check</span> (tenant_id = (auth.jwt() -&gt;&gt; <span class="st">'tenant_id'</span>)::uuid);</pre>
+<h2>Como funciona</h2>
+<div class="steps"><div><b>1.</b> Leio o schema, as políticas e a documentação</div><div><b>2.</b> Testo o acesso entre tenants com usuários de teste</div><div><b>3.</b> Entrego relatório + scripts SQL de correção</div></div>
+<footer>Prévia com dados de exemplo · marca fictícia</footer></div></body></html>

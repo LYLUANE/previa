@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Prévia · Middleware ERP ↔ E-commerce</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}body{margin:0;font-family:Inter,system-ui,sans-serif;background:#0d1117;color:#e6edf3}
+.app{display:grid;grid-template-columns:210px 1fr;min-height:100vh}
+nav{background:#010409;border-right:1px solid #21262d;padding:20px 14px}nav .logo{font-weight:800;font-size:17px;margin-bottom:22px}nav .logo span{color:#3fb950}
+nav a{display:block;padding:9px 10px;border-radius:8px;color:#8b949e;text-decoration:none;font-size:14px;margin-bottom:2px;cursor:pointer}nav a.on,nav a:hover{background:#161b22;color:#e6edf3}
+main{padding:24px 26px 50px;min-width:0}h1{font-size:22px;margin:0 0 4px}.sub{color:#8b949e;font-size:14px;margin-bottom:20px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.k{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:14px}.k small{color:#8b949e;font-size:12px}.k strong{display:block;font-size:24px;margin-top:4px}
+.ok{color:#3fb950}.warn{color:#d29922}.err{color:#f85149}.blue{color:#58a6ff}
+h2{font-size:16px;margin:26px 0 10px}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#161b22;border:1px solid #21262d;border-radius:12px;padding:18px}
+.node{background:#0d1117;border:1px solid #30363d;border-radius:10px;padding:10px 14px;font-size:13px;text-align:center;min-width:120px}.node b{display:block;font-size:14px}.node small{color:#8b949e}
+.arrow{color:#3fb950;font-size:20px;position:relative}.arrow i{position:absolute;inset:0;animation:p 1.6s linear infinite;opacity:.6}
+@keyframes p{0%{transform:translateX(-8px);opacity:0}50%{opacity:1}100%{transform:translateX(8px);opacity:0}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:#161b22;border:1px solid #21262d;border-radius:12px;padding:14px;overflow:hidden}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #21262d;font-size:13px;gap:10px}.row:last-child{border:0}
+.pill{font-size:11px;padding:3px 8px;border-radius:99px;font-weight:600;white-space:nowrap}.p-ok{background:#12361f;color:#3fb950}.p-err{background:#3d1214;color:#f85149}.p-run{background:#0c2d6b;color:#58a6ff}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;color:#8b949e}
+button.rep{background:#238636;color:#fff;border:0;border-radius:6px;padding:5px 10px;font:600 12px Inter;cursor:pointer}
+.bar{height:6px;background:#21262d;border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:#3fb950;transition:width .6s}
+footer{margin-top:30px;font-size:12px;color:#6e7681}
+@media(max-width:800px){.app{grid-template-columns:1fr}nav{display:flex;gap:6px;overflow-x:auto;padding:10px}nav .logo{display:none}.grid{grid-template-columns:repeat(2,1fr)}.cols{grid-template-columns:1fr}}
+</style></head><body><div class="app">
+<nav><div class="logo">Ponte<span>Sync</span></div><a class="on">Dashboard</a><a>Produtos</a><a>Pedidos</a><a>Faturamento</a><a>Logs de erros</a><a>Rotinas</a><a>Conexões</a><a>Usuários</a></nav>
+<main>
+<h1>Dashboard da integração</h1><div class="sub">ERP local ↔ Loja virtual · sincronização incremental por data de alteração</div>
+<div class="grid"><div class="k"><small>Produtos sincronizados</small><strong class="ok" id="kp">4.812</strong></div><div class="k"><small>Pedidos importados hoje</small><strong class="blue" id="ko">137</strong></div><div class="k"><small>Na fila</small><strong class="warn" id="kq">6</strong></div><div class="k"><small>Erros a reprocessar</small><strong class="err" id="ke">2</strong></div></div>
+<h2>Arquitetura</h2>
+<div class="flow"><div class="node"><b>ERP no servidor local</b><small>API x-api-key</small></div><div class="arrow">➜<i>➜</i></div>
+<div class="node"><b>Agente local</b><small>só conexão de saída HTTPS<br>sem abrir portas</small></div><div class="arrow">➜<i>➜</i></div>
+<div class="node"><b>Supabase</b><small>Postgres · fila · Edge Functions</small></div><div class="arrow">⇄<i>⇄</i></div>
+<div class="node"><b>Loja virtual</b><small>API REST + webhooks</small></div></div>
+<div class="cols" style="margin-top:14px">
+<div class="card"><b style="font-size:14px">Rotinas de sincronização</b>
+<div class="row"><span>Estoque ERP ➜ Loja</span><span class="mono">a cada 5 min</span><span class="pill p-ok">ok</span></div>
+<div class="row"><span>Preços e promoções</span><span class="mono">a cada 15 min</span><span class="pill p-ok">ok</span></div>
+<div class="row"><span>Produtos, variações e SKUs</span><span class="mono">a cada 1 h</span><span class="pill p-run" id="run">rodando</span></div>
+<div class="row"><span>Pedidos Loja ➜ ERP</span><span class="mono">webhook + 2 min</span><span class="pill p-ok">ok</span></div>
+<div class="row"><span>NF-e, XML e rastreio ➜ Loja</span><span class="mono">a cada 10 min</span><span class="pill p-ok">ok</span></div>
+<div class="bar"><i id="pb" style="width:35%"></i></div></div>
+<div class="card"><b style="font-size:14px">Logs de erros</b><div id="logs"></div></div>
+</div>
+<h2>Últimos pedidos</h2>
+<div class="card" id="peds"></div>
+<footer>Prévia ilustrativa com dados fictícios · marca fictícia</footer>
+</main></div>
+<script>
+const logs=[["#48213","Pedido sem CPF do cliente","10:42"],["SKU 7781-AZ-M","Variação inexistente no ERP","10:15"]];
+const L=document.getElementById('logs');
+function dl(){L.innerHTML=logs.length?logs.map((l,i)=>`<div class="row"><span><b>${l[0]}</b><br><span class="mono">${l[1]} · ${l[2]}</span></span><button class="rep" onclick="rep(${i})">Reprocessar</button></div>`).join(''):'<div class="row ok">Nenhum erro pendente ✓</div>';document.getElementById('ke').textContent=logs.length}
+function rep(i){logs.splice(i,1);dl()}dl();
+const st=[["Aprovado","p-ok"],["Faturado · NF-e enviada","p-ok"],["Importado no ERP","p-run"],["Em expedição · rastreio","p-ok"]];
+document.getElementById('peds').innerHTML=[48231,48230,48229,48228].map((n,i)=>`<div class="row"><span><b>#${n}</b> <span class="mono">· ${2+i} itens · frete incluso</span></span><span class="pill ${st[i][1]}">${st[i][0]}</span></div>`).join('');
+let w=35,o=137;setInterval(()=>{w=w>=100?10:w+9;document.getElementById('pb').style.width=w+'%';if(Math.random()>.6){o++;document.getElementById('ko').textContent=o}},900);
+</script></body></html>

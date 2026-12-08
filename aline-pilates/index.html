@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7aa98f">
+<title>Aline Guimarães · Fisioterapia e Pilates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#26302b;--ink2:#56605a;--ink3:#97a19b;--line:#e4ebe6;--bg:#f6f8f4;--card:#fff;--sage:#6fa287;--sage-d:#4f8469;--sage-s:#e8f2ec;--lil:#9b87d6;--lil-s:#f0ecfa;--sun:#e9a23b;--sun-s:#fdf2e0;--rose:#e07a8f;--rose-s:#fcebef;
+--grad:linear-gradient(135deg,#6fa287 0%,#8fb8a0 50%,#b7a6e6 100%);--sh:0 1px 2px rgba(38,48,43,.04),0 8px 22px -12px rgba(38,48,43,.18);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo{background:var(--ink);color:#e3ebe6;font-size:11.5px;text-align:center;padding:6px 12px}
+.wrap{max-width:760px;margin:0 auto;padding:0 14px 40px}
+.hero{position:relative;overflow:hidden;background:var(--grad);color:#fff;border-radius:0 0 30px 30px;padding:26px 18px 24px;margin:0 -14px 16px;text-align:center}
+.hero .mk{width:74px;height:74px;border-radius:50%;background:#fff;margin:0 auto 10px;display:grid;place-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+.hero .mk svg{width:48px;height:48px}
+.hero h1{font-size:24px;font-weight:900}.hero p{opacity:.95;font-size:14.5px;max-width:520px;margin:4px auto 0}
+.hero .tag{display:inline-block;margin-top:12px;background:#ffffff30;border:1px solid #ffffff55;border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.circle{position:absolute;border-radius:50%;background:#fff;opacity:.1;animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.15);opacity:.16}}
+.fig{animation:flow 4s ease-in-out infinite;transform-origin:24px 30px}
+@keyframes flow{50%{transform:rotate(-6deg)}}
+nav.tabs{position:sticky;top:0;z-index:20;display:flex;gap:6px;overflow-x:auto;background:rgba(246,248,244,.94);backdrop-filter:blur(8px);padding:10px 0;margin-bottom:6px}
+nav.tabs a{flex:none;text-decoration:none;color:var(--ink2);font-weight:800;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 13px}
+nav.tabs a.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+section{scroll-margin-top:64px;margin-bottom:26px}
+h2{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.lead{color:var(--ink2);font-size:14.5px;margin:3px 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.cap{font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3);margin-bottom:8px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px}
+.c-ok{background:var(--sage-s);color:var(--sage-d)}.c-warn{background:var(--sun-s);color:#94620a}.c-bad{background:var(--rose-s);color:#b8475e}.c-lil{background:var(--lil-s);color:#5f4bab}
+.chk li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.chk li:first-child{border-top:0}
+.chk .i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:900}
+.chk b{display:block}.chk p{font-size:13.5px;color:var(--ink2)}
+.grid2{display:grid;gap:12px}@media(min-width:680px){.grid2{grid-template-columns:1fr 1fr}}
+/* grade de aulas */
+.week{display:grid;grid-template-columns:44px repeat(5,1fr);gap:4px;font-size:12px}
+.week .h{text-align:center;font-weight:800;color:var(--ink3);padding-bottom:2px}
+.week .t{color:var(--ink3);font-weight:800;display:flex;align-items:center}
+.cls{border-radius:10px;padding:5px 4px;text-align:center;border:1px solid transparent;font-weight:800;transition:transform .15s}
+.cls small{display:block;font-weight:700;font-size:10.5px;opacity:.85}
+.cls.full{background:#e8f2ec;color:#356a51;border-color:#bcd8c8}
+.cls.free{background:#fff;border:1.5px dashed #b7cfc1;color:var(--sage-d)}
+.cls.rep{background:var(--lil-s);color:#5f4bab;border-color:#d6ccf3;animation:glow 1.6s ease 3}
+@keyframes glow{50%{box-shadow:0 0 0 4px #9b87d633}}
+.cls:active{transform:scale(.96)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--ink2);margin-top:8px;font-weight:700}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.det{margin-top:10px;display:none}.det.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.al li{list-style:none;display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-top:1px solid #eef3ef;font-size:14px}
+.al li:first-child{border-top:0}.al small{color:var(--ink3);display:block;font-size:12.5px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:var(--sage-d);color:#fff;display:block;width:100%;text-align:center;text-decoration:none}
+.btn.sm{display:inline-block;width:auto;padding:7px 11px;font-size:13px;border-radius:10px}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+/* whatsapp */
+.scen{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.scen button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13px}
+.scen button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wa{border-radius:var(--r);overflow:hidden;background:#efeae2;border:1px solid var(--line)}
+.wa-h{background:#f0f2f5;display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #e3e5e8}
+.wa-h i{width:34px;height:34px;border-radius:50%;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:900;font-style:normal}
+.wa-h b{display:block;font-size:14.5px}.wa-h small{font-size:12px;color:#667781;font-weight:600}
+.wa-b{padding:12px 10px;height:360px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.m{max-width:82%;padding:6px 9px 15px;border-radius:9px;font-size:14px;position:relative;white-space:pre-line;box-shadow:0 1px .5px #0b141a22;line-height:1.38;animation:fade .2s ease;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.m.c{background:#fff;align-self:flex-start}.m.g{background:#d9fdd3;align-self:flex-end}
+.m time{position:absolute;right:7px;bottom:2px;font-size:10.5px;color:#667781}
+.typing{align-self:flex-end;background:#d9fdd3;border-radius:9px;padding:9px 12px;display:flex;gap:3px}.typing.c{align-self:flex-start;background:#fff}
+.typing span{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:dd 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dd{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.note{font-size:13.5px;color:var(--ink2);background:var(--sage-s);border-radius:14px;padding:10px 12px;margin-top:10px;font-weight:600;display:none}.note.on{display:block}
+/* mensalidades */
+.pay li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #eef3ef;font-size:14px}
+.pay li:first-child{border-top:0}.pay small{display:block;color:var(--ink3);font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:20px;font-weight:900}.kpi small{font-size:11.5px;color:var(--ink3);font-weight:700}
+/* planos */
+.plans{display:grid;gap:12px}@media(min-width:720px){.plans{grid-template-columns:repeat(3,1fr)}}
+.plan{background:#fff;border:2px solid var(--line);border-radius:20px;padding:15px;box-shadow:var(--sh);transition:transform .2s,border-color .2s;position:relative;text-align:left;width:100%}
+.plan:hover,.plan.on{transform:translateY(-3px);border-color:var(--sage)}
+.plan.best{border-color:transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box}
+.plan .tg{position:absolute;top:-11px;right:12px;background:var(--grad);color:#fff;font-size:11.5px;font-weight:900;border-radius:99px;padding:3px 10px}
+.plan h3{font-size:16.5px;font-weight:900}.plan .p{font-size:27px;font-weight:900;margin-top:4px}
+.plan .p small{font-size:13.5px;color:var(--ink3);font-weight:700}
+.plan .set{font-size:12.5px;color:var(--ink2);font-weight:700}
+.plan ul{margin-top:8px}.plan li{list-style:none;font-size:13.5px;padding:4px 0 4px 20px;position:relative}
+.plan li:before{content:"";position:absolute;left:2px;top:10px;width:8px;height:8px;border-radius:50%;background:var(--sage)}
+.fund{border-radius:18px;padding:13px 15px;color:#fff;background:linear-gradient(135deg,#26302b,#3f5248);margin:12px 0}
+.fund b{display:block}.fund p{font-size:13.5px;color:#d6e2db}
+/* entrevista */
+.q{margin-bottom:14px}.q b{display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13.5px}
+.opts button.on{background:var(--sage-d);border-color:var(--sage-d);color:#fff}
+textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:inherit;min-height:70px;resize:vertical}
+.prog{height:6px;border-radius:6px;background:#e4ebe6;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:var(--grad);width:0;transition:width .3s}
+footer{text-align:center;color:var(--ink3);font-size:12px;padding:10px 14px 30px;font-weight:700}
+.toast{position:fixed;left:50%;bottom:20px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;font-weight:700;transition:.3s;z-index:99;max-width:92%;text-align:center;pointer-events:none}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<div class="demo">Demonstração feita para a Aline · alunos, horários e números são exemplos · link temporário</div>
+<div class="wrap">
+<header class="hero">
+  <span class="circle" style="width:180px;height:180px;left:-50px;top:-60px"></span><span class="circle" style="width:120px;height:120px;right:-30px;bottom:-40px;animation-delay:2s"></span>
+  <div class="mk"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#e8f2ec"/><g class="fig" fill="none" stroke="#4f8469" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="12" r="3.5" fill="#4f8469" stroke="none"/><path d="M24 17v11M14 22l10-2 10 2M24 28l-7 9M24 28l7 9"/></g></svg></div>
+  <h1>Aline Guimarães</h1>
+  <p>Fisioterapia e Pilates · Botucatu</p>
+  <span class="tag">Um jeito simples de organizar o estúdio desde o começo</span>
+</header>
+
+<nav class="tabs" id="tabs"><a href="#google" class="on">Google</a><a href="#aulas">Agenda de aulas</a><a href="#whats">WhatsApp</a><a href="#mensal">Mensalidades</a><a href="#planos">Planos</a><a href="#conversa">5 perguntas</a></nav>
+
+<section id="google">
+  <h2>Como você aparece hoje</h2>
+  <p class="lead">Pesquisamos “pilates Botucatu” e “fisioterapia Botucatu” no Google. Quem procura ainda não encontra o seu estúdio, e é aí que mora a oportunidade.</p>
+  <div class="card"><ul class="chk">
+    <li><span class="i c-bad">!</span><div><b>Perfil no Google Maps</b><p>Não encontramos um perfil com o seu nome. Criar e completar (endereço, horários, fotos, serviços) faz você aparecer para quem procura perto.</p></div></li>
+    <li><span class="i c-warn">★</span><div><b>Avaliações</b><p>Sem avaliações ainda. Um pedido automático depois da aula para os alunos satisfeitos faz as primeiras estrelas virem rápido.</p></div></li>
+    <li><span class="i c-warn">⌁</span><div><b>Página com agendamento</b><p>Uma página simples com seus serviços, sua formação e um botão para marcar avaliação, para colocar no Instagram e no Google.</p></div></li>
+    <li><span class="i c-ok">✓</span><div><b>WhatsApp ativo</b><p>Você já responde rápido. Dá para deixar lembretes e reposições no automático e sobrar tempo para as aulas.</p></div></li>
+  </ul></div>
+</section>
+
+<section id="aulas">
+  <h2>Agenda de aulas e reposições</h2>
+  <p class="lead">Turmas com vagas por horário. Quando um aluno avisa que vai faltar, a vaga abre sozinha e é oferecida como reposição para quem está devendo aula. Toque numa turma.</p>
+  <div class="card"><div class="week" id="week"></div>
+    <div class="legend"><span><i style="background:#e8f2ec;border:1px solid #bcd8c8"></i>lotada</span><span><i style="background:#fff;border:1.5px dashed #b7cfc1"></i>com vaga</span><span><i style="background:#f0ecfa;border:1px solid #d6ccf3"></i>vaga de reposição</span></div>
+    <div class="det" id="det"></div></div>
+</section>
+
+<section id="whats">
+  <h2>Lembrete, falta e reposição no WhatsApp</h2>
+  <p class="lead">Mensagens naturais, como se fosse você escrevendo. Escolha uma situação:</p>
+  <div class="scen" id="scen"></div>
+  <div class="wa"><div class="wa-h"><i id="waI">A</i><div><b id="waN">Aluna</b><small id="wst">WhatsApp do estúdio · lembretes automáticos ligados</small></div></div><div class="wa-b" id="chat"></div></div>
+  <div class="note" id="note"></div>
+</section>
+
+<section id="mensal">
+  <h2>Mensalidades sem cobrar ninguém</h2>
+  <p class="lead">Cada aluno recebe o Pix do mês no dia combinado. Pagou, dá baixa sozinho. Quem atrasou recebe um lembrete educado, e você só acompanha.</p>
+  <div class="kpis"><div class="kpi"><b>18</b><small>alunos ativos</small></div><div class="kpi"><b>15</b><small>pagos em dezembro</small></div><div class="kpi"><b>R$ 4.230</b><small>previsto no mês</small></div></div>
+  <div class="card"><ul class="pay" id="pay"></ul></div>
+</section>
+
+<section id="planos">
+  <h2>Planos para o seu momento</h2>
+  <p class="lead">Começa pequeno e cresce junto com o estúdio, sem refazer nada. Toque num plano para ver o que vem nele.</p>
+  <div class="plans" id="plans"></div>
+  <div class="fund"><b>Condição de cliente fundadora: metade da implantação</b><p>Para os primeiros negócios de Botucatu, em troca de autorizar mostrarmos o projeto como exemplo, sem dados dos seus alunos. Mensalidade sem fidelidade.</p></div>
+</section>
+
+<section id="conversa">
+  <h2>5 perguntas rápidas</h2>
+  <p class="lead">Para eu montar a proposta do tamanho certo para o seu estúdio. Leva 1 minuto, e as respostas vão direto para o meu WhatsApp.</p>
+  <div class="card"><div class="prog"><i id="prog"></i></div><div id="perg"></div>
+    <a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar respostas para a Evelyn</a>
+    <p class="lead" style="margin:8px 0 0;font-size:13px">Prefere conversar? Responda a mensagem no WhatsApp mesmo, sem compromisso.</p></div>
+</section>
+</div>
+<footer>Preparado pela Evelyn, da Ordinatus · Botucatu</footer>
+<div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2400)}
+// tabs ativas
+const secs=$$("section");addEventListener("scroll",()=>{let cur=secs[0].id;secs.forEach(s=>{if(s.getBoundingClientRect().top<120)cur=s.id});$$("#tabs a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+cur))},{passive:true});
+
+// grade
+const DIAS=["seg","ter","qua","qui","sex"],HRS=["07h","08h","12h","18h","19h"];
+const NOMES=["Cláudia","Renata","Marcos","Sueli","Patrícia","Joana","Rita","Beatriz","Helena","Paula","Vânia","Lúcia"];
+const CAP=4;let T={};
+DIAS.forEach((d,di)=>HRS.forEach((h,hi)=>{const n=[4,4,2,4,3][(di+hi)%5];T[d+h]={d,h,alunos:Array.from({length:n},(_,i)=>NOMES[(di*3+hi*2+i)%NOMES.length]),rep:false}}));
+function rWeek(){let x=`<div></div>`+DIAS.map(d=>`<div class="h">${d}</div>`).join("");
+ HRS.forEach(h=>{x+=`<div class="t">${h}</div>`+DIAS.map(d=>{const t=T[d+h],n=t.alunos.length,cls=t.rep?"rep":n>=CAP?"full":"free";return `<button class="cls ${cls}" data-k="${d+h}">${n}/${CAP}<small>${t.rep?"reposição":n>=CAP?"lotada":(CAP-n)+" vaga"+(CAP-n>1?"s":"")}</small></button>`}).join("")});
+ $("#week").innerHTML=x;$$(".cls").forEach(b=>b.onclick=()=>abre(b.dataset.k))}
+function abre(k){const t=T[k],det=$("#det");det.className="det on";
+ det.innerHTML=`<div class="row" style="margin-top:6px"><b>${t.d} · ${t.h} · Pilates em grupo</b><span class="chip ${t.alunos.length>=CAP?"c-ok":"c-warn"}">${t.alunos.length}/${CAP}</span></div><ul class="al">${t.alunos.map((a,i)=>`<li><div>${a}<small>${i===0?"2 reposições disponíveis":"plano 2x por semana"}</small></div><button class="btn sm sec" data-i="${i}">Vai faltar</button></li>`).join("")}</ul>`;
+ det.querySelectorAll("button[data-i]").forEach(b=>b.onclick=()=>{const nome=t.alunos[b.dataset.i];t.alunos.splice(b.dataset.i,1);t.rep=true;rWeek();
+  det.innerHTML=`<div class="note on" style="margin-top:8px"><b>${nome}</b> avisou a falta. A vaga das ${t.h} de ${t.d} virou reposição e já foi oferecida no WhatsApp para a Beatriz, que está devendo uma aula. Quando ela aceitar, entra na turma sozinha.</div>`;toast("Vaga de reposição oferecida")})}
+rWeek();
+
+// conversas
+const ROT={lembrete:{t:"Lembrete da aula",n:"Cláudia",m:[["g","oi Cláudia! passando pra lembrar da sua aula amanhã às 7h 🧘‍♀️ te espero!"],["c","oba, tô indo sim!"],["g","perfeito, até amanhã!"]],nota:"Sai sozinho na véspera. Quem confirma fica marcado; quem não responde recebe um segundo aviso de manhã."},
+ falta:{t:"Aluna avisa falta",n:"Renata",m:[["c","aline, não vou conseguir ir na aula de quinta, tive um imprevisto 😕"],["g","sem problema, Renata! já deixei sua aula de reposição guardada. essa semana tenho sexta às 12h ou segunda às 18h, qual fica melhor?"],["c","sexta às 12h"],["g","marcado! sexta às 12h então. e a sua vaga de quinta já foi oferecida pra outra aluna 😉"]],nota:"A falta vira crédito de reposição na hora, e a vaga da Renata é oferecida para quem está devendo aula. Ninguém perde horário."},
+ novo:{t:"Pessoa nova pergunta",n:"Juliana",m:[["c","oi! vi seu perfil, vocês fazem pilates pra quem tem hérnia de disco?"],["g","oi Juliana! fazemos sim, e por ser fisioterapeuta a Aline monta os exercícios pensando na sua hérnia. o primeiro passo é uma avaliação, que leva uns 40 minutos. quer que eu veja um horário?"],["c","quero! de manhã cedo dá?"],["g","dá sim: tenho quarta às 7h ou sexta às 7h. qual prefere?"],["c","quarta"],["g","combinado, avaliação na quarta às 7h! te mandei o endereço e o link pra salvar na sua agenda"]],nota:"Quando a pergunta é de saúde, a resposta fica dentro do que você autorizar e a dúvida clínica é passada para você."}};
+let rod=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$("#scen").innerHTML=Object.entries(ROT).map(([k,r])=>`<button data-k="${k}">${r.t}</button>`).join("");$$("#scen button").forEach(b=>b.onclick=()=>tocar(b.dataset.k));
+async function tocar(k){const my=++rod,r=ROT[k];$$("#scen button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));$("#waN").textContent=r.n;$("#waI").textContent=r.n[0];const c=$("#chat");c.innerHTML="";$("#note").className="note";
+ for(const [w,t] of r.m){if(my!==rod)return;const ty=document.createElement("div");ty.className="typing"+(w==="c"?" c":"");ty.innerHTML="<span></span><span></span><span></span>";await sleep(450);if(my!==rod)return;c.appendChild(ty);c.scrollTop=1e5;await sleep(Math.min(2000,600+t.length*13));if(my!==rod)return;ty.remove();const m=document.createElement("div");m.className="m "+w;m.innerHTML=t+`<time>${new Date().toTimeString().slice(0,5)}</time>`;c.appendChild(m);c.scrollTop=1e5}
+ if(my===rod){$("#note").textContent=r.nota;$("#note").className="note on"}}
+tocar("falta");
+
+// mensalidades
+const PAY=[["Cláudia","2x por semana · R$ 260","pago","c-ok","pago no Pix · 05/12"],["Renata","2x por semana · R$ 260","pago","c-ok","pago no Pix · 05/12"],["Marcos","3x por semana · R$ 340","atrasado","c-bad","lembrete enviado hoje"],["Sueli","1x por semana · R$ 160","vence dia 10","c-warn","Pix enviado"],["Beatriz","pacote 8 aulas · R$ 280","pago","c-ok","pago no Pix · 02/12"]];
+$("#pay").innerHTML=PAY.map(([n,p,s,c,d])=>`<li><div>${n}<small>${p} · ${d}</small></div><span class="chip ${c}">${s}</span></li>`).join("");
+
+// planos
+const PL=[["Começo","Para aparecer",49,390,["Perfil no Google criado e completo","Página com serviços e botão de avaliação","Pedido automático de avaliação","Lembrete de aula no WhatsApp"]],["Estúdio","Mais indicado",99,690,["Tudo do Começo","Agenda de turmas com vagas","Falta vira reposição automática","Mensalidade no Pix com baixa sozinha"]],["Estúdio completo","Tudo integrado",149,990,["Tudo do Estúdio","Atendente no WhatsApp para pessoas novas","Ficha de avaliação e evolução do aluno","Relatório do mês e financeiro"]]];
+$("#plans").innerHTML=PL.map(([n,t,m,imp,f],i)=>`<button class="plan ${i===1?"best":""}" data-i="${i}"><span class="tg" style="${i===1?"":"background:#26302b"}">${t}</span><h3>${n}</h3><div class="p">R$ ${m}<small> /mês</small></div><div class="set">implantação <s style="color:var(--ink3)">R$ ${imp}</s> <b style="color:var(--sage-d)">R$ ${imp/2}</b> fundadora</div><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("");
+$$(".plan").forEach(b=>b.onclick=()=>{$$(".plan").forEach(x=>x.classList.toggle("on",x===b));resp.plano=PL[b.dataset.i][0];link();toast("Plano "+PL[b.dataset.i][0]+" marcado nas respostas")});
+
+// entrevista
+const Q=[["Há quanto tempo o estúdio está aberto?",["Abrindo agora","Menos de 1 ano","1 a 3 anos","Mais de 3 anos"]],["Quantos alunos você atende hoje?",["Até 10","10 a 30","30 a 60","Mais de 60"]],["Como os alunos marcam e remarcam hoje?",["WhatsApp","Caderno ou planilha","Algum aplicativo","Misturado"]],["O que mais toma seu tempo fora das aulas?",["Responder mensagens","Faltas e reposições","Cobrar mensalidade","Divulgar e achar alunos"]],["Como chegam os alunos novos?",["Indicação","Instagram","Google","Ainda poucos chegam"]]];
+const resp={};
+$("#perg").innerHTML=Q.map(([q,o],i)=>`<div class="q"><b>${i+1}. ${q}</b><div class="opts" data-q="${i}">${o.map(x=>`<button>${x}</button>`).join("")}</div></div>`).join("")+`<div class="q"><b>Algo que você gostaria que eu soubesse?</b><textarea id="obs" placeholder="Opcional"></textarea></div>`;
+$$(".opts").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));resp[g.dataset.q]=b.textContent;link()}));
+$("#obs").oninput=link;
+function link(){const n=Object.keys(resp).filter(k=>/^\d$/.test(k)).length;$("#prog").style.width=n/Q.length*100+"%";
+ const txt="Oi Evelyn! Respostas da Aline (Fisioterapia e Pilates):\n"+Q.map(([q],i)=>`${i+1}. ${q} ${resp[i]||"-"}`).join("\n")+(resp.plano?`\nPlano que me interessou: ${resp.plano}`:"")+($("#obs").value.trim()?`\nObs.: ${$("#obs").value.trim()}`:"");
+ $("#enviar").href="https://wa.me/5511995758331?text="+encodeURIComponent(txt)}
+link();
+</script>
+</body>
+</html>

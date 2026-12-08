@@ -80,7 +80,7 @@ input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .kpi b{font-size:22px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.4px}
 .kpi .bar{height:5px;background:#efebe5;border-radius:3px;margin-top:8px;overflow:hidden;display:flex}
 .kpi .bar i{display:block;height:100%}
-.kpi em{font-style:normal;font-size:12px;color:var(--teal)}
+.kpi em{display:block;font-style:normal;font-size:12px;color:var(--teal);margin-top:2px}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap}
 .toolbar .seg{width:auto}.toolbar .seg button{padding:7px 14px;font-size:13.5px}
 .nav{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:600}
@@ -155,9 +155,9 @@ input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;position:relative}
 .bars .b i{display:block;width:62%;background:var(--ink);border-radius:4px 4px 0 0;min-height:2px}
 .bars .b.last i{background:var(--rose)}
-.bars .b em{position:absolute;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+.bars .b em{position:absolute;white-space:nowrap;font-style:normal;font-size:11.5px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
 .bx{display:flex;gap:2px}.bx span{flex:1;text-align:center;font-size:12px;color:var(--ink3);padding-top:4px}
-.hb{display:grid;grid-template-columns:130px 1fr 64px;gap:6px 8px;align-items:center;font-size:13px}
+.hb{display:grid;grid-template-columns:minmax(110px,40%) 1fr 34px;gap:6px 8px;align-items:center;font-size:13px}
 .hb .t{height:12px;background:#efebe5;border-radius:0 4px 4px 0;overflow:hidden}.hb .t i{display:block;height:100%;border-radius:0 4px 4px 0}
 .hb .v{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink2)}
 .tip{position:fixed;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:6px 9px;border-radius:6px;z-index:60;display:none;max-width:220px}

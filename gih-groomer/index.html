@@ -225,7 +225,7 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:0 14px 30px}
   <p class="lead">O tutor escreve do jeito dele. A atendente entende a mensagem, pergunta só o que faltou, confirma os dados e lança na agenda. Quando o caso pede atenção pessoal, ela passa a conversa para a Gi. Escolha uma conversa:</p>
   <div class="scen" id="scen"></div>
   <div class="wa">
-    <div class="wa-h"><i>G</i><div><b>Gih Groomer</b><small id="wst">online</small></div></div>
+    <div class="wa-h"><i>?</i><div><b>Escolha uma conversa</b><small id="wst">WhatsApp da Gih Groomer · atendente automática ligada</small></div></div>
     <div class="wa-b" id="chat"></div>
   </div>
   <div class="note" id="note"></div>
@@ -439,14 +439,14 @@ let R,rodando=0;
 function rScen(){R=roteiros();$("#scen").innerHTML=Object.entries(R).map(([k,r])=>`<button data-k="${k}"><b>${r.t}</b><small>${r.s}</small></button>`).join("");$$("#scen button").forEach(b=>b.onclick=()=>tocar(b.dataset.k))}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 async function tocar(k){const my=++rodando;R=roteiros();const r=R[k];$$("#scen button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
- const chat=$("#chat");chat.innerHTML="";$("#note").className="note";$("#wst").textContent="online";
+ document.querySelector(".wa-h b").textContent=r.tutor;document.querySelector(".wa-h i").textContent=r.tutor[0];const chat=$("#chat");chat.innerHTML="";$("#note").className="note";$("#wst").textContent="atendente automática respondendo";
  for(const [w,txt] of r.msgs){if(my!==rodando)return;
   if(w==="do"){txt();continue}
   if(w==="sys"){await sleep(500);add(txt,"sys");continue}
   const t=document.createElement("div");t.className="typing"+(w==="c"?" c":"");t.innerHTML="<span></span><span></span><span></span>";
   await sleep(w==="c"?500:350);if(my!==rodando)return;chat.appendChild(t);chat.scrollTop=chat.scrollHeight;
-  if(w==="g")$("#wst").textContent="digitando…";
-  await sleep(Math.min(2200,600+txt.length*14));if(my!==rodando)return;t.remove();$("#wst").textContent="online";add(txt,w)}
+  if(w==="g")$("#wst").textContent="atendente digitando…";
+  await sleep(Math.min(2200,600+txt.length*14));if(my!==rodando)return;t.remove();$("#wst").textContent="atendente automática respondendo";add(txt,w)}
  if(my!==rodando)return;const n=$("#note");n.innerHTML=r.nota+(r.alerta?"":` <a href="#" onclick="go('painel');return false" style="color:inherit;font-weight:600">Ver na agenda →</a>`);n.className="note on"+(r.alerta?" alert":"");
  if(!r.alerta)toast("Agendamento lançado na agenda");else toast("A Gi foi avisada")}
 function add(t,w){const m=document.createElement("div");m.className="m "+w;m.innerHTML=t.replace(/</g,"&lt;")+(w==="sys"?"":`<time>${new Date().toTimeString().slice(0,5)}</time>`);const c=$("#chat");c.appendChild(m);c.scrollTop=c.scrollHeight}

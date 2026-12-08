@@ -261,6 +261,20 @@ label.f{display:block;font-size:12.5px;font-weight:800;color:var(--ink2);margin-
 .cta{display:grid;gap:8px}
 .cta a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:13px;font-weight:900}
 .cta .y{background:var(--grad);color:#fff}.cta .n{background:#fff;border:1px solid var(--line);color:var(--ink)}
+.ev.bloq{background:repeating-linear-gradient(45deg,#f1edf0,#f1edf0 6px,#f8f5f7 6px,#f8f5f7 12px);border-color:#b9b0b6;color:#6d6570;cursor:pointer}
+.xs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.xs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:800}
+.xs button.on{background:var(--pink-s);border-color:var(--pink);color:var(--pink-d)}
+.ficha{background:#fffaf8;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-top:10px;font-size:13.5px}
+.ficha .row b{font-size:14.5px}.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin-top:6px}.ficha dt{color:var(--ink3);font-weight:700}
+.ficha .warn{background:var(--sun-s);color:#7a5208;border-radius:10px;padding:6px 9px;margin-top:6px;font-weight:700}
+.hist li{list-style:none;display:flex;justify-content:space-between;font-size:12.5px;padding:3px 0;color:var(--ink2)}
+.confirm{text-align:center;padding:6px 0}
+.confirm .big{width:56px;height:56px;border-radius:50%;background:#fde8e4;color:#c0392b;display:grid;place-items:center;margin:0 auto 10px;font-size:26px;font-weight:900}
+.toast.act{pointer-events:auto;display:flex;align-items:center;gap:12px}
+.toast button{border:0;background:#fff;color:var(--ink);border-radius:9px;padding:5px 10px;font-weight:900;font-size:13px}
+.srch{flex:1;min-width:140px;border:1px solid var(--line);border-radius:11px;padding:8px 11px;font:inherit;background:#fff}
+.ev.dim{opacity:.18}.ev.hit{box-shadow:0 0 0 3px var(--pink)}
 footer{text-align:center;color:var(--ink3);font-size:12px;padding:6px 14px 26px;font-weight:700}
 .toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:#fff;padding:11px 16px;border-radius:14px;font-size:14px;font-weight:700;transition:.3s;z-index:99;max-width:92%;text-align:center;pointer-events:none}
 .toast.on{transform:translate(-50%,0);opacity:1}
@@ -318,6 +332,7 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:6px 14px 26px;
     <div class="navd"><button id="prev" aria-label="Anterior">‹</button><span id="periodo"></span><button id="next" aria-label="Próximo">›</button></div>
     <button class="btn sm" id="novo">+ Novo</button>
   </div>
+  <div class="toolbar"><input class="srch" id="srch" placeholder="Buscar pet ou tutor"><button class="btn sm sec" id="bloq">Bloquear horário</button></div>
   <div class="hint">Arraste um horário para remarcar, ou toque nele para editar. O tutor é avisado no WhatsApp.</div>
   <div class="cal"><div class="grid" id="grid"></div></div>
   <div class="lg"><span><i style="background:#2fbf9b"></i>Banho</span><span><i style="background:#5b8def"></i>Higiênica</span><span><i style="background:#d08a78"></i>Tosa bebê</span><span><i style="background:#8f6ad8"></i>Tesoura</span><span><i style="background:#f2a516"></i>Pelagem</span></div>
@@ -408,7 +423,7 @@ const dm=d=>String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padSt
 const nowH=(()=>{const n=new Date();return n.getHours()+n.getMinutes()/60})();
 const weekStart=d=>{const x=new Date(d);const wd=x.getDay()||7;return addD(x,1-wd)};
 const fem=p=>/a$/i.test(p);
-function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
+function toast(t){const e=$("#toast");e.classList.remove("act");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)}
 const tip=$("#tip");
 function hover(el,txt){el.addEventListener("mousemove",e=>{tip.textContent=txt;tip.style.display="block";tip.style.left=Math.min(e.clientX+12,innerWidth-200)+"px";tip.style.top=e.clientY+14+"px"});el.addEventListener("mouseleave",()=>tip.style.display="none");el.addEventListener("click",()=>{if(matchMedia("(hover:none)").matches)toast(txt)})}
 const PAW='<svg viewBox="0 0 24 24"><ellipse cx="12" cy="16" rx="5" ry="4.2"/><circle cx="6" cy="10" r="2.2"/><circle cx="10" cy="6.5" r="2.2"/><circle cx="14" cy="6.5" r="2.2"/><circle cx="18" cy="10" r="2.2"/></svg>';
@@ -421,13 +436,17 @@ const SV={banho:{n:"Banho",d:"Banho, secagem, perfume e laço",p:{P:45,M:60,G:80
  tesoura:{n:"Tosa na tesoura",d:"Acabamento à mão, padrão da raça",p:{P:95,M:115,G:150},dur:{P:2,M:2.5,G:3},c:"#8f6ad8"},
  pelagem:{n:"Recuperação de pelagem",d:"Hidratação e desembolo",p:{P:70,M:85,G:110},dur:{P:1.5,M:1.5,G:2},c:"#f2a516"}};
 const H0=8,H1=18,SLOT=[8,9,10,11,13,14,15,16];
+const EXTRA={unha:["Corte de unha",15],hidr:["Hidratação",25],leva:["Leva e traz",15],laco:["Laço ou bandana",5]};
+const INFO={Mel:["Shih tzu","(14) 9 8812-4410","Tem medo do secador: secar com toalha e ventilação baixa.","dócil",1],Thor:["Golden retriever","(14) 9 9734-1102","Muito pelo: reservar 30 min a mais na secagem.","agitado",1],Luna:["Spitz alemão","(14) 9 9611-8873","","dócil",1],Bob:["Cocker spaniel","(14) 9 9123-5540","Otite recorrente: limpar ouvido com cuidado.","dócil",0],Pipoca:["Lulu da Pomerânia","(14) 9 9810-2231","Pele sensível: só shampoo hipoalergênico.","medroso",1],Fred:["Poodle","(14) 9 9745-9921","","dócil",1],Amora:["Maltês","(14) 9 9655-1287","Alergia a perfume: não passar.","dócil",1],Zeca:["Beagle","(14) 9 9132-7764","","agitado",1],Nina:["Spitz alemão","(14) 9 9871-6620","","dócil",1],Max:["Labrador","(14) 9 9711-0045","Pode morder no corte de unha: usar focinheira.","reativo",1],Belinha:["Yorkshire","(14) 9 9654-3398","","dócil",1],Toby:["Border collie","(14) 9 9123-8890","","agitado",0]};
+const preco=a=>SV[a.sv].p[a.porte]+(a.add||[]).reduce((t,k)=>t+EXTRA[k][1],0);
 const PORTE={P:"pequeno",M:"médio",G:"grande"};
 const PETS=[["Mel","Carla","bebe","P"],["Thor","Rafael","banho","G"],["Luna","Bia","higienica","P"],["Bob","Marcos","pelagem","M"],["Pipoca","Ana","banho","P"],["Fred","Lúcia","tesoura","M"],["Amora","Júlia","bebe","P"],["Zeca","Paulo","higienica","M"],["Nina","Sônia","tesoura","P"],["Max","Diego","banho","G"],["Belinha","Rose","bebe","P"],["Toby","Igor","higienica","M"]];
 let AG=[],uid=1;
-function fits(dia,h,dur,ignore){return h>=H0&&h+dur<=H1&&!(h<13&&h+dur>12)&&!AG.some(a=>a.id!==ignore&&a.dia===dia&&h<a.h+a.dur&&a.h<h+dur)}
+function fits(dia,h,dur,ignore){return h>=H0&&h+dur<=H1&&!(h<13&&h+dur>12)&&!AG.some(a=>a.id!==ignore&&a.st!=="cancelado"&&a.dia===dia&&h<a.h+a.dur&&a.h<h+dur)}
 let base=new Date(today);if(base.getDay()===0)base=addD(base,1);
-(function seed(){let k=0;for(let w=-1;w<2;w++)for(let i=0;i<6;i++){const d=K(addD(weekStart(base),i+w*7));const n=[4,4,5,4,3,5][i];for(let j=0;j<n;j++){const f=PETS[k++%PETS.length];const dur=SV[f[2]].dur[f[3]];const st=[8,9,10,13,14,15,16,8.5,11,15.5];for(const h of st.slice((k+j)%5).concat(st)){if(fits(d,h,dur)){AG.push({id:uid++,dia:d,h,dur,pet:f[0],tutor:f[1],sv:f[2],porte:f[3],orig:["whats","link","manual"][j%3],st:"confirmado"});break}}}}})();
+(function seed(){let k=0;for(let w=-1;w<2;w++)for(let i=0;i<6;i++){const d=K(addD(weekStart(base),i+w*7));const n=[4,4,5,4,3,5][i];for(let j=0;j<n;j++){const f=PETS[k++%PETS.length];const dur=SV[f[2]].dur[f[3]];const st=[8,9,10,13,14,15,16,8.5,11,15.5];for(const h of st.slice((k+j)%5).concat(st)){if(fits(d,h,dur)){AG.push({id:uid++,dia:d,h,dur,pet:f[0],tutor:f[1],sv:f[2],porte:f[3],orig:["whats","link","manual"][j%3],st:"confirmado",add:k%4===0?["unha"]:k%7===0?["leva"]:[]});break}}}}})();
 AG.forEach(a=>{if(a.dia<K(today)||(a.dia===K(today)&&a.h+a.dur<=nowH))a.st="pronto"});
+const ativos=()=>AG.filter(a=>!a.bloq&&a.st!=="cancelado");
 const FEED=[],FILA=[];
 const ORIGN={whats:"WhatsApp",link:"link",manual:"manual"};
 function log(t,c){FEED.unshift({t,c:c||"var(--pink)",hora:new Date().toTimeString().slice(0,5)});if(FEED.length>6)FEED.pop();$("#badge").classList.add("on");rSide()}
@@ -443,9 +462,9 @@ function bars(el,data,{fmt=brl,hl=-1}={}){const mx=Math.max(...data.map(d=>d[1])
 function hbars(el,data,fmt=v=>v){const mx=Math.max(...data.map(d=>d[1]));el.innerHTML=`<div class="hb">${data.map(([k,v,c])=>`<span>${k}</span><div class="t" data-t="${k}: ${fmt(v)}"><i style="width:${v/mx*100}%;background:${c||"var(--pink)"}"></i></div><span class="v">${fmt(v)}</span>`).join("")}</div>`;el.querySelectorAll(".t").forEach(t=>hover(t,t.dataset.t))}
 
 const ICK={fat:['<path d="M12 3v18M17 7H9.5a3 3 0 0 0 0 6h5a3 3 0 0 1 0 6H6"/>',"c-pink"],ticket:['<path d="M4 7h16v4a2 2 0 0 0 0 4v4H4v-4a2 2 0 0 0 0-4z"/>',"c-sky"],pets:['<ellipse cx="12" cy="16" rx="5" ry="4"/><circle cx="6" cy="10" r="2"/><circle cx="10" cy="6.5" r="2"/><circle cx="14" cy="6.5" r="2"/><circle cx="18" cy="10" r="2"/>',"c-sun"],agenda:['<rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17"/>',"c-lilac"],clientes:['<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M21.5 20a6.5 6.5 0 0 0-4-6"/>',"c-mint"],fin:['<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',"c-pink"]};
-function macro(){const td=AG.filter(a=>a.dia===K(today)).sort((a,b)=>a.h-b.h),nx=td.find(a=>a.h>nowH);
+function macro(){const td=ativos().filter(a=>a.dia===K(today)).sort((a,b)=>a.h-b.h),nx=td.find(a=>a.h>nowH);
  const hr=new Date().getHours();$("#saud").textContent=(hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite")+", Gi!";
- $("#hjPets").textContent=td.length;$("#hjProx").textContent=nx?nx.pet+" "+hh(nx.h):"—";$("#hjFat").textContent=brl(td.reduce((t,a)=>t+SV[a.sv].p[a.porte],0));
+ $("#hjPets").textContent=td.length;$("#hjProx").textContent=nx?nx.pet+" "+hh(nx.h):"—";$("#hjFat").textContent=brl(td.reduce((t,a)=>t+preco(a),0));
  $("#hjResumo").textContent=nx?`Hoje são ${td.length} atendimentos. O próximo é ${nx.pet} às ${hh(nx.h)}.`:td.length?"Atendimentos de hoje concluídos 🎉":"Sua agenda de hoje está livre.";
  const K6=[["fat","Faturamento",brl(13020),"+12% vs. novembro","up",[8940,9610,10380,11150,11620,13020]],["ticket","Ticket médio",brl(70),"+R$ 4 vs. novembro","up",[63,64,66,65,66,70]],["pets","Pets atendidos","186","7,4 por dia","up",[150,158,163,170,171,186]],["agenda","Ocupação","78%","manhãs de seg a qui lotadas","up",[61,64,70,72,74,78]],["clientes","Clientes que voltam","68%","9 sumidos há +45 dias","down",[71,70,69,70,69,68]],["fin","Lucro estimado",brl(5501),"margem de 42%","up",[3500,3900,4300,4700,4900,5501]]];
  $("#kpis").innerHTML=K6.map(([k,n,v,s,dir,sp])=>{const mx=Math.max(...sp);return `<button class="kpi" data-k="${k}"><span class="go">›</span><div class="ic ${ICK[k][1]}"><svg viewBox="0 0 24 24">${ICK[k][0]}</svg></div><small>${n}</small><b>${v}</b><em class="${dir}">${s}</em><div class="spark">${sp.map(x=>`<i style="height:${x/mx*100}%"></i>`).join("")}</div></button>`}).join("");
@@ -492,7 +511,7 @@ function agenda(){$$("#modo button").forEach(x=>x.classList.toggle("on",x.datase
  for(let h=H0;h<H1;h++)html+=`<div class="hr">${h}h</div>`+days.map(()=>`<div class="cell ${h===12?"lunch":""}"></div>`).join("");
  g.innerHTML=html;g._days=days;
  requestAnimationFrame(()=>{const head=g.querySelector(".gh").offsetHeight,colW=(g.clientWidth-HW)/cols;g._head=head;g._colW=colW;
-  days.forEach((d,ci)=>AG.filter(a=>a.dia===K(d)).forEach(a=>{const e=document.createElement("div");e.className=`ev s-${a.sv} ${a.st==="pronto"?"done":""} ${a.fresh?"fresh":""}`;place(e,a,ci);e.innerHTML=`<b>${a.pet}</b><span>${hh(a.h)}${colW>95?" · "+SV[a.sv].n:""}</span>`;e._a=a;drag(e);g.appendChild(e)}));
+  const q=(($("#srch")||{}).value||"").trim().toLowerCase();days.forEach((d,ci)=>AG.filter(a=>a.dia===K(d)&&a.st!=="cancelado").forEach(a=>{const e=document.createElement("div");const hit=q&&!a.bloq&&(a.pet+" "+a.tutor).toLowerCase().includes(q);e.className=a.bloq?"ev bloq":`ev s-${a.sv} ${a.st==="pronto"?"done":""} ${a.fresh?"fresh":""} ${q?(hit?"hit":"dim"):""}`;place(e,a,ci);e.innerHTML=a.bloq?`<b>${a.pet}</b><span>${hh(a.h)} a ${hh(a.h+a.dur)}</span>`:`<b>${a.pet}${(a.add||[]).includes("leva")?" 🚗":""}${INFO[a.pet]&&INFO[a.pet][2]?" ⚠️":""}</b><span>${hh(a.h)}${colW>95?" · "+SV[a.sv].n:""}</span>`;e._a=a;drag(e);g.appendChild(e)}));
   const ti=days.findIndex(d=>K(d)===K(today));if(ti>=0&&nowH>H0&&nowH<H1){const n=document.createElement("div");n.className="now";n.style.cssText=`top:${head+(nowH-H0)*RH}px;left:${HW+ti*colW}px;width:${colW}px`;g.appendChild(n)}
   setTimeout(()=>AG.forEach(a=>delete a.fresh),900)});rSide()}
 function place(e,a,ci){const g=$("#grid");e.style.cssText=`top:${g._head+(a.h-H0)*RH+2}px;height:${a.dur*RH-4}px;left:${HW+ci*g._colW+2}px;width:${g._colW-4}px`}
@@ -511,31 +530,65 @@ function drag(e){let sx=null,sy,ox,oy,moved=false,nh,nci;
 function rSide(){$("#fila").innerHTML=FILA.length?FILA.map(f=>`<div class="hint" style="margin:6px 0 0"><b>${f.nome} · ${f.hora}</b><br>${f.motivo}</div>`).join(""):`<p class="empty">Nenhuma conversa esperando você.</p>`;
  $("#feed").innerHTML=FEED.length?FEED.map(f=>`<li><div><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${f.c};margin-right:6px"></span>${f.t}<small>${f.hora}</small></div></li>`).join(""):`<li><div class="empty">As novidades aparecem aqui.</div></li>`}
 function opts(arr,sel){return arr.map(([v,t])=>`<option value="${v}" ${String(v)===String(sel)?"selected":""}>${t}</option>`).join("")}
-function abrir(id){const novo=id==null;const a=novo?{id:null,dia:diaSel,h:9,dur:1,pet:"",tutor:"",sv:"banho",porte:"P",orig:"manual",st:"confirmado"}:AG.find(x=>x.id===id);
+function abrir(id){const novo=id==null;const a=novo?{id:null,dia:diaSel,h:9,dur:1,pet:"",tutor:"",sv:"banho",porte:"P",orig:"manual",st:"confirmado",add:[]}:AG.find(x=>x.id===id);
+ if(a.bloq){$("#sheetIn").innerHTML=`<div class="grab"></div><h3 style="font-size:19px">${a.pet}</h3><p class="empty">${DNL[P(a.dia).getDay()]}, ${dm(P(a.dia))} · ${hh(a.h)} às ${hh(a.h+a.dur)}</p><div class="acts"><button class="btn sec danger" id="bDel">Liberar horário</button><button class="btn sec" onclick="fecha()">Fechar</button></div>`;$("#bDel").onclick=()=>{AG=AG.filter(x=>x.id!==a.id);log(`${a.pet} removido · horário liberado`,"#9d97ab");fecha();agenda();toast("Horário liberado")};abrirSheet();return}
+ const add=new Set(a.add||[]);
  const dias=[];for(let i=-3;i<15;i++){const d=addD(today,i);if(d.getDay())dias.push([K(d),DN[d.getDay()]+" "+dm(d)])}
  const horas=[];for(let h=H0;h<H1;h+=.5)if(h!==12&&h!==12.5)horas.push([h,hh(h)]);
+ const inf=INFO[a.pet];const hist=novo?[]:AG.filter(x=>x.pet===a.pet&&x.id!==a.id&&x.dia<K(today)&&x.st!=="cancelado").slice(-3).reverse();
+ const tel=inf?inf[1].replace(/\D/g,""):"";
  $("#sheetIn").innerHTML=`<div class="grab"></div><div class="row"><h3 style="font-size:19px">${novo?"Novo agendamento":"Editar · "+a.pet}</h3>${novo?"":`<span class="chip c-mint">veio pelo ${ORIGN[a.orig]}</span>`}</div>
+ ${!novo&&inf?`<div class="ficha"><div class="row"><b>🐶 Ficha d${fem(a.pet)?"a":"o"} ${a.pet}</b><a class="chip c-mint" href="https://wa.me/55${tel}" target="_blank" rel="noopener" style="text-decoration:none">WhatsApp ${a.tutor}</a></div><dl><dt>Raça</dt><dd>${inf[0]} · porte ${PORTE[a.porte]}</dd><dt>Jeito</dt><dd>${inf[3]}</dd><dt>Vacinas</dt><dd>${inf[4]?"em dia ✓":"<b style='color:#c0392b'>vencida: pedir carteirinha</b>"}</dd><dt>Tutor</dt><dd>${a.tutor} · ${inf[1]}</dd></dl>${inf[2]?`<div class="warn">⚠️ ${inf[2]}</div>`:""}${hist.length?`<div class="cap" style="margin:8px 0 2px">Últimas visitas</div><ul class="hist">${hist.map(x=>`<li><span>${dm(P(x.dia))} · ${SV[x.sv].n}</span><b>${brl(preco(x))}</b></li>`).join("")}</ul>`:""}</div>`:""}
  <div class="f2"><label class="f">Pet<input id="ePet" value="${a.pet}" placeholder="Nome do pet"></label><label class="f">Tutor<input id="eTut" value="${a.tutor}" placeholder="Nome do tutor"></label></div>
  <div class="f2"><label class="f">Dia<select id="eDia">${opts(dias,a.dia)}</select></label><label class="f">Horário<select id="eH">${opts(horas,a.h)}</select></label></div>
  <div class="f2"><label class="f">Porte<select id="ePt">${opts(Object.entries(PORTE),a.porte)}</select></label><label class="f">Serviço<select id="eSv">${opts(Object.entries(SV).map(([k,s])=>[k,s.n]),a.sv)}</select></label></div>
+ <label class="f">Adicionais</label><div class="xs" id="eX">${Object.entries(EXTRA).map(([k,[n,v]])=>`<button data-k="${k}" class="${add.has(k)?"on":""}">${n} +${brl(v)}</button>`).join("")}</div>
+ ${novo?`<label class="f">Repetir<select id="eRep">${opts([[0,"Não repetir"],[7,"Toda semana (4x)"],[15,"A cada 15 dias (3x)"],[30,"Todo mês (3x)"]],0)}</select></label>`:""}
  <p class="empty" id="eSum" style="margin-top:8px"></p>
- ${novo?"":`<label class="f">Status</label><div class="st">${["confirmado","chegou","em banho","pronto"].map(x=>`<button data-s="${x}" class="${a.st===x?"on":""}">${x}</button>`).join("")}</div><div id="ePronto"></div>`}
+ ${novo?"":`<label class="f">Status</label><div class="st">${["confirmado","chegou","em banho","pronto","não veio"].map(x=>`<button data-s="${x}" class="${a.st===x?"on":""}">${x}</button>`).join("")}</div><div id="ePronto"></div>`}
  <div class="acts"><button class="btn" id="eSave">${novo?"Agendar":"Salvar"}</button><button class="btn sec" id="eClose">Fechar</button></div>
  ${novo?"":`<button class="btn sec danger" id="eDel" style="margin-top:8px">Cancelar agendamento</button>`}`;
- const upd=()=>{const s=SV[$("#eSv").value],pt=$("#ePt").value;$("#eSum").textContent=`${brl(s.p[pt])} · duração de ${hh(s.dur[pt])}`};["#eSv","#ePt"].forEach(i=>$(i).onchange=upd);upd();
- if(!novo)$$("#sheetIn .st button").forEach(b=>b.onclick=()=>{a.st=b.dataset.s;$$("#sheetIn .st button").forEach(x=>x.classList.toggle("on",x===b));if(a.st==="pronto"){const f=fem(a.pet);$("#ePronto").innerHTML=`<div class="wa" style="margin-top:8px"><div class="wa-b" style="height:auto"><div class="m g">oi ${a.tutor}! ${f?"a":"o"} ${a.pet} já tá pront${f?"a":"o"} e cheiros${f?"a":"o"} 🐶 pode vir buscar quando quiser<time>agora</time></div></div></div>`;log(`${a.pet} pronto · ${a.tutor} avisado`,"var(--mint)")}agenda()});
- $("#eSave").onclick=()=>{const sv=$("#eSv").value,pt=$("#ePt").value,dur=SV[sv].dur[pt],dia=$("#eDia").value,h=+$("#eH").value,pet=$("#ePet").value.trim()||"Pet",tut=$("#eTut").value.trim()||"Tutor";
+ const upd=()=>{const s=SV[$("#eSv").value],pt=$("#ePt").value,tot=s.p[pt]+[...add].reduce((t,k)=>t+EXTRA[k][1],0);$("#eSum").textContent=`Total ${brl(tot)} · duração de ${hh(s.dur[pt])}`};["#eSv","#ePt"].forEach(i=>$(i).onchange=upd);upd();
+ $$("#eX button").forEach(b=>b.onclick=()=>{const k=b.dataset.k;add.has(k)?add.delete(k):add.add(k);b.classList.toggle("on");upd()});
+ if(!novo)$$("#sheetIn .st button").forEach(b=>b.onclick=()=>{a.st=b.dataset.s;$$("#sheetIn .st button").forEach(x=>x.classList.toggle("on",x===b));if(a.st==="pronto"){const f=fem(a.pet);$("#ePronto").innerHTML=`<div class="wa" style="margin-top:8px"><div class="wa-b" style="height:auto"><div class="m g">oi ${a.tutor}! ${f?"a":"o"} ${a.pet} já tá pront${f?"a":"o"} e cheiros${f?"a":"o"} 🐶 pode vir buscar quando quiser<time>agora</time></div></div></div>`;log(`${a.pet} pronto · ${a.tutor} avisado`,"var(--mint)")}else if(a.st==="não veio"){$("#ePronto").innerHTML=`<div class="hint" style="margin-top:8px">Falta registrada no histórico d${fem(a.pet)?"a":"o"} ${a.pet}. A atendente manda uma mensagem gentil oferecendo outro horário.</div>`;log(`${a.pet} não veio · falta registrada`,"#c0392b")}agenda()});
+ $("#eSave").onclick=()=>{const sv=$("#eSv").value,pt=$("#ePt").value,dur=SV[sv].dur[pt],dia=$("#eDia").value,h=+$("#eH").value,pet=$("#ePet").value.trim()||"Pet",tut=$("#eTut").value.trim()||"Tutor",ad=[...add];
   if(!fits(dia,h,dur,a.id)){toast("Esse horário não cabe: escolha outro");return}
-  if(novo){AG.push({id:uid++,dia,h,dur,pet,tutor:tut,sv,porte:pt,orig:"manual",st:"confirmado",fresh:1});log(`Novo: ${pet} · ${DN[P(dia).getDay()]} ${hh(h)} (manual)`,"var(--lilac)");toast("Agendado · "+tut+" recebe a confirmação")}
-  else{Object.assign(a,{dia,h,dur,pet,tutor:tut,sv,porte:pt,fresh:1});log(`${pet} atualizado · ${DN[P(dia).getDay()]} ${hh(h)}`,"var(--sky)");toast("Alterações salvas · tutor avisado")}
+  if(novo){const rep=+$("#eRep").value,n=rep?(rep===7?4:3):1;let ok=0,skip=0;for(let i=0;i<n;i++){let d=addD(P(dia),i*rep);if(!d.getDay())d=addD(d,1);const dk=K(d);if(fits(dk,h,dur)){AG.push({id:uid++,dia:dk,h,dur,pet,tutor:tut,sv,porte:pt,orig:"manual",st:"confirmado",add:ad,fresh:1,rec:rep||0});ok++}else skip++}
+   log(`Novo: ${pet} · ${DN[P(dia).getDay()]} ${hh(h)}${ok>1?` + ${ok-1} repetições`:""} (manual)`,"var(--lilac)");toast(ok>1?`${ok} horários marcados${skip?` · ${skip} não couberam`:""}`:"Agendado · "+tut+" recebe a confirmação")}
+  else{Object.assign(a,{dia,h,dur,pet,tutor:tut,sv,porte:pt,add:ad,fresh:1});log(`${pet} atualizado · ${DN[P(dia).getDay()]} ${hh(h)}`,"var(--sky)");toast("Alterações salvas · tutor avisado")}
   diaSel=dia;ws=weekStart(P(dia));fecha();agenda()};
- $("#eClose").onclick=fecha;if(!novo)$("#eDel").onclick=()=>{AG=AG.filter(x=>x.id!==a.id);log(`${a.pet} cancelado · horário liberado`,"#c0392b");toast("Cancelado · horário liberado");fecha();agenda()};
+ $("#eClose").onclick=fecha;
+ if(!novo)$("#eDel").onclick=()=>confirmaCancel(a);
+ abrirSheet()}
+function confirmaCancel(a){const d=P(a.dia);let motivo="O tutor pediu";
+ $("#sheetIn").innerHTML=`<div class="grab"></div><div class="confirm"><div class="big">!</div><h3 style="font-size:19px">Cancelar o horário d${fem(a.pet)?"a":"o"} ${a.pet}?</h3><p class="empty" style="margin-top:4px">${SV[a.sv].n} · ${DNL[d.getDay()]}, ${dm(d)} às ${hh(a.h)} · ${a.tutor}</p></div>
+ <label class="f">Motivo</label><div class="xs" id="cM">${["O tutor pediu","Pet doente","Imprevisto meu","Outro"].map((m,i)=>`<button class="${i?"":"on"}">${m}</button>`).join("")}</div>
+ <label class="f" style="display:flex;align-items:center;gap:8px;margin-top:12px"><input type="checkbox" id="cAv" checked style="width:auto;margin:0"> Avisar ${a.tutor} no WhatsApp e oferecer outro horário</label>
+ <p class="empty" style="margin-top:8px">O registro não é apagado: fica no histórico d${fem(a.pet)?"a":"o"} ${a.pet} como cancelado, e o horário volta a ficar livre.</p>
+ <div class="acts"><button class="btn" id="cOk" style="background:#c0392b;box-shadow:none">Sim, cancelar</button><button class="btn sec" id="cNo">Não, manter</button></div>`;
+ $$("#cM button").forEach(b=>b.onclick=()=>{$$("#cM button").forEach(x=>x.classList.toggle("on",x===b));motivo=b.textContent});
+ $("#cNo").onclick=()=>abrir(a.id);
+ $("#cOk").onclick=()=>{const prev=a.st,av=$("#cAv").checked;a.st="cancelado";a.motivo=motivo;log(`${a.pet} cancelado (${motivo.toLowerCase()})${av?" · tutor avisado":""}`,"#c0392b");fecha();agenda();toastUndo(`Horário d${fem(a.pet)?"a":"o"} ${a.pet} cancelado`,()=>{a.st=prev;delete a.motivo;log(`Cancelamento d${fem(a.pet)?"a":"o"} ${a.pet} desfeito`,"var(--mint)");agenda()})};
  abrirSheet()}
 function abrirSheet(){const sh=$("#sheet");sh.classList.add("on");sh.style.pointerEvents="none";if(document.activeElement)document.activeElement.blur();setTimeout(()=>{sh.style.pointerEvents="";if(document.activeElement&&document.activeElement.tagName!=="BODY")document.activeElement.blur()},450)}
 function fecha(){$("#sheet").classList.remove("on")}
 $("#sheet").onclick=e=>{if(e.target.id==="sheet")fecha()};
 $("#novo").onclick=()=>abrir(null);
-function lancar(o){const a={id:uid++,st:"confirmado",fresh:1,...o};AG.push(a);log(`Novo: ${o.pet} · ${SV[o.sv].n} · ${DN[P(o.dia).getDay()]} ${hh(o.h)} (${ORIGN[o.orig]})`,o.orig==="whats"?"var(--mint)":"var(--pink)");return a}
+$("#srch").oninput=()=>agenda();
+$("#bloq").onclick=()=>bloquear();
+function bloquear(){const dias=[];for(let i=0;i<15;i++){const d=addD(today,i);if(d.getDay())dias.push([K(d),DN[d.getDay()]+" "+dm(d)])}
+ const horas=[];for(let h=H0;h<H1;h+=.5)horas.push([h,hh(h)]);
+ $("#sheetIn").innerHTML=`<div class="grab"></div><h3 style="font-size:19px">Bloquear horário</h3><p class="empty">Folga, feriado, consulta ou compromisso: ninguém consegue marcar nesse período, nem pelo link nem pelo WhatsApp.</p>
+ <label class="f">Motivo<select id="bM">${opts([["Folga","Folga"],["Feriado","Feriado"],["Compromisso","Compromisso"],["Manutenção","Manutenção do espaço"]],"Folga")}</select></label>
+ <div class="f2"><label class="f">Dia<select id="bD">${opts(dias,diaSel)}</select></label><label class="f">Período<select id="bP">${opts([["m","Manhã (8h às 12h)"],["t","Tarde (13h às 18h)"],["d","Dia inteiro"]],"t")}</select></label></div>
+ <div class="acts"><button class="btn" id="bOk">Bloquear</button><button class="btn sec" onclick="fecha()">Voltar</button></div>`;
+ $("#bOk").onclick=()=>{const d=$("#bD").value,pp=$("#bP").value,m=$("#bM").value,per=pp==="m"?[[8,4]]:pp==="t"?[[13,5]]:[[8,4],[13,5]];
+  const conf=AG.filter(a=>!a.bloq&&a.st!=="cancelado"&&a.dia===d&&per.some(([h,du])=>a.h<h+du&&h<a.h+a.dur));
+  if(conf.length){toast(`Há ${conf.length} atendimento(s) nesse período: remarque antes de bloquear`);return}
+  per.forEach(([h,du])=>AG.push({id:uid++,dia:d,h,dur:du,pet:m,tutor:"",sv:"banho",porte:"P",bloq:1,st:"confirmado"}));log(`${m} bloqueado · ${DN[P(d).getDay()]} ${dm(P(d))}`,"#9d97ab");diaSel=d;ws=weekStart(P(d));fecha();agenda();toast("Horário bloqueado")};
+ abrirSheet()}
+function toastUndo(t,fn){const e=$("#toast");e.innerHTML=`<span>${t}</span><button id="undo">Desfazer</button>`;e.classList.add("on","act");clearTimeout(e._t);$("#undo").onclick=()=>{fn();e.classList.remove("on","act")};e._t=setTimeout(()=>{e.classList.remove("on","act");e.textContent=""},6000)}
+function lancar(o){const a={id:uid++,st:"confirmado",fresh:1,add:[],...o};AG.push(a);log(`Novo: ${o.pet} · ${SV[o.sv].n} · ${DN[P(o.dia).getDay()]} ${hh(o.h)} (${ORIGN[o.orig]})`,o.orig==="whats"?"var(--mint)":"var(--pink)");return a}
 
 function proxDia(wd){let d=addD(today,1);for(let i=0;i<8;i++){if(d.getDay()===wd)return d;d=addD(d,1)}}
 function livres(d,dur,turno){return SLOT.filter(h=>(!turno||(turno==="m"?h<12:h>=13))&&fits(K(d),h,dur))}
@@ -596,7 +649,7 @@ $("#ok").onclick=()=>{const s=SV[sel.sv],d=P(sel.dia),pet=$("#pet").value.trim()
  sel.h=null;rSlots();rSum();confetti();$("#conf").scrollIntoView({behavior:"smooth"})};
 function confetti(){const c=document.createElement("div");c.className="confetti";const cols=["#d08a78","#ecc1ad","#2fbf9b","#8f6ad8","#f2a516"];c.innerHTML=Array.from({length:22},(_,i)=>PAW.replace("<svg",`<svg style="left:${(Math.random()*100).toFixed(1)}%;fill:${cols[i%5]};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.4+Math.random()).toFixed(2)}s"`)).join("");document.body.appendChild(c);setTimeout(()=>c.remove(),2800)}
 
-const FEAT=[["Link de agendamento para a bio e o WhatsApp","O tutor marca sozinho, só nos horários livres.",[1,1,1]],["Agenda com arrastar para remarcar e editar","Dia e semana, com status de cada atendimento.",[1,1,1]],["Confirmação e lembrete no WhatsApp","Menos faltas: o lembrete sai sozinho na véspera.",[1,1,1]],["Horário salvo na agenda do tutor","Google Agenda ou iPhone, com alerta.",[1,1,1]],["Aviso de pet pronto com um toque","O tutor recebe a mensagem para vir buscar.",[1,1,1]],["Atendente automática no WhatsApp","Responde a qualquer hora, entende a mensagem e agenda.",[0,1,1]],["Acompanhamento ao vivo pelo tutor","Chegou, em banho, pronto: ele vê pelo celular.",[0,1,1]],["Clube de fidelidade","Cartela automática e aviso de prêmio.",[0,1,1]],["Indicadores e relatórios do negócio","Faturamento, ticket, clientes e ocupação com detalhes.",[0,0,1]],["Pix com baixa automática","O pagamento cai e o atendimento já fica pago.",[0,0,1]],["Nota fiscal automática","Sai ao marcar o pet como pronto.",[0,0,1]],["Caixa, DRE e relatório para o contador","Resultado do mês sem planilha.",[0,0,1]]];
+const FEAT=[["Link de agendamento para a bio e o WhatsApp","O tutor marca sozinho, só nos horários livres.",[1,1,1]],["Agenda com arrastar para remarcar e editar","Dia e semana, com status de cada atendimento.",[1,1,1]],["Confirmação e lembrete no WhatsApp","Menos faltas: o lembrete sai sozinho na véspera.",[1,1,1]],["Horário salvo na agenda do tutor","Google Agenda ou iPhone, com alerta.",[1,1,1]],["Aviso de pet pronto com um toque","O tutor recebe a mensagem para vir buscar.",[1,1,1]],["Ficha do pet e histórico","Raça, jeito, alergias, vacinas e últimas visitas.",[1,1,1]],["Adicionais e leva e traz","Corte de unha, hidratação, laço e busca em casa no mesmo agendamento.",[1,1,1]],["Bloqueio de folgas e feriados","Ninguém marca quando você não vai atender.",[1,1,1]],["Agendamento recorrente","Clientes fixos marcados toda semana, a cada 15 dias ou todo mês.",[1,1,1]],["Atendente automática no WhatsApp","Responde a qualquer hora, entende a mensagem e agenda.",[0,1,1]],["Acompanhamento ao vivo pelo tutor","Chegou, em banho, pronto: ele vê pelo celular.",[0,1,1]],["Clube de fidelidade","Cartela automática e aviso de prêmio.",[0,1,1]],["Indicadores e relatórios do negócio","Faturamento, ticket, clientes e ocupação com detalhes.",[0,0,1]],["Pix com baixa automática","O pagamento cai e o atendimento já fica pago.",[0,0,1]],["Nota fiscal automática","Sai ao marcar o pet como pronto.",[0,0,1]],["Caixa, DRE e relatório para o contador","Resultado do mês sem planilha.",[0,0,1]]];
 const PL=[["Agenda","Para começar",69,590,"Organiza a agenda e acaba com o vai e vem de mensagens para marcar."],["Agenda + WhatsApp","Mais escolhido",149,990,"A atendente responde e agenda por você, mesmo com a mão no banho."],["Gestão completa","Tudo integrado",199,1490,"Agenda, atendimento, clientes e financeiro no mesmo lugar."]];
 const R$=v=>v.toLocaleString("pt-BR");
 function rPlanos(){$("#plans").innerHTML=PL.map(([n,t,m,imp,d],i)=>`<button class="plan ${i===1?"best":""}" data-i="${i}"><span class="tag" style="${i===1?"":"background:#2b2340"}">${t}</span><h3>${n}</h3><div class="p">R$ ${m}<small> /mês</small></div><div class="set">implantação <s style="color:var(--ink3)">R$ ${R$(imp)}</s> <b style="color:var(--pink-d)">R$ ${R$(imp/2)}</b> fundadora</div><p class="empty" style="margin-top:6px">${d}</p><p class="empty" style="margin-top:6px"><b style="color:var(--ink)">${FEAT.filter(f=>f[2][i]).length}</b> de ${FEAT.length} recursos</p><div class="more">Ver o que está incluso ›</div></button>`).join("");

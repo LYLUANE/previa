@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Gih Groomer · Agenda e atendente automática</title>
+<style>
+:root{--rosa:#e8618c;--rosa2:#fbe3ec;--lilas:#7b5cc4;--lilas2:#efe9fb;--tinta:#2b2233;--cinza:#6f6677;--linha:#ece6ef;--fundo:#fffafc;--verde:#1f9d63;--wa:#075e54;--wabg:#e7ddd3}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--fundo);color:var(--tinta);line-height:1.45;padding-bottom:84px}
+.aviso{background:var(--tinta);color:#fff;font-size:12px;text-align:center;padding:7px 12px}
+header{background:linear-gradient(135deg,var(--rosa),var(--lilas));color:#fff;padding:26px 18px 54px;text-align:center;position:relative}
+.logo{width:68px;height:68px;border-radius:50%;background:#fff;color:var(--rosa);display:grid;place-items:center;margin:0 auto 10px;font-size:34px;box-shadow:0 6px 18px #0002}
+header h1{font-size:26px;letter-spacing:.3px}
+header p{opacity:.92;font-size:14px;margin-top:4px}
+.chips{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:12px}
+.chips span{background:#ffffff2b;border:1px solid #ffffff55;border-radius:99px;padding:3px 10px;font-size:12px}
+nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:-30px 12px 0;background:#fff;border-radius:16px;padding:6px;box-shadow:0 6px 20px #2b223314}
+nav button{flex:1;border:0;background:none;padding:10px 4px;border-radius:12px;font-weight:600;font-size:13px;color:var(--cinza);cursor:pointer}
+nav button.on{background:var(--rosa2);color:var(--rosa)}
+main{max-width:560px;margin:0 auto;padding:18px 14px}
+.tela{display:none}.tela.on{display:block}
+h2{font-size:20px;margin:6px 0 4px}
+.sub{color:var(--cinza);font-size:14px;margin-bottom:14px}
+.card{background:#fff;border:1px solid var(--linha);border-radius:16px;padding:14px;margin-bottom:12px}
+.lbl{font-size:12px;font-weight:700;color:var(--cinza);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+.servs{display:grid;gap:8px}
+.serv{display:flex;justify-content:space-between;align-items:center;border:1.5px solid var(--linha);border-radius:12px;padding:10px 12px;cursor:pointer;background:#fff;text-align:left;font:inherit;color:inherit}
+.serv b{display:block;font-size:15px}.serv small{color:var(--cinza)}
+.serv .p{font-weight:700;color:var(--lilas);white-space:nowrap}
+.serv.on{border-color:var(--rosa);background:var(--rosa2)}
+.seg{display:flex;gap:6px}.seg button{flex:1;border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px;font:inherit;font-size:14px;cursor:pointer}
+.seg button.on{border-color:var(--lilas);background:var(--lilas2);color:var(--lilas);font-weight:700}
+.dias{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.dia{min-width:58px;border:1.5px solid var(--linha);border-radius:12px;background:#fff;padding:8px 4px;text-align:center;cursor:pointer;font:inherit}
+.dia small{display:block;font-size:11px;color:var(--cinza)}.dia b{font-size:18px}
+.dia.on{border-color:var(--rosa);background:var(--rosa);color:#fff}.dia.on small{color:#fff}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.hora{border:1.5px solid var(--linha);background:#fff;border-radius:10px;padding:8px 0;font:inherit;font-size:14px;cursor:pointer}
+.hora.on{border-color:var(--rosa);background:var(--rosa);color:#fff}
+.hora:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}
+input{width:100%;border:1.5px solid var(--linha);border-radius:10px;padding:10px 12px;font:inherit;margin-top:6px}
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:16px;background:var(--rosa);color:#fff;cursor:pointer;margin-top:6px}
+.btn:disabled{background:#d9cfd6;cursor:not-allowed}
+.btn.sec{background:var(--lilas)}
+.resumo{font-size:14px;color:var(--cinza);margin:8px 0 0}
+/* WhatsApp */
+.wa{border-radius:18px;overflow:hidden;border:1px solid var(--linha);background:var(--wabg)}
+.wa-top{background:var(--wa);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 12px}
+.wa-top .av{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--rosa);display:grid;place-items:center;font-size:18px}
+.wa-top b{font-size:15px;display:block}.wa-top small{font-size:12px;opacity:.85}
+.wa-body{padding:12px 10px;min-height:260px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.msg{max-width:84%;padding:7px 10px 16px;border-radius:10px;font-size:14px;position:relative;white-space:pre-line;box-shadow:0 1px 1px #0001}
+.msg.in{background:#fff;align-self:flex-start;border-top-left-radius:2px}
+.msg.out{background:#d9fdd3;align-self:flex-end;border-top-right-radius:2px}
+.msg time{position:absolute;right:8px;bottom:3px;font-size:10px;color:#667}
+.msg a{color:#027eb5}
+.digit{align-self:flex-start;background:#fff;border-radius:10px;padding:8px 12px;font-size:13px;color:var(--cinza)}
+.wa-in{display:flex;gap:6px;padding:8px;background:#f0f0f0}
+.wa-in input{margin:0;border-radius:20px;border:0}
+.wa-in button{border:0;background:var(--verde);color:#fff;border-radius:50%;width:42px;height:42px;font-size:18px;cursor:pointer;flex:none}
+.sug{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.sug button{border:1px solid var(--linha);background:#fff;border-radius:99px;padding:6px 10px;font:inherit;font-size:13px;cursor:pointer;text-align:left}
+/* painel */
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kpi{background:#fff;border:1px solid var(--linha);border-radius:14px;padding:10px;text-align:center}
+.kpi b{display:block;font-size:22px;color:var(--rosa)}.kpi small{font-size:11px;color:var(--cinza)}
+.ag{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px dashed var(--linha)}
+.ag:last-child{border-bottom:0}
+.ag .h{font-weight:800;color:var(--lilas);width:48px;flex:none}
+.ag .i{flex:1}.ag .i b{font-size:15px}.ag .i small{display:block;color:var(--cinza);font-size:13px}
+.tag{font-size:11px;font-weight:700;border-radius:99px;padding:2px 8px;white-space:nowrap}
+.t-site{background:var(--lilas2);color:var(--lilas)}.t-bot{background:#dff6ea;color:var(--verde)}.t-man{background:#f1eef3;color:var(--cinza)}
+.novo{animation:pisca 1.6s ease 2}@keyframes pisca{50%{background:var(--rosa2)}}
+.diasel{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto}
+.vazio{color:var(--cinza);font-size:14px;text-align:center;padding:18px}
+/* planos */
+.plano{border:2px solid var(--linha);border-radius:18px;padding:16px;background:#fff;margin-bottom:12px;position:relative}
+.plano.dest{border-color:var(--rosa)}
+.plano .selo{position:absolute;top:-11px;right:14px;background:var(--rosa);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px}
+.plano h3{font-size:18px}.plano .v{font-size:28px;font-weight:800;color:var(--lilas);margin:6px 0 0}
+.plano .v small{font-size:14px;color:var(--cinza);font-weight:600}
+.plano .imp{font-size:13px;color:var(--cinza);margin-bottom:8px}
+.plano ul{list-style:none;font-size:14px}.plano li{padding:4px 0 4px 22px;position:relative}
+.plano li:before{content:"✓";position:absolute;left:0;color:var(--verde);font-weight:800}
+.int{display:grid;gap:8px;margin-top:6px}
+.int a{display:block;text-align:center;text-decoration:none;border-radius:14px;padding:13px;font-weight:700}
+.int .s{background:var(--verde);color:#fff}.int .n{background:#fff;border:1.5px solid var(--linha);color:var(--tinta)}
+footer{text-align:center;color:var(--cinza);font-size:12px;padding:18px 14px 30px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--tinta);color:#fff;padding:12px 16px;border-radius:14px;font-size:14px;transition:.35s;z-index:9;max-width:92%;text-align:center}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="aviso">✨ Demonstração feita para a Gih Groomer · dados fictícios · link temporário</div>
+<header>
+  <div class="logo">🐾</div>
+  <h1>Gih Groomer</h1>
+  <p>Banho e tosa com carinho em Botucatu</p>
+  <div class="chips"><span>Tosa bebê</span><span>Tosa na tesoura</span><span>Recuperação de pelagem</span></div>
+</header>
+
+<nav>
+  <button class="on" data-t="agendar">📅 Agendar</button>
+  <button data-t="whats">💬 WhatsApp</button>
+  <button data-t="painel">📋 Painel da Gi</button>
+  <button data-t="planos">💎 Valores</button>
+</nav>
+
+<main>
+<!-- 1. AGENDAR -->
+<section class="tela on" id="agendar">
+  <h2>Agende o banho do seu pet</h2>
+  <p class="sub">É assim que o tutor agenda pelo link da bio do Instagram, sem precisar esperar resposta.</p>
+  <div class="card"><div class="lbl">1. Serviço</div><div class="servs" id="servs"></div></div>
+  <div class="card"><div class="lbl">2. Porte do pet</div>
+    <div class="seg" id="porte"><button data-v="P" class="on">Pequeno</button><button data-v="M">Médio</button><button data-v="G">Grande</button></div></div>
+  <div class="card"><div class="lbl">3. Dia</div><div class="dias" id="dias"></div></div>
+  <div class="card"><div class="lbl">4. Horário</div><div class="horas" id="horas"></div></div>
+  <div class="card"><div class="lbl">5. Seus dados</div>
+    <input id="pet" placeholder="Nome do pet (ex.: Nina)">
+    <input id="tutor" placeholder="Seu nome">
+    <p class="resumo" id="resumo"></p>
+    <button class="btn" id="confirmar" disabled>Confirmar agendamento</button></div>
+  <div id="confirmacao"></div>
+</section>
+
+<!-- 2. WHATSAPP -->
+<section class="tela" id="whats">
+  <h2>Agendamento por mensagem</h2>
+  <p class="sub">O tutor escreve do jeito dele no WhatsApp. A atendente automática entende, oferece o horário livre e já lança na agenda da Gi. Teste escrevendo ou tocando num exemplo:</p>
+  <div class="sug" id="sug"></div>
+  <div class="wa">
+    <div class="wa-top"><div class="av">🐾</div><div><b>Gih Groomer</b><small id="wastatus">online</small></div></div>
+    <div class="wa-body" id="chat"></div>
+    <form class="wa-in" id="waform"><input id="wamsg" placeholder="Digite uma mensagem" autocomplete="off"><button>➤</button></form>
+  </div>
+  <p class="resumo">Quando o pedido foge do padrão (pet bravo, pelagem muito embolada, orçamento especial), a atendente passa a conversa para a Gi.</p>
+</section>
+
+<!-- 3. PAINEL -->
+<section class="tela" id="painel">
+  <h2>Painel da Gi</h2>
+  <p class="sub">Tudo que chega pelo link e pelo WhatsApp cai aqui sozinho. Na véspera, cada tutor recebe um lembrete automático.</p>
+  <div class="kpis"><div class="kpi"><b id="k1">0</b><small>agendados na semana</small></div><div class="kpi"><b id="k2">R$ 0</b><small>previsto na semana</small></div><div class="kpi"><b id="k3">0</b><small>vieram do WhatsApp</small></div></div>
+  <div class="diasel" id="diasel"></div>
+  <div class="card" id="lista"></div>
+  <div class="card"><div class="lbl">Lembrete que o tutor recebe na véspera</div>
+    <div class="wa"><div class="wa-body" style="min-height:0"><div class="msg in">Oi, Carla! 🐾 Lembrete: amanhã às 9h é o banho e tosa bebê da Mel aqui na Gih Groomer. Responda 1 para confirmar ou 2 para remarcar.<time>18:00</time></div><div class="msg out">1<time>18:04</time></div><div class="msg in">Confirmado! Até amanhã ✨<time>18:04</time></div></div></div></div>
+</section>
+
+<!-- 4. PLANOS -->
+<section class="tela" id="planos">
+  <h2>Quanto custa</h2>
+  <p class="sub">Dois jeitos de começar. Você pode iniciar pela agenda e ligar a atendente automática depois.</p>
+  <div class="plano">
+    <h3>📅 Agenda online</h3>
+    <div class="v">R$ 49<small>/mês</small></div>
+    <div class="imp">+ R$ 390 de implantação (uma vez)</div>
+    <ul><li>Link de agendamento para a bio do Instagram e o WhatsApp</li><li>Serviços, preços por porte e horários do seu jeito</li><li>Painel com a agenda do dia e da semana</li><li>Confirmação e lembrete pelo WhatsApp</li><li>Configuro tudo e te ensino a usar</li></ul>
+  </div>
+  <div class="plano dest"><span class="selo">mais completo</span>
+    <h3>💬 Agenda + atendente no WhatsApp</h3>
+    <div class="v">R$ 119<small>/mês</small></div>
+    <div class="imp">+ R$ 790 de implantação (uma vez)</div>
+    <ul><li>Tudo da Agenda online</li><li>Atendente automática que responde 24h no seu WhatsApp</li><li>Entende mensagens como “banho pro Thor sábado de manhã” e já agenda</li><li>Responde preço, endereço e dúvidas frequentes</li><li>Passa para você quando precisa de atenção pessoal</li></ul>
+  </div>
+  <div class="card"><div class="lbl">Te interessaria?</div>
+    <p class="sub" style="margin:0 0 8px">Montamos com a sua cara, seus serviços e seus preços. Sem fidelidade.</p>
+    <div class="int">
+      <a class="s" href="https://wa.me/5511995758331?text=Oi%20Evelyn!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20agenda%20da%20Gih%20Groomer%20e%20tenho%20interesse." target="_blank" rel="noopener">Tenho interesse, quero conversar</a>
+      <a class="n" href="https://wa.me/5511995758331?text=Oi%20Evelyn!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20Gih%20Groomer%20e%20tenho%20algumas%20d%C3%BAvidas." target="_blank" rel="noopener">Tenho dúvidas</a>
+    </div></div>
+</section>
+</main>
+<footer>Demonstração preparada pela Ordinatus · Botucatu<br>Pets, tutores e horários são fictícios</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+const SERV=[
+ {id:"banho",n:"Banho",d:"Banho, secagem, perfume e laço",p:{P:45,M:60,G:80},min:60},
+ {id:"higienica",n:"Banho + tosa higiênica",d:"Patinhas, barriga e partes íntimas",p:{P:60,M:75,G:95},min:90},
+ {id:"bebe",n:"Banho + tosa bebê",d:"Pelinho curtinho e fofo por igual",p:{P:75,M:90,G:120},min:120},
+ {id:"tesoura",n:"Tosa na tesoura",d:"Acabamento à mão, padrão da raça",p:{P:95,M:115,G:150},min:120},
+ {id:"pelagem",n:"Recuperação de pelagem",d:"Hidratação e desembolo",p:{P:70,M:85,G:110},min:90}];
+const HORAS=["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00"];
+const DN=["dom","seg","ter","qua","qui","sex","sáb"];
+const $=s=>document.querySelector(s);
+const hoje=new Date();hoje.setHours(0,0,0,0);
+const dias=[];for(let i=0;dias.length<7;i++){const d=new Date(hoje);d.setDate(d.getDate()+i);if(d.getDay()!==0)dias.push(d)}
+const key=d=>d.toISOString().slice(0,10);
+const fmt=d=>DN[d.getDay()]+" "+String(d.getDate()).padStart(2,"0")+"/"+String(d.getMonth()+1).padStart(2,"0");
+const brl=v=>"R$ "+v.toLocaleString("pt-BR");
+function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(()=>e.classList.remove("on"),2600)}
+
+// agenda fictícia inicial
+const FIC=[["Mel","Carla","bebe","P"],["Thor","Rafael","banho","G"],["Luna","Bia","higienica","P"],["Bob","Marcos","pelagem","M"],["Pipoca","Ana","banho","P"],["Fred","Lúcia","tesoura","M"],["Amora","Júlia","bebe","P"],["Zeca","Paulo","higienica","M"]];
+let AG=[];
+dias.forEach((d,di)=>{const qtd=[3,2,4,2,3,1][di%6];for(let j=0;j<qtd;j++){const f=FIC[(di*3+j)%FIC.length];AG.push({dia:key(d),hora:HORAS[(j*3+di)%HORAS.length],pet:f[0],tutor:f[1],serv:f[2],porte:f[3],orig:j%2?"site":"man"})}});
+const ocupado=(k,h)=>AG.some(a=>a.dia===k&&a.hora===h);
+const S=id=>SERV.find(s=>s.id===id);
+
+// abas
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>abrir(b.dataset.t));
+function abrir(t){document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("on",x.dataset.t===t));document.querySelectorAll(".tela").forEach(x=>x.classList.toggle("on",x.id===t));if(t==="painel")painel();window.scrollTo({top:0,behavior:"smooth"})}
+
+// 1. agendar
+let sel={serv:"banho",porte:"P",dia:key(dias[0]),hora:null};
+function rServ(){$("#servs").innerHTML=SERV.map(s=>`<button class="serv ${s.id===sel.serv?"on":""}" data-id="${s.id}"><span><b>${s.n}</b><small>${s.d}</small></span><span class="p">${brl(s.p[sel.porte])}</span></button>`).join("");document.querySelectorAll(".serv").forEach(b=>b.onclick=()=>{sel.serv=b.dataset.id;rServ();rRes()})}
+document.querySelectorAll("#porte button").forEach(b=>b.onclick=()=>{sel.porte=b.dataset.v;document.querySelectorAll("#porte button").forEach(x=>x.classList.toggle("on",x===b));rServ();rRes()});
+function rDias(){$("#dias").innerHTML=dias.map(d=>`<button class="dia ${key(d)===sel.dia?"on":""}" data-k="${key(d)}"><small>${DN[d.getDay()]}</small><b>${d.getDate()}</b></button>`).join("");document.querySelectorAll(".dia").forEach(b=>b.onclick=()=>{sel.dia=b.dataset.k;sel.hora=null;rDias();rHoras();rRes()})}
+function rHoras(){$("#horas").innerHTML=HORAS.map(h=>`<button class="hora ${h===sel.hora?"on":""}" data-h="${h}" ${ocupado(sel.dia,h)?"disabled":""}>${h}</button>`).join("");document.querySelectorAll(".hora").forEach(b=>b.onclick=()=>{sel.hora=b.dataset.h;rHoras();rRes()})}
+function rRes(){const s=S(sel.serv);const d=dias.find(x=>key(x)===sel.dia);const ok=sel.hora&&$("#pet").value.trim()&&$("#tutor").value.trim();$("#resumo").textContent=`${s.n} · ${brl(s.p[sel.porte])} · ${fmt(d)}${sel.hora?" às "+sel.hora:" (escolha o horário)"}`;$("#confirmar").disabled=!ok}
+["#pet","#tutor"].forEach(i=>$(i).oninput=rRes);
+$("#confirmar").onclick=()=>{const s=S(sel.serv),d=dias.find(x=>key(x)===sel.dia),pet=$("#pet").value.trim(),tutor=$("#tutor").value.trim();
+ AG.push({dia:sel.dia,hora:sel.hora,pet,tutor,serv:sel.serv,porte:sel.porte,orig:"site",novo:1});
+ $("#confirmacao").innerHTML=`<div class="card"><div class="lbl">O que o tutor recebe na hora, no WhatsApp</div><div class="wa"><div class="wa-body" style="min-height:0"><div class="msg in">Oi, ${tutor}! ✨ Agendamento confirmado na Gih Groomer:\n🐶 ${pet}\n✂️ ${s.n}\n📅 ${fmt(d)} às ${sel.hora}\n💰 ${brl(s.p[sel.porte])}\n\nNa véspera eu te mando um lembrete. Se precisar remarcar, é só responder aqui.<time>agora</time></div></div></div><button class="btn sec" onclick="abrir('painel')">Ver como chega no painel da Gi →</button></div>`;
+ sel.hora=null;rHoras();rRes();toast("Agendado! Já apareceu no painel da Gi");$("#confirmacao").scrollIntoView({behavior:"smooth"})};
+
+// 2. chatbot
+const chat=$("#chat");let ctx={};
+const hm=()=>{const n=new Date();return String(n.getHours()).padStart(2,"0")+":"+String(n.getMinutes()).padStart(2,"0")};
+function bolha(t,lado){const m=document.createElement("div");m.className="msg "+lado;m.innerHTML=t.replace(/</g,"&lt;")+`<time>${hm()}</time>`;chat.appendChild(m);chat.scrollTop=chat.scrollHeight}
+function bot(t,ms=900){const dg=document.createElement("div");dg.className="digit";dg.textContent="digitando…";chat.appendChild(dg);chat.scrollTop=chat.scrollHeight;$("#wastatus").textContent="digitando…";setTimeout(()=>{dg.remove();$("#wastatus").textContent="online";bolha(t,"in")},ms)}
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"");
+function entender(txt){const t=norm(txt),r={};
+ if(/tesoura/.test(t))r.serv="tesoura";else if(/bebe/.test(t))r.serv="bebe";else if(/higien/.test(t))r.serv="higienica";else if(/hidrat|pelagem|embol|desembol/.test(t))r.serv="pelagem";else if(/tosa/.test(t))r.serv="bebe";else if(/banho/.test(t))r.serv="banho";
+ if(/grande|labrador|golden|husky|pastor/.test(t))r.porte="G";else if(/medio|border|beagle|cocker/.test(t))r.porte="M";else if(/pequen|shih|spitz|lulu|york|poodle|maltes|pinscher/.test(t))r.porte="P";
+ if(/amanha/.test(t)){const d=new Date(hoje);d.setDate(d.getDate()+1);if(d.getDay()===0)d.setDate(d.getDate()+1);r.dia=key(d)}else if(/hoje/.test(t))r.dia=key(dias[0]);
+ else{const nm=["domingo","segunda","terca","quarta","quinta","sexta","sabado"];nm.forEach((n,i)=>{if(t.includes(n)){const d=dias.find(x=>x.getDay()===i);if(d)r.dia=key(d)}})}
+ const dm=t.match(/(\d{1,2})\/(\d{1,2})/);if(dm){const d=dias.find(x=>x.getDate()==dm[1]&&x.getMonth()+1==dm[2]);if(d)r.dia=key(d)}
+ const h=t.match(/(?:as |a |\b)(\d{1,2})(?:h|:00| horas)/);if(h){const hh=String(h[1]).padStart(2,"0")+":00";if(HORAS.includes(hh))r.hora=hh}
+ if(!r.hora){if(/manha/.test(t))r.turno="m";else if(/tarde/.test(t))r.turno="t"}
+ const p=txt.match(/\b(?:pr[oa]|para [oa]|da|do|d[ao] meu|d[ao] minha)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)/);if(p&&!/^(Gi|Gih|Groomer)$/.test(p[1]))r.pet=p[1];
+ const nome=txt.match(/(?:sou [oa]|meu nome e|meu nome é|aqui e [oa]|aqui é [oa])\s+([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)/i);if(nome)r.tutor=nome[1];
+ if(/preco|valor|quanto|custa/.test(t))r.preco=1;if(/onde|endereco|localiza/.test(t))r.end=1;if(/^(sim|pode|ok|isso|fechado|confirm|1\b)/.test(t))r.sim=1;
+ return r}
+function livre(dia,turno){return HORAS.filter(h=>!ocupado(dia,h)&&(!turno||(turno==="m"?h<"12":h>"12")))}
+function responder(txt){const r=entender(txt);
+ if(r.sim&&ctx.prop){const c=ctx;AG.push({dia:c.dia,hora:c.prop,pet:c.pet||"Pet",tutor:c.tutor||"Tutor(a)",serv:c.serv,porte:c.porte||"P",orig:"bot",novo:1});const d=dias.find(x=>key(x)===c.dia),s=S(c.serv);
+  bot(`Prontinho, agendado! ✨\n🐶 ${c.pet||"Seu pet"}\n✂️ ${s.n}\n📅 ${fmt(d)} às ${c.prop}\n💰 ${brl(s.p[c.porte||"P"])}\n\nNa véspera te mando um lembrete. Até lá! 🐾`);setTimeout(()=>toast("Lançado na agenda da Gi automaticamente"),1200);ctx={};return}
+ if(r.preco&&!r.serv){bot("Nossos valores para porte pequeno:\n• Banho: R$ 45\n• Banho + tosa higiênica: R$ 60\n• Banho + tosa bebê: R$ 75\n• Tosa na tesoura: R$ 95\n\nQuer agendar? Me diz o serviço, o dia e o nome do pet 🐶");return}
+ if(r.end){bot("Ficamos aqui em Botucatu 📍 (na versão final entra o endereço e o mapa). Quer aproveitar e já agendar?");return}
+ Object.assign(ctx,Object.fromEntries(Object.entries(r).filter(([k])=>["serv","porte","dia","hora","turno","pet","tutor"].includes(k))));
+ if(!ctx.serv){bot("Oi! Que bom te ver por aqui 🐾 Qual serviço você quer: banho, tosa higiênica, tosa bebê, tosa na tesoura ou recuperação de pelagem?");return}
+ if(!ctx.dia){bot(`Ótimo, ${S(ctx.serv).n.toLowerCase()}! Para qual dia? Tenho horários de ${fmt(dias[0])} a ${fmt(dias[6])}.`);return}
+ if(!ctx.pet){bot("E qual o nome do pet? 🐶");return}
+ let h=ctx.hora;const l=livre(ctx.dia,ctx.turno);
+ if(h&&ocupado(ctx.dia,h)){bot(`Às ${h} já está ocupado 😕 Tenho livre: ${livre(ctx.dia).slice(0,4).join(", ")}. Qual prefere?`);ctx.hora=null;return}
+ if(!h){if(!l.length){bot("Esse período está lotado 😕 Quer ver outro dia?");ctx.dia=null;return}h=l[0]}
+ ctx.prop=h;const d=dias.find(x=>key(x)===ctx.dia),s=S(ctx.serv);
+ bot(`Tenho ${fmt(d)} às ${h} para ${s.n.toLowerCase()} do ${ctx.pet}${ctx.porte?"":" (porte pequeno)"}, ${brl(s.p[ctx.porte||"P"])}. Posso confirmar?`)}
+$("#waform").onsubmit=e=>{e.preventDefault();const v=$("#wamsg").value.trim();if(!v)return;bolha(v,"out");$("#wamsg").value="";responder(v)};
+const EX=["Oi, quero banho pro Thor sábado de manhã","Quanto custa a tosa bebê?","Tem horário amanhã às 14h pra tosa higiênica da Mel?","Minha shih tzu Luna está com o pelo embolado, dá pra quinta?"];
+$("#sug").innerHTML=EX.map(x=>`<button>${x}</button>`).join("");
+document.querySelectorAll("#sug button").forEach(b=>b.onclick=()=>{bolha(b.textContent,"out");responder(b.textContent)});
+bot("Oi! Aqui é a atendente da Gih Groomer 🐾✨ Posso agendar banho e tosa para o seu pet. É só me dizer o serviço, o dia e o nome dele.",400);
+
+// 3. painel
+let pd=key(dias[0]);
+function painel(){const sem=AG.filter(a=>dias.some(d=>key(d)===a.dia));$("#k1").textContent=sem.length;$("#k2").textContent=brl(sem.reduce((t,a)=>t+S(a.serv).p[a.porte],0));$("#k3").textContent=sem.filter(a=>a.orig==="bot").length;
+ $("#diasel").innerHTML=dias.map(d=>{const n=AG.filter(a=>a.dia===key(d)).length;return `<button class="dia ${key(d)===pd?"on":""}" data-k="${key(d)}"><small>${DN[d.getDay()]} ${d.getDate()}</small><b>${n}</b></button>`}).join("");
+ document.querySelectorAll("#diasel .dia").forEach(b=>b.onclick=()=>{pd=b.dataset.k;painel()});
+ const l=AG.filter(a=>a.dia===pd).sort((a,b)=>a.hora.localeCompare(b.hora));const TG={site:["t-site","pelo link"],bot:["t-bot","pelo WhatsApp"],man:["t-man","manual"]};
+ $("#lista").innerHTML=l.length?l.map(a=>{const s=S(a.serv);return `<div class="ag ${a.novo?"novo":""}"><div class="h">${a.hora}</div><div class="i"><b>${a.pet}</b> <small>${s.n} · porte ${a.porte} · ${brl(s.p[a.porte])}<br>Tutor(a): ${a.tutor}</small></div><span class="tag ${TG[a.orig][0]}">${a.novo?"novo · ":""}${TG[a.orig][1]}</span></div>`}).join(""):`<div class="vazio">Nenhum agendamento neste dia</div>`;
+ const nv=AG.find(a=>a.novo&&a.dia!==pd);if(nv&&!l.some(a=>a.novo)){pd=nv.dia;painel();return}
+ setTimeout(()=>AG.forEach(a=>delete a.novo),3500)}
+
+rServ();rDias();rHoras();rRes();
+</script>
+</body>
+</html>

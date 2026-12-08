@@ -504,7 +504,7 @@ function drag(e){let sx=null,sy,ox,oy,moved=false,nh,nci;
   e.style.top=g._head+(nh-H0)*RH+2+"px";e.style.left=HW+nci*g._colW+2+"px";e.querySelector("span").textContent=hh(nh);
   e.classList.toggle("bad",!fits(K(g._days[nci]),nh,a.dur,a.id))});
  e.addEventListener("pointerup",()=>{if(sx==null)return;sx=null;const a=e._a,g=$("#grid");
-  if(!moved){abrir(a.id);return}
+  if(!moved){setTimeout(()=>abrir(a.id),60);return}
   const nd=K(g._days[nci]);
   if(fits(nd,nh,a.dur,a.id)){const old=DN[P(a.dia).getDay()]+" "+hh(a.h);a.dia=nd;a.h=nh;a.fresh=1;log(`${a.pet} remarcado de ${old} para ${DN[P(nd).getDay()]} ${hh(nh)} · ${a.tutor} avisado`,"var(--sky)");toast(`${a.pet} remarcado · ${a.tutor} recebe aviso no WhatsApp`)}else toast("Esse horário está ocupado");agenda()});
  e.addEventListener("pointercancel",()=>{sx=null;agenda()})}
@@ -530,7 +530,8 @@ function abrir(id){const novo=id==null;const a=novo?{id:null,dia:diaSel,h:9,dur:
   else{Object.assign(a,{dia,h,dur,pet,tutor:tut,sv,porte:pt,fresh:1});log(`${pet} atualizado · ${DN[P(dia).getDay()]} ${hh(h)}`,"var(--sky)");toast("Alterações salvas · tutor avisado")}
   diaSel=dia;ws=weekStart(P(dia));fecha();agenda()};
  $("#eClose").onclick=fecha;if(!novo)$("#eDel").onclick=()=>{AG=AG.filter(x=>x.id!==a.id);log(`${a.pet} cancelado · horário liberado`,"#c0392b");toast("Cancelado · horário liberado");fecha();agenda()};
- $("#sheet").classList.add("on")}
+ abrirSheet()}
+function abrirSheet(){const sh=$("#sheet");sh.classList.add("on");sh.style.pointerEvents="none";if(document.activeElement)document.activeElement.blur();setTimeout(()=>{sh.style.pointerEvents="";if(document.activeElement&&document.activeElement.tagName!=="BODY")document.activeElement.blur()},450)}
 function fecha(){$("#sheet").classList.remove("on")}
 $("#sheet").onclick=e=>{if(e.target.id==="sheet")fecha()};
 $("#novo").onclick=()=>abrir(null);

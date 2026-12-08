@@ -174,6 +174,36 @@ input:focus{outline:2px solid var(--ink);outline-offset:-1px}
 .fund b{display:block;font-size:15px}.fund p{font-size:13.5px;color:#d6d0c8;margin-top:2px}
 .plans.three{grid-template-columns:1fr}@media(min-width:900px){.plans.three{grid-template-columns:repeat(3,1fr)}}
 .plan .old{font-size:13px;color:var(--ink3);text-decoration:line-through;margin-right:6px}
+.phones{display:grid;gap:12px}@media(min-width:700px){.phones{grid-template-columns:1fr 1fr}}
+.ph{background:#1d1b19;border-radius:26px;padding:10px}
+.ph-cap{color:#cfc9c1;font-size:12px;text-align:center;padding:2px 0 8px}
+.ph-s{background:var(--paper);border-radius:18px;padding:14px;min-height:430px;position:relative;overflow:hidden}
+.gi-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px;margin-bottom:10px}
+.gi-card small{color:var(--ink3);font-size:12px;display:block}.gi-card b{font-size:20px;display:block}.gi-card span{font-size:13px;color:var(--ink2)}
+.gi-btns{display:grid;gap:8px}
+.gi-btns button{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:13px;text-align:left;font-size:15px;font-weight:600;display:flex;justify-content:space-between;align-items:center}
+.gi-btns button small{font-weight:400;color:var(--ink3);font-size:12px}
+.gi-btns button.done{background:#e3f6f1;border-color:#00a383;color:#0b5546}
+.gi-btns button.next{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.gi-btns button:disabled{opacity:.45;cursor:default}
+.tr-h{border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
+.tr-h b{font:600 18px Georgia,serif;display:block}.tr-h small{color:var(--ink3);font-size:13px}
+.tl{list-style:none;position:relative}
+.tl li{position:relative;padding:0 0 18px 30px;color:var(--ink3);font-size:14.5px}
+.tl li:before{content:"";position:absolute;left:8px;top:16px;bottom:-2px;width:2px;background:var(--line)}
+.tl li:last-child:before{display:none}
+.tl li i{position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);background:var(--card)}
+.tl li b{display:block;font-weight:600}.tl li small{font-size:12.5px}
+.tl li.ok{color:var(--ink)}.tl li.ok i{background:#00a383;border-color:#00a383}
+.tl li.ok:before{background:#00a383}
+.tl li.cur{color:var(--ink)}.tl li.cur i{border-color:var(--rose);box-shadow:0 0 0 4px #c2416a33;animation:pul 1.4s infinite}
+@keyframes pul{50%{box-shadow:0 0 0 7px #c2416a11}}
+.tr-foot{font-size:13.5px;color:var(--ink2);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.tr-foot.pronto{background:#e3f6f1;border-color:#00a383;color:#0b5546;font-weight:600}
+.push{position:absolute;left:10px;right:10px;top:-90px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 8px 24px #0003;font-size:13.5px;transition:top .4s}
+.push b{display:block;font-size:12px;color:#00a383}
+.push.on{top:10px}
+.cal-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.cal-btns a{display:block;text-align:center;text-decoration:none;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:11px 6px;font-weight:600;font-size:14px}
 footer{text-align:center;color:var(--ink3);font-size:12px;padding:0 14px 30px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translate(-50%,100px);background:var(--ink);color:#fff;padding:11px 16px;border-radius:8px;font-size:14px;transition:.3s;z-index:50;max-width:92%;text-align:center}
 .toast.on{transform:translate(-50%,0)}
@@ -186,6 +216,7 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:0 14px 30px}
   <div class="tabs">
     <button data-v="painel" class="on">Painel</button>
     <button data-v="whats">Atendimento no WhatsApp</button>
+    <button data-v="acomp">Acompanhamento</button>
     <button data-v="negocio">Seu negócio</button>
     <button data-v="agendar">Link de agendamento</button>
     <button data-v="planos">Valores</button>
@@ -262,6 +293,37 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:0 14px 30px}
     <table class="dre"><tr><td>Receita de serviços</td><td>R$ 13.020</td></tr><tr><td class="neg">Produtos (shampoo, perfume, laços)</td><td class="neg">− R$ 1.560</td></tr><tr><td class="neg">Ajudante</td><td class="neg">− R$ 2.600</td></tr><tr><td class="neg">Aluguel, água e luz</td><td class="neg">− R$ 2.200</td></tr><tr><td class="neg">Taxas de Pix e cartão</td><td class="neg">− R$ 180</td></tr><tr><td class="neg">Impostos</td><td class="neg">− R$ 780</td></tr><tr><td class="neg">Sistema</td><td class="neg">− R$ 199</td></tr><tr class="tot"><td>Lucro do mês</td><td>R$ 5.501</td></tr></table></div>
 </section>
 
+<!-- ACOMPANHAMENTO -->
+<section class="view" id="acomp">
+  <h2>Acompanhamento ao vivo</h2>
+  <p class="lead">Diferencial opcional. Na confirmação, o tutor recebe um link para acompanhar o pet. Você atualiza com um toque no celular e ele vê na hora. Quando termina, ele recebe o aviso no WhatsApp para vir buscar.</p>
+  <div class="phones">
+    <div class="ph"><div class="ph-cap">No celular da Gi</div>
+      <div class="ph-s">
+        <div class="gi-card"><small>Atendimento agora</small><b>Mel</b><span>Banho + tosa bebê · tutora Carla</span></div>
+        <div class="gi-btns" id="giBtns"></div>
+        <button class="btn ghost" id="acReset" style="margin-top:8px">Recomeçar demonstração</button>
+      </div></div>
+    <div class="ph"><div class="ph-cap">No celular da Carla, tutora</div>
+      <div class="ph-s">
+        <div class="tr-h"><b>Gih Groomer</b><small>Acompanhe o atendimento da Mel</small></div>
+        <ol class="tl" id="tl"></ol>
+        <div class="tr-foot" id="trFoot"></div>
+        <div class="push" id="push"><b>WhatsApp · Gih Groomer</b><span id="pushTxt"></span></div>
+      </div></div>
+  </div>
+  <div class="box" style="margin-top:12px"><div class="cap">Como o tutor fica sabendo</div>
+    <div class="wa"><div class="wa-b" style="height:auto">
+      <div class="m c">oi Carla! horário confirmado 😊
+banho + tosa bebê da Mel, amanhã às 9h, R$ 75
+
+salva na sua agenda: gihgroomer.com.br/agenda/mel
+no dia, dá pra acompanhar a Mel por aqui: gihgroomer.com.br/mel<time>18:20</time></div>
+      <div class="m c">bom dia! passando pra lembrar que hoje às 9h a Mel tem banho e tosa bebê aqui com a gente. te esperamos!<time>07:30</time></div>
+    </div></div>
+    <p class="sum">Quem não quiser acompanhar recebe só a confirmação, o lembrete e o aviso de pronto.</p></div>
+</section>
+
 <!-- AGENDAR -->
 <section class="view" id="agendar">
   <h2>Link de agendamento</h2>
@@ -283,15 +345,15 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:0 14px 30px}
   <div class="plans three">
     <div class="plan"><div class="tag">Para começar</div><h3>Agenda online</h3>
       <div class="p">R$ 69<small> /mês</small></div><div class="set">+ R$ 590 de implantação</div>
-      <ul><li>Link de agendamento para a bio e o WhatsApp</li><li>Painel com agenda do dia e da semana</li><li>Confirmação e lembrete automáticos</li><li>Aviso de pet pronto com um toque</li><li>Configuração e treinamento</li></ul></div>
+      <ul><li>Link de agendamento para a bio e o WhatsApp</li><li>Painel com agenda do dia e da semana</li><li>Confirmação e lembrete automáticos</li><li>Horário salvo na agenda do tutor (Google ou iPhone)</li><li>Aviso de pet pronto com um toque</li><li>Configuração e treinamento</li></ul></div>
     <div class="plan"><div class="tag">Mais escolhido</div><h3>Agenda + atendimento no WhatsApp</h3>
       <div class="p">R$ 149<small> /mês</small></div><div class="set">+ R$ 990 de implantação</div>
-      <ul><li>Tudo da agenda online</li><li>Atendente que responde a qualquer hora</li><li>Entende a mensagem, pergunta o que falta e agenda</li><li>Responde preço, endereço e dúvidas</li><li>Passa para você o que pede atenção pessoal</li></ul></div>
+      <ul><li>Tudo da agenda online</li><li>Atendente que responde a qualquer hora</li><li>Entende a mensagem, pergunta o que falta e agenda</li><li>Responde preço, endereço e dúvidas</li><li>Passa para você o que pede atenção pessoal</li><li>Acompanhamento ao vivo pelo tutor</li></ul></div>
     <div class="plan hi"><div class="tag">Gestão completa</div><h3>Sistema integrado</h3>
       <div class="p">R$ 199<small> /mês</small></div><div class="set">+ R$ 1.490 de implantação</div>
       <ul><li>Tudo dos planos anteriores</li><li>Relatório do negócio todo mês</li><li>Pix com baixa automática</li><li>Nota fiscal automática</li><li>Caixa, DRE e relatório para o contador</li></ul></div>
   </div>
-  <div class="fund"><b>Condição de cliente fundadora: metade da implantação</b><p>Para os primeiros negócios de Botucatu: implantação com 50% de desconto em troca de autorizar mostrarmos o sistema como exemplo, sem dados dos seus clientes. Mensalidade sem fidelidade. Taxas do banco e do emissor de nota, quando houver, ficam à parte.</p></div>
+  <div class="fund"><b>Condição de cliente fundadora: metade da implantação</b><p>Para os primeiros negócios de Botucatu: implantação com 50% de desconto em troca de autorizar mostrarmos o sistema como exemplo, sem dados dos seus clientes. O acompanhamento ao vivo também pode entrar na Agenda online por + R$ 19/mês. Mensalidade sem fidelidade. Taxas do banco e do emissor de nota, quando houver, ficam à parte.</p></div>
 <div class="box" style="margin-top:12px"><div class="cap">Faz sentido para você?</div>
     <div class="cta">
       <a class="y" href="https://wa.me/5511995758331?text=Oi%20Evelyn!%20Vi%20a%20demonstra%C3%A7%C3%A3o%20da%20agenda%20da%20Gih%20Groomer%20e%20quero%20conversar." target="_blank" rel="noopener">Quero conversar sobre isso</a>
@@ -404,7 +466,8 @@ function roteiros(){
   ["c",`${hh(h1)}`],
   ["g",`fechado! só confirmando:\nbanho + tosa higiênica da Mel, ${fmtD(sab)} às ${hh(h1)}, R$ 60\n\nposso confirmar?`],
   ["c","pode sim"],
-  ["g","prontinho, tá marcado! um dia antes eu te mando mensagem pra lembrar"],
+  ["g","prontinho, tá marcado! aqui o link pra salvar na sua agenda: gihgroomer.com.br/agenda/mel
+no dia, se quiser, dá pra acompanhar o banho dela por esse mesmo link 🐶"],
   ["do",()=>lancar({dia:K(sab),h:h1,dur:1,pet:"Mel",tutor:"Carla",sv:"higienica",porte:"P",orig:"whats"})]],
   nota:"Ela já tinha serviço, pet, raça e dia. A atendente só ofereceu os horários livres, confirmou e lançou na agenda."},
  faltando:{t:"Faltando informação",s:"ela pergunta o que falta",tutor:"Rafael",msgs:[
@@ -415,7 +478,7 @@ function roteiros(){
   ["c","sexta"],
   ["g",`combinado então:\nbanho do Thor, ${fmtD(sex)} às ${hh(h2)}, R$ 80\n\nconfirmo pra você?`],
   ["c","confirma"],
-  ["g","confirmado! qualquer coisa é só me chamar aqui"],
+  ["g","confirmado! te mandei o link pra salvar o horário na sua agenda. qualquer coisa é só me chamar aqui"],
   ["do",()=>lancar({dia:K(sex),h:h2,dur:1.5,pet:"Thor",tutor:"Rafael",sv:"banho",porte:"G",orig:"whats"})]],
   nota:"A primeira mensagem não tinha serviço, pet nem dia. Ela pediu só isso, calculou preço e tempo pelo porte e sugeriu horários que cabem."},
  preco:{t:"Começa pelo preço",s:"dúvida que vira agendamento",tutor:"Ana",msgs:[
@@ -451,6 +514,14 @@ async function tocar(k){const my=++rodando;R=roteiros();const r=R[k];$$("#scen b
  if(!r.alerta)toast("Agendamento lançado na agenda");else toast("A Gi foi avisada")}
 function add(t,w){const m=document.createElement("div");m.className="m "+w;m.innerHTML=t.replace(/</g,"&lt;")+(w==="sys"?"":`<time>${new Date().toTimeString().slice(0,5)}</time>`);const c=$("#chat");c.appendChild(m);c.scrollTop=c.scrollHeight}
 
+// salvar na agenda do tutor (Google Agenda e .ics para iPhone/Outlook)
+function calLinks(o){const d=new Date(o.dia+"T00:00");const st=new Date(d);st.setHours(Math.floor(o.h),Math.round((o.h%1)*60));const en=new Date(st.getTime()+o.dur*3600e3);
+ const f=x=>x.getFullYear()+String(x.getMonth()+1).padStart(2,"0")+String(x.getDate()).padStart(2,"0")+"T"+String(x.getHours()).padStart(2,"0")+String(x.getMinutes()).padStart(2,"0")+"00";
+ const tit=`${SV[o.sv].n} d${/a$/i.test(o.pet)?"a":"o"} ${o.pet} · Gih Groomer`,det=`Valor: ${brl(SV[o.sv].p[o.porte])}. Para remarcar, responda no WhatsApp da Gih Groomer.`;
+ const g="https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent(tit)+"&dates="+f(st)+"/"+f(en)+"&details="+encodeURIComponent(det)+"&location="+encodeURIComponent("Gih Groomer, Botucatu");
+ const ics=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Gih Groomer//Agenda//PT","BEGIN:VEVENT","UID:"+Date.now()+"@gihgroomer","DTSTAMP:"+f(new Date()),"DTSTART:"+f(st),"DTEND:"+f(en),"SUMMARY:"+tit,"DESCRIPTION:"+det,"LOCATION:Gih Groomer\\, Botucatu","BEGIN:VALARM","TRIGGER:-PT2H","ACTION:DISPLAY","DESCRIPTION:"+tit,"END:VALARM","END:VEVENT","END:VCALENDAR"].join("\r\n");
+ return `<div class="cal-btns"><a href="${g}" target="_blank" rel="noopener">Salvar no Google Agenda</a><a href="data:text/calendar;charset=utf-8,${encodeURIComponent(ics)}" download="gih-groomer.ics">Salvar no iPhone / Outlook</a></div>`}
+
 // LINK DE AGENDAMENTO
 const dias=[];for(let i=0;dias.length<7;i++){const d=addD(today,i);if(d.getDay())dias.push(d)}
 let sel={sv:"banho",porte:"P",dia:K(dias[0]),h:null};
@@ -461,8 +532,8 @@ function rSlots(){const dur=SV[sel.sv].dur[sel.porte];$("#slots").innerHTML=SLOT
 function rSum(){const s=SV[sel.sv],d=new Date(sel.dia+"T12:00");$("#sum").textContent=`${s.n} · ${brl(s.p[sel.porte])} · ${DNL[d.getDay()]}, ${dm(d)}${sel.h!=null?" às "+hh(sel.h):""}`;$("#ok").disabled=!(sel.h!=null&&$("#pet").value.trim()&&$("#tutor").value.trim())}
 ["#pet","#tutor"].forEach(i=>$(i).oninput=rSum);
 $("#ok").onclick=()=>{const s=SV[sel.sv],d=new Date(sel.dia+"T12:00"),pet=$("#pet").value.trim(),tutor=$("#tutor").value.trim();
- lancar({dia:sel.dia,h:sel.h,dur:s.dur[sel.porte],pet,tutor,sv:sel.sv,porte:sel.porte,orig:"link"});
- $("#conf").innerHTML=`<div class="box"><div class="cap">O que ${tutor} recebe no WhatsApp</div><div class="wa"><div class="wa-b" style="height:auto"><div class="m c">oi ${tutor}! seu horário tá confirmado 😊\n${s.n.toLowerCase()} d${/a$/i.test(pet)?"a":"o"} ${pet}, ${DNL[d.getDay()]} (${dm(d)}) às ${hh(sel.h)}, ${brl(s.p[sel.porte])}\n\num dia antes eu te lembro. se precisar mudar é só responder aqui<time>agora</time></div></div></div><button class="btn ghost" onclick="go('painel')">Ver como chega no painel</button></div>`;
+ const novo={dia:sel.dia,h:sel.h,dur:s.dur[sel.porte],pet,tutor,sv:sel.sv,porte:sel.porte,orig:"link"};lancar(novo);
+ $("#conf").innerHTML=`<div class="box"><div class="cap">O que ${tutor} recebe no WhatsApp</div><div class="wa"><div class="wa-b" style="height:auto"><div class="m c">oi ${tutor}! seu horário tá confirmado 😊\n${s.n.toLowerCase()} d${/a$/i.test(pet)?"a":"o"} ${pet}, ${DNL[d.getDay()]} (${dm(d)}) às ${hh(sel.h)}, ${brl(s.p[sel.porte])}\n\nsalva na sua agenda com um toque: o link abaixo já coloca o horário no Google Agenda ou no iPhone\nquer acompanhar no dia? gihgroomer.com.br/acompanhar\n\num dia antes eu te lembro. se precisar mudar é só responder aqui<time>agora</time></div></div></div>${calLinks(novo)}<p class="sum">O evento já vai com dia, horário, duração, valor e um alerta 2 horas antes.</p><button class="btn ghost" onclick="go('painel')">Ver como chega no painel</button></div>`;
  sel.h=null;rSlots();rSum();toast("Agendado e já no painel");$("#conf").scrollIntoView({behavior:"smooth"})};
 
 // NEGÓCIO
@@ -481,6 +552,17 @@ function hover(el,txt){el.onmousemove=e=>{tip.textContent=txt;tip.style.display=
  const bk=[["Belinha","Rose",52,"tosa bebê"],["Max","Diego",48,"banho"],["Nina","Sônia",61,"tosa na tesoura"]];
  $("#back").innerHTML=bk.map(([p,t,d,s],i)=>`<li><div>${p} <small>${t} · ${d} dias sem vir · costuma fazer ${s}</small></div><button data-i="${i}">Chamar</button></li>`).join("");
  $$("#back button").forEach(b=>b.onclick=()=>{const [p,t,d,s]=bk[b.dataset.i];const f=/a$/i.test(p);$("#backPrev").innerHTML=`<div class="wa" style="margin-top:8px"><div class="wa-b" style="height:auto"><div class="m g">oi ${t}! tudo bem? faz um tempinho que ${f?"a":"o"} ${p} não vem aqui, já tá na hora d${s==="banho"?"o":"a"} ${s} né 😄 essa semana tenho horário na sexta à tarde, quer que eu reserve?<time>agora</time></div></div></div><p class="sum">Mensagem pronta: você só aperta enviar, ou deixa a atendente mandar sozinha.</p>`;$("#backPrev").classList.add("on");b.textContent="Enviado";b.disabled=true})})();
+
+// ACOMPANHAMENTO
+const ETAPAS=[["chegou","Chegou","a Mel chegou e já tá com a gente"],["banho","Em banho","banho com shampoo hipoalergênico"],["tosa","Secando e tosando","secagem e tosa bebê"],["pronto","Prontinha!","pode vir buscar quando quiser"]];
+let acI=0;
+function rAcomp(){const hr=["9h02","9h10","9h45","10h28"];
+ $("#giBtns").innerHTML=ETAPAS.map(([k,n],i)=>`<button data-i="${i}" class="${i<acI?"done":i===acI?"next":""}" ${i!==acI?"disabled":""}>${n}<small>${i<acI?"feito "+hr[i]:i===acI?"tocar para avisar":""}</small></button>`).join("");
+ $$("#giBtns button").forEach(b=>b.onclick=()=>{acI++;rAcomp();if(acI===ETAPAS.length){$("#pushTxt").textContent="a Mel já tá prontinha e cheirosa! pode vir buscar quando quiser 🐶";$("#push").classList.add("on");toast("Carla avisada no WhatsApp");setTimeout(()=>$("#push").classList.remove("on"),4200)}});
+ $("#tl").innerHTML=[["conf","Agendado","hoje às 9h · banho + tosa bebê"]].concat(ETAPAS).map(([k,n,d],i)=>{const st=i===0||i<=acI?"ok":i===acI+1?"cur":"";return `<li class="${st}"><i></i><b>${n}</b><small>${st==="ok"&&i>0?hr[i-1]+" · ":""}${d}</small></li>`}).join("");
+ const f=$("#trFoot");if(acI>=ETAPAS.length){f.className="tr-foot pronto";f.textContent="A Mel está pronta para buscar."}else{f.className="tr-foot";f.textContent=acI===0?"Assim que a Mel chegar, isto aqui atualiza sozinho.":"Previsão de término: "+["10h30","10h30","10h30"][acI-1]+"."}}
+$("#acReset").onclick=()=>{acI=0;rAcomp()};
+rAcomp();
 
 rSvc();rDays();rSlots();rSum();rScen();dash();addEventListener("resize",()=>{if($("#painel").classList.contains("on"))dash()});
 </script>

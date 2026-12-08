@@ -605,7 +605,7 @@ function rPlanos(){$("#plans").innerHTML=PL.map(([n,t,m,imp,d],i)=>`<button clas
  $$("#cmp tr").forEach((tr,ri)=>{if(!ri)return;tr.onmouseenter=()=>{const v=FEAT[ri-1][2];$$(".plan").forEach((p,i)=>p.classList.toggle("hov",!!v[i]))};tr.onmouseleave=()=>$$(".plan").forEach(p=>p.classList.remove("hov"))})}
 function plano(i){const [n,t,m,imp,d]=PL[i],inc=FEAT.filter(f=>f[2][i]),no=FEAT.filter(f=>!f[2][i]);
  $("#sheetIn").innerHTML=`<div class="grab"></div><span class="chip c-pink">${t}</span><h2 style="margin-top:6px">${n}</h2><p class="lead">${d}</p><div class="row card" style="background:var(--pink-s);border:0;box-shadow:none"><div><b style="font-size:26px;font-weight:900">R$ ${m}</b><span class="empty"> /mês</span></div><div style="text-align:right"><small class="empty">implantação</small><br><b>R$ ${R$(imp/2)}</b> <s class="empty">R$ ${R$(imp)}</s></div></div><div class="cap" style="margin-top:6px">Está incluso</div><ul class="inc">${inc.map(([f,dd])=>`<li>${f}<small>${dd}</small></li>`).join("")}</ul>${no.length?`<div class="cap" style="margin-top:12px">Não está incluso (dá para ligar depois)</div><ul class="inc no">${no.map(([f,dd])=>`<li>${f}<small>${dd}</small></li>`).join("")}</ul>`:""}<div class="cta" style="margin-top:14px"><a class="y" href="https://wa.me/5511995758331?text=${encodeURIComponent("Oi Evelyn! Tenho interesse no plano "+n+" para a Gih Groomer.")}" target="_blank" rel="noopener">Quero o plano ${n}</a></div><button class="btn sec" style="margin-top:8px" onclick="fecha()">Voltar</button>`;
- $("#sheet").classList.add("on")}
+ abrirSheet()}
 
 go("inicio");rScen();rVivo();rFid();rPortes();rSvc();rDays();rSlots();rSum();rPlanos();
 addEventListener("resize",()=>{if($("#agenda").classList.contains("on"))agenda()});

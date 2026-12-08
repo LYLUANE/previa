@@ -233,6 +233,7 @@ function entender(txt){const t=norm(txt),r={};
  const h=t.match(/(?:as |a |\b)(\d{1,2})(?:h|:00| horas)/);if(h){const hh=String(h[1]).padStart(2,"0")+":00";if(HORAS.includes(hh))r.hora=hh}
  if(!r.hora){if(/manha/.test(t))r.turno="m";else if(/tarde/.test(t))r.turno="t"}
  const p=txt.match(/\b(?:pr[oa]|para [oa]|da|do|d[ao] meu|d[ao] minha)\s+([A-ZÁÉÍÓÚÂÊÔÃÕÇ][a-záéíóúâêôãõç]+)/);if(p&&!/^(Gi|Gih|Groomer)$/.test(p[1]))r.pet=p[1];
+ const p2=txt.match(/(?:tzu|spitz|poodle|lulu|york|maltês|maltes|pinscher|cachorr[oa]|cadel[ao]|gat[oa]|labrador|golden)\s+([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)/i);if(!r.pet&&p2)r.pet=p2[1][0].toUpperCase()+p2[1].slice(1);
  const nome=txt.match(/(?:sou [oa]|meu nome e|meu nome é|aqui e [oa]|aqui é [oa])\s+([A-ZÁÉÍÓÚ][a-záéíóúãõç]+)/i);if(nome)r.tutor=nome[1];
  if(/preco|valor|quanto|custa/.test(t))r.preco=1;if(/onde|endereco|localiza/.test(t))r.end=1;if(/^(sim|pode|ok|isso|fechado|confirm|1\b)/.test(t))r.sim=1;
  return r}

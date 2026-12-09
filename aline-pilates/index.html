@@ -124,12 +124,13 @@ footer{text-align:center;color:var(--ink3);font-size:12px;padding:10px 14px 30px
 
 <section id="google">
   <h2>Como você aparece hoje</h2>
-  <p class="lead">Pesquisamos “pilates Botucatu” e “fisioterapia Botucatu” no Google. Quem procura ainda não encontra o seu estúdio, e é aí que mora a oportunidade.</p>
+  <p class="lead">Pesquisamos “pilates Botucatu” e “fisioterapia Botucatu” no Google Maps em dezembro. Seu perfil tem nota máxima, mas ainda não aparece entre os primeiros resultados dessas buscas, e é aí que mora a oportunidade.</p>
   <div class="card"><ul class="chk">
-    <li><span class="i c-bad">!</span><div><b>Perfil no Google Maps</b><p>Não encontramos um perfil com o seu nome. Criar e completar (endereço, horários, fotos, serviços) faz você aparecer para quem procura perto.</p></div></li>
-    <li><span class="i c-warn">★</span><div><b>Avaliações</b><p>Sem avaliações ainda. Um pedido automático depois da aula para os alunos satisfeitos faz as primeiras estrelas virem rápido.</p></div></li>
-    <li><span class="i c-warn">⌁</span><div><b>Página com agendamento</b><p>Uma página simples com seus serviços, sua formação e um botão para marcar avaliação, para colocar no Instagram e no Google.</p></div></li>
-    <li><span class="i c-ok">✓</span><div><b>WhatsApp ativo</b><p>Você já responde rápido. Dá para deixar lembretes e reposições no automático e sobrar tempo para as aulas.</p></div></li>
+    <li><span class="i c-ok">★</span><div><b>Avaliações</b><p>Nota 5,0 com 20 avaliações, todas elogiando o atendimento. A mais recente é de uns 4 meses atrás: um pedido de avaliação depois da aula mantém as estrelas chegando, e isso pesa no ranking.</p></div></li>
+    <li><span class="i c-warn">!</span><div><b>Busca por pilates e fisioterapia</b><p>Nas buscas “pilates Botucatu” e “fisioterapia Botucatu” o seu perfil não aparece entre os primeiros. Somar a categoria “Estúdio de pilates”, fotos do espaço e publicações no perfil ajuda o Google a te mostrar para quem procura.</p></div></li>
+    <li><span class="i c-warn">☎</span><div><b>Contato desencontrado</b><p>O telefone do perfil no Google é diferente do WhatsApp que você usa, e o perfil comercial do WhatsApp aparece como “Compras e varejo” e “aberta 24 horas”. Deixar tudo igual evita perder quem tenta falar com você.</p></div></li>
+    <li><span class="i c-warn">⌁</span><div><b>Página com agendamento</b><p>O perfil ainda não tem site. Uma página com seus serviços, sua formação e o botão de agendar (pode ser o link do sistema que você já usa) entra no Google e na bio do Instagram.</p></div></li>
+    <li><span class="i c-ok">✓</span><div><b>Instagram ativo</b><p>Vídeos educativos e link do WhatsApp na bio. Falta só citar o pilates na bio e colocar o link de agendamento.</p></div></li>
   </ul></div>
 </section>
 
@@ -209,7 +210,7 @@ const PAY=[["Cláudia","2x por semana · R$ 260","pago","c-ok","pago no Pix · 0
 $("#pay").innerHTML=PAY.map(([n,p,s,c,d])=>`<li><div>${n}<small>${p} · ${d}</small></div><span class="chip ${c}">${s}</span></li>`).join("");
 
 // planos
-const PL=[["Começo","Para aparecer",49,390,["Perfil no Google criado e completo","Página com serviços e botão de avaliação","Pedido automático de avaliação","Lembrete de aula no WhatsApp"]],["Estúdio","Mais indicado",99,690,["Tudo do Começo","Agenda de turmas com vagas","Falta vira reposição automática","Mensalidade no Pix com baixa sozinha"]],["Estúdio completo","Tudo integrado",149,990,["Tudo do Estúdio","Atendente no WhatsApp para pessoas novas","Ficha de avaliação e evolução do aluno","Relatório do mês e financeiro"]]];
+const PL=[["Começo","Para aparecer",49,390,["Perfil no Google otimizado e completo","Página com serviços e botão de avaliação","Pedido automático de avaliação","Lembrete de aula no WhatsApp"]],["Estúdio","Mais indicado",99,690,["Tudo do Começo","Agenda de turmas com vagas","Falta vira reposição automática","Mensalidade no Pix com baixa sozinha"]],["Estúdio completo","Tudo integrado",149,990,["Tudo do Estúdio","Atendente no WhatsApp para pessoas novas","Ficha de avaliação e evolução do aluno","Relatório do mês e financeiro"]]];
 $("#plans").innerHTML=PL.map(([n,t,m,imp,f],i)=>`<button class="plan ${i===1?"best":""}" data-i="${i}"><span class="tg" style="${i===1?"":"background:#26302b"}">${t}</span><h3>${n}</h3><div class="p">R$ ${m}<small> /mês</small></div><div class="set">implantação <s style="color:var(--ink3)">R$ ${imp}</s> <b style="color:var(--sage-d)">R$ ${imp/2}</b> fundadora</div><ul>${f.map(x=>`<li>${x}</li>`).join("")}</ul></button>`).join("");
 $$(".plan").forEach(b=>b.onclick=()=>{$$(".plan").forEach(x=>x.classList.toggle("on",x===b));resp.plano=PL[b.dataset.i][0];link();toast("Plano "+PL[b.dataset.i][0]+" marcado nas respostas")});
 

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3f8f78">
+<title>Espaço Viva Bem · prévia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#24292e;--ink2:#565e66;--ink3:#98a0a8;--line:#e6e9ec;--bg:#f7f8f9;--c1:#3f8f78;--c2:#a5cf8c;--cs:#e7f3ec;--ok:#e7f4ec;--okd:#2f7a4f;--warn:#fdf2e0;--warnd:#94620a;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 22px -12px rgba(0,0,0,.18);--r:18px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:15px/1.5 Nunito,ui-rounded,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.demo{background:var(--ink);color:#e6e9ec;font-size:11.5px;text-align:center;padding:6px 12px}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 40px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;border-radius:0 0 30px 30px;padding:26px 18px 24px;margin:0 -14px 18px;text-align:center}
+.hero .mk{width:76px;height:76px;border-radius:50%;background:#fff;margin:0 auto 10px;display:grid;place-items:center;font-size:38px;box-shadow:0 10px 24px -12px rgba(0,0,0,.35);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.hero h1{font-size:25px;font-weight:900}.hero p{opacity:.95;font-size:14.5px;max-width:520px;margin:4px auto 0}
+.hero .tag{display:inline-block;margin-top:12px;background:#ffffff30;border:1px solid #ffffff55;border-radius:99px;padding:4px 12px;font-size:12.5px;font-weight:800}
+.circle{position:absolute;border-radius:50%;background:#fff;opacity:.1}
+section{margin-bottom:26px}
+h2{font-size:21px;font-weight:900;letter-spacing:-.01em}
+.lead{color:var(--ink2);font-size:14.5px;margin:3px 0 14px}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:14px;box-shadow:var(--sh);margin-bottom:12px}
+.chk li{list-style:none;display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.chk li:first-child{border-top:0}
+.chk .i{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;flex:none;font-weight:900}
+.i.ok{background:var(--ok);color:var(--okd)}.i.w{background:var(--warn);color:var(--warnd)}
+.chk b{display:block}.chk p{font-size:13.5px;color:var(--ink2)}
+.day li{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid #eef0f2;font-size:14px}
+.day li:first-child{border-top:0}.day small{display:block;color:var(--ink3);font-size:12.5px}
+.day .h{font-weight:900;color:var(--c1);width:46px;flex:none}
+.day .x{flex:1}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:800;border-radius:99px;padding:3px 9px;white-space:nowrap}
+.c-ok{background:var(--ok);color:var(--okd)}.c-w{background:var(--warn);color:var(--warnd)}.c-b{background:var(--cs);color:var(--c1)}
+.scen{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.scen button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13px}
+.scen button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wa{border-radius:var(--r);overflow:hidden;background:#efeae2;border:1px solid var(--line)}
+.wa-h{background:#f0f2f5;display:flex;align-items:center;gap:10px;padding:9px 12px;border-bottom:1px solid #e3e5e8}
+.wa-h i{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--c1),var(--c2));color:#fff;display:grid;place-items:center;font-weight:900;font-style:normal}
+.wa-h b{display:block;font-size:14.5px}.wa-h small{font-size:12px;color:#667781;font-weight:600}
+.wa-b{padding:12px 10px;height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:4px}
+.m{max-width:84%;padding:6px 9px 15px;border-radius:9px;font-size:14px;position:relative;white-space:pre-line;box-shadow:0 1px .5px #0b141a22;line-height:1.38;animation:fade .2s ease;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.m.c{background:#fff;align-self:flex-start}.m.g{background:#d9fdd3;align-self:flex-end}
+.m time{position:absolute;right:7px;bottom:2px;font-size:10.5px;color:#667781}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}}
+.typing{align-self:flex-end;background:#d9fdd3;border-radius:9px;padding:9px 12px;display:flex;gap:3px}.typing.c{align-self:flex-start;background:#fff}
+.typing span{width:6px;height:6px;border-radius:50%;background:#8696a0;animation:dd 1s infinite}
+.typing span:nth-child(2){animation-delay:.15s}.typing span:nth-child(3){animation-delay:.3s}
+@keyframes dd{0%,60%,100%{opacity:.3}30%{opacity:1}}
+.note{font-size:13.5px;color:var(--ink2);background:var(--cs);border-radius:14px;padding:10px 12px;margin-top:10px;font-weight:600;display:none}.note.on{display:block}
+.q{margin-bottom:14px}.q b{display:block;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1.5px solid var(--line);background:#fff;border-radius:99px;padding:7px 12px;font-weight:800;font-size:13.5px}
+.opts button.on{background:var(--c1);border-color:var(--c1);color:#fff}
+.prog{height:6px;border-radius:6px;background:#e6e9ec;overflow:hidden;margin-bottom:12px}.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--c1),var(--c2));width:0;transition:width .3s}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-weight:800;background:var(--c1);color:#fff;display:block;width:100%;text-align:center;text-decoration:none}
+footer{text-align:center;color:var(--ink3);font-size:12px;padding:10px 14px 30px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="demo">Prévia feita para o Espaço Viva Bem · nomes, horários e números são exemplos · link temporário</div>
+<div class="wrap">
+<header class="hero">
+  <span class="circle" style="width:180px;height:180px;left:-50px;top:-60px"></span><span class="circle" style="width:120px;height:120px;right:-30px;bottom:-40px"></span>
+  <div class="mk">🧘‍♀️</div>
+  <h1>Espaço Viva Bem</h1>
+  <p>Pilates e treinamento funcional · Botucatu</p>
+  <span class="tag">Aula experimental, faltas e reposições organizadas no WhatsApp</span>
+</header>
+
+<section>
+  <h2>Como vocês aparecem hoje</h2>
+  <p class="lead">Olhamos o Google, o Wellhub e os sites da cidade em dezembro. O estúdio é muito bem avaliado e tem uma oferta rica: gestantes, melhor idade, massoterapia.</p>
+  <div class="card"><ul class="chk" id="hoje"></ul></div>
+</section>
+
+<section>
+  <h2>Como ficaria o WhatsApp do estúdio</h2>
+  <p class="lead">No mesmo número de WhatsApp que vocês já usam, com mensagens naturais. Escolha uma situação:</p>
+  <div class="scen" id="scen"></div>
+  <div class="wa"><div class="wa-h"><i id="waI">A</i><div><b id="waN">Cliente</b><small>WhatsApp o Espaço Viva Bem · atendimento ligado</small></div></div><div class="wa-b" id="chat"></div></div>
+  <div class="note" id="note"></div>
+</section>
+
+<section>
+  <h2>Turmas do dia num lugar só</h2>
+  <p class="lead">Alunos particulares e do Wellhub na mesma grade, com vagas e reposições. Exemplo de uma terça:</p>
+  <div class="card"><ul class="day" id="day"></ul></div>
+</section>
+
+<section>
+  <h2>4 perguntas rápidas</h2>
+  <p class="lead">Para eu entender a rotina de vocês antes de sugerir qualquer coisa. Leva 1 minuto e as respostas vão direto para o meu WhatsApp.</p>
+  <div class="card"><div class="prog"><i id="prog"></i></div><div id="perg"></div>
+    <a class="btn" id="enviar" href="#" target="_blank" rel="noopener">Enviar respostas para a Evelyn</a>
+    <p class="lead" style="margin:8px 0 0;font-size:13px">Prefere conversar? É só responder a mensagem no WhatsApp, sem compromisso.</p></div>
+</section>
+</div>
+<footer>Preparado pela Evelyn, da Ordinatus · Botucatu</footer>
+<script>
+const D={"hoje": [["ok", "Avaliações", "Nota 5,0 com 29 avaliações no Google, e nota 5 também no Wellhub. Pedir avaliação depois da aula experimental ajuda a aparecer primeiro em “pilates Botucatu”."], ["ok", "Portas de entrada", "Aula experimental e bioimpedância grátis são ótimas para atrair gente nova. Falta só um caminho rápido para a pessoa marcar."], ["w", "Endereço diferente em cada site", "Aparece Rua Amadeu Santi, 77 em um lugar e Rua Padre Agra, 87 em outro. Vale deixar Google, Wellhub e diretórios iguais."], ["w", "Pouca presença própria", "Não encontramos Instagram nem site do estúdio, só Facebook. Uma página com as modalidades e o botão de agendar entra no Google e no WhatsApp."]], "day": [["07h00", "Pilates funcional", "4 de 4 alunos", "lotada", "c-ok"], ["09h00", "Melhor idade", "3 de 4 · 1 reposição", "vaga de reposição", "c-b"], ["10h00", "Pilates para gestantes", "2 de 3", "1 vaga", "c-w"], ["18h00", "Pilates funcional", "3 de 4 · Mariana (experimental)", "aula experimental", "c-b"], ["19h00", "Treinamento funcional", "5 de 6", "1 vaga", "c-w"]], "rot": [{"t": "Aula experimental", "n": "Mariana", "m": [["c", "oi! vi que vocês têm aula experimental grátis, como funciona?"], ["g", "oi Mariana! funciona sim 😊 você vem, faz uma aula de pilates com a gente e, se quiser, já faz a avaliação de bioimpedância, também grátis. qual período fica melhor pra você?"], ["c", "fim de tarde"], ["g", "tenho terça às 18h ou quinta às 19h. qual prefere?"], ["c", "terça!"], ["g", "combinado, terça às 18h! vem com roupa confortável 🧘‍♀️"]], "nota": "Quem chega pela aula experimental entra na agenda e recebe lembrete. Depois da aula, a conversa segue para fechar o plano."}, {"t": "Aluna avisa falta", "n": "Dona Célia", "m": [["c", "bom dia, amanhã não vou poder ir na aula, tenho médico"], ["g", "bom dia, Dona Célia! sem problema, já guardei sua reposição. essa semana tenho quinta às 9h ou sexta às 8h, qual fica melhor?"], ["c", "sexta às 8h"], ["g", "marcado, sexta às 8h! melhoras na consulta 💚"]], "nota": "A falta vira reposição na hora, e a vaga de amanhã fica livre para outra aluna."}, {"t": "Lembrete para gestante", "n": "Larissa", "m": [["g", "oi Larissa! amanhã às 10h tem sua aula de pilates para gestantes 🤰 confirma?"], ["c", "confirmo! 💕"], ["g", "perfeito, te esperamos!"]], "nota": "Sai sozinho na véspera, para alunas particulares. Quem vem pelo Wellhub continua reservando pelo app deles."}], "q": [["Como os alunos particulares marcam e remarcam?", ["WhatsApp", "Caderno ou planilha", "Algum aplicativo", "Misturado"]], ["Quantos alunos vêm pelo Wellhub?", ["Poucos", "Uns metade", "A maioria"]], ["O que mais toma tempo fora das aulas?", ["Responder mensagens", "Faltas e reposições", "Cobrar mensalidade", "Achar alunos novos"]], ["Quantos alunos ativos, mais ou menos?", ["Até 20", "20 a 50", "50 a 100", "Mais de 100"]]], "quem": "Espaço Viva Bem"};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+$("#hoje").innerHTML=D.hoje.map(([k,t,p])=>`<li><span class="i ${k==="ok"?"ok":"w"}">${k==="ok"?"✓":"!"}</span><div><b>${t}</b><p>${p}</p></div></li>`).join("");
+$("#day").innerHTML=D.day.map(([h,n,s,st,c])=>`<li><span class="h">${h}</span><div class="x">${n}<small>${s}</small></div><span class="chip ${c}">${st}</span></li>`).join("");
+let rod=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+$("#scen").innerHTML=D.rot.map((r,i)=>`<button data-i="${i}">${r.t}</button>`).join("");$$("#scen button").forEach(b=>b.onclick=()=>tocar(+b.dataset.i));
+async function tocar(i){const my=++rod,r=D.rot[i];$$("#scen button").forEach(b=>b.classList.toggle("on",+b.dataset.i===i));$("#waN").textContent=r.n;$("#waI").textContent=r.n[0];const c=$("#chat");c.innerHTML="";$("#note").className="note";
+ for(const [w,t] of r.m){if(my!==rod)return;const ty=document.createElement("div");ty.className="typing"+(w==="c"?" c":"");ty.innerHTML="<span></span><span></span><span></span>";await sleep(450);if(my!==rod)return;c.appendChild(ty);c.scrollTop=1e5;await sleep(Math.min(2000,600+t.length*13));if(my!==rod)return;ty.remove();const m=document.createElement("div");m.className="m "+w;m.innerHTML=t+`<time>${new Date().toTimeString().slice(0,5)}</time>`;c.appendChild(m);c.scrollTop=1e5}
+ if(my===rod){$("#note").textContent=r.nota;$("#note").className="note on"}}
+tocar(0);
+const resp={};
+$("#perg").innerHTML=D.q.map(([q,o],i)=>`<div class="q"><b>${i+1}. ${q}</b><div class="opts" data-q="${i}">${o.map(x=>`<button>${x}</button>`).join("")}</div></div>`).join("");
+$$(".opts").forEach(g=>g.querySelectorAll("button").forEach(b=>b.onclick=()=>{g.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));resp[g.dataset.q]=b.textContent;link()}));
+function link(){$("#prog").style.width=Object.keys(resp).length/D.q.length*100+"%";
+ const txt="Oi Evelyn! Respostas de "+D.quem+":\n"+D.q.map(([q],i)=>`${i+1}. ${q} ${resp[i]||"-"}`).join("\n");
+ $("#enviar").href="https://wa.me/5511995758331?text="+encodeURIComponent(txt)}
+link();
+</script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#383336">
+<title>Donon Reparos Automotivos · demonstração</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Saira:wght@600;700;800&family=Saira+Condensed:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#b01f2e;--dk:#383336;--ink:#272426;--ink2:#5d585b;--line:#dcd8d8;--bg:#f3f1f0;--card:#fff;--acs:color-mix(in srgb,var(--ac) 9%,#fff);
+--h:Saira,"Segoe UI",sans-serif;--agendado:#57616b;--diagnostico:#1a6384;--aprovacao:#975200;--peca:#6d4a9c;--servico:#2b55a8;--pronto:#1d7443;--entregue:#6b6669}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.5 Barlow,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #f2a93b;outline-offset:2px}
+h1,h2,h3{font-family:var(--h);line-height:1.18;font-weight:700}h2{font-size:23px}h3{font-size:17px}
+.demo{background:#fff;color:var(--ink2);font-size:13px;text-align:center;padding:6px 14px;border-bottom:1px solid var(--line)}
+.w{max-width:1000px;margin:0 auto;padding:0 16px}
+.top{background:var(--dk);color:#fff}.top .w{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:66px}
+.brand{min-width:0;font:800 21px/1.1 var(--h);overflow-wrap:anywhere}.brand svg{display:block;height:24px;width:auto}.brand small{display:block;font:500 12.5px/1.3 Barlow,sans-serif;color:#d9d3d4;margin-top:4px}
+.btn{border:0;border-radius:8px;background:var(--ac);color:#fff;font-weight:700;min-height:46px;padding:10px 16px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.btn.sec{background:#fff;color:var(--ink);border:1px solid #aaa3a5}.btn.full{width:100%}
+main.w{padding-top:18px}.view[hidden]{display:none}
+.lead{color:var(--ink2);margin:4px 0 14px;max-width:62ch}.muted{color:var(--ink2);font-size:14.5px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.sec{margin-top:26px}
+.hero{background:var(--dk);color:#fff;border-radius:14px;overflow:hidden;display:grid}
+.hero .tx{padding:20px 18px 18px}.hero h2{font-size:27px}.hero p{color:#e6e1e2;margin-top:6px}
+.hero svg.fac{display:block;width:100%;height:auto;align-self:end}
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.nums button{background:none;border:0;border-top:3px solid var(--ac);color:#fff;text-align:left;padding:8px 0 4px;min-height:76px;display:flex;flex-direction:column;justify-content:flex-start}
+.nums b{font:800 31px/1 var(--h)}.nums span{font-size:14px;line-height:1.25;color:#e6e1e2;margin-top:4px}
+.kp{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.kp button{background:#fff;border:1px solid var(--line);border-radius:12px;text-align:left;padding:13px 14px}
+.kp span{display:block;font-size:14.5px;color:var(--ink2);line-height:1.25}.kp b{display:block;font:800 26px/1.25 var(--h)}.kp em{font-style:normal;font-size:14px;color:var(--ink2);display:block;line-height:1.3}
+.rows>*{border-top:1px solid var(--line)}.rows>*:first-child{border-top:0}
+.ins{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;border-radius:0;text-align:left;padding:12px 0;min-height:56px}
+.ins i{flex:none;width:6px;align-self:stretch;border-radius:3px;background:var(--c)}.ins span{display:block;font-size:14.5px;color:var(--ink2)}
+.days{display:flex;gap:8px;overflow-x:auto;padding:3px 3px 12px;scrollbar-width:thin}
+.days button{flex:0 0 66px;border:1px solid var(--line);background:#fff;border-radius:9px;padding:7px 4px;line-height:1.15}
+.days small{display:block;color:var(--ink2);font-size:13px}.days b{font:800 21px/1.25 var(--h)}
+.days [aria-pressed=true]{background:var(--dk);color:#fff;border-color:var(--dk)}.days [aria-pressed=true] small{color:#e6e1e2}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.list{background:#fff;border:1px solid var(--line);border-radius:12px;padding:0 14px}
+.slot{display:flex;gap:10px}.slot time{flex:0 0 46px;padding-top:15px;font-weight:700;font-variant-numeric:tabular-nums}.slot>div{flex:1;min-width:0;padding:6px 0}
+.free{width:100%;min-height:46px;text-align:left;background:none;border:0;color:var(--ac);font-weight:600}
+.job{display:flex;gap:12px;align-items:center;width:100%;min-height:58px;text-align:left;background:none;border:0;padding:7px 0}
+.job .tx{flex:1;min-width:0}.job b,.job small{display:block;overflow-wrap:anywhere}.job small{color:var(--ink2);font-size:14.5px;line-height:1.35}
+.plate{flex:none;width:84px;border:2px solid #2b2b2b;border-radius:5px;background:#fff;color:#111;text-align:center;overflow:hidden;font:700 17px/1.35 "Saira Condensed",sans-serif;letter-spacing:.03em}.plate:before{content:"";display:block;height:6px;background:#1746a0}
+.st{display:inline-block;flex:none;font-size:13.5px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);border-radius:5px;padding:2px 8px}
+.board{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));align-items:start}
+.col{background:#fff;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:10px;padding:12px 14px}.col h3{display:flex;justify-content:space-between;color:var(--c)}
+.field{display:block;margin-bottom:12px}.field>span{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+input,select,textarea{width:100%;border:1px solid #969092;border-radius:8px;background:#fff;padding:10px 12px;min-height:46px;font-size:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+dialog{border:0;border-radius:14px;margin:auto;width:min(580px,calc(100vw - 20px));max-height:92dvh;padding:18px;color:var(--ink);overflow:auto}dialog::backdrop{background:rgba(25,20,22,.62)}
+.dh{display:flex;align-items:center;gap:12px;margin-bottom:12px}.dh h2{flex:1;min-width:0;overflow-wrap:anywhere}.x{border:0;background:var(--bg);border-radius:8px;width:44px;height:44px;font-size:23px;flex:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}.opts button{border:1px solid #aaa3a5;background:#fff;border-radius:8px;min-height:44px;padding:8px 12px;font-weight:600;text-align:left}
+.opts [aria-pressed=true]{background:var(--c,var(--dk));border-color:var(--c,var(--dk));color:#fff}
+table{width:100%;border-collapse:collapse;margin:6px 0 14px}td{padding:8px 0;border-top:1px solid var(--line);vertical-align:top}tr:first-child td{border-top:0}td:last-child{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}.tot td{font-weight:700;border-top:2px solid var(--ink)}
+td small{display:block;color:var(--ink2)}
+.msg{background:#dcf8d3;border-radius:9px;padding:11px 12px;margin:6px 0 10px;overflow-wrap:anywhere}.acts{display:flex;gap:10px;flex-wrap:wrap}.acts .btn{flex:1 1 auto}
+.wa{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#efe9e1}.wah{background:#f5f4f2;padding:10px 14px;border-bottom:1px solid var(--line)}.wah b{display:block}.wah span{font-size:14px;color:var(--ink2)}
+.wab{height:390px;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:7px}
+.m{max-width:85%;padding:8px 11px;border-radius:9px;background:#fff;align-self:flex-start;white-space:pre-line;box-shadow:0 1px 1px #0000001a;line-height:1.4;overflow-wrap:anywhere}.m.o{align-self:flex-end;background:#dcf8d3}
+.note{background:var(--acs);border-radius:9px;padding:12px 14px;margin-top:10px}
+.duo{display:grid;gap:14px}.ph{background:#fff;border:8px solid #2b292a;border-radius:26px;padding:18px 16px;max-width:400px;width:100%;margin:0 auto}.ph>p:first-child{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.tl{list-style:none;margin:14px 0}.tl li{position:relative;padding:0 0 16px 30px;color:var(--ink2)}.tl li:before{content:"";position:absolute;left:0;top:4px;width:16px;height:16px;border-radius:50%;border:2px solid #aaa3a5;background:#fff;z-index:1}.tl li:not(:last-child):after{content:"";position:absolute;left:7px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.tl .ok:before{background:var(--pronto);border-color:var(--pronto)}.tl .on{color:var(--ink);font-weight:700}.tl .on:before{background:var(--ac);border-color:var(--ac)}
+.site{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.site .sh{background:var(--dk);color:#fff;display:grid}.site .sh .tx{padding:28px 22px 24px}.site .sh h2{font-size:31px;max-width:17ch;margin-top:20px}.site .sh p{color:#eee9ea;margin:10px 0 18px;max-width:44ch}
+.site .sh svg.fac{width:100%;height:auto;display:block;align-self:end}.pad{padding:26px 22px}.pad+.pad{border-top:1px solid var(--line)}.pad h3{font-size:22px;margin-bottom:12px}
+.sv{display:grid;gap:18px 28px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}.sv b{display:block;font:700 18px/1.3 var(--h)}.sv p{color:var(--ink2)}
+.rate{background:var(--ac);color:#fff;display:flex;gap:18px;align-items:center;padding:20px 22px}.rate b{font:800 46px/1 var(--h)}
+.ph3{border-left:4px solid var(--line);padding:2px 0 18px 18px;margin-left:4px}.ph3.now{border-color:var(--ac)}.ph3 strong{color:var(--ac);font-size:14.5px}.ph3 ul{margin:8px 0 0 19px}
+.chart{display:flex;align-items:flex-end;gap:8px;height:190px;margin:22px 0 4px}.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center;font-size:14px}.chart i{display:block;background:#bbb4b6;border-radius:4px 4px 0 0;margin:3px 0}.chart div:last-child i{background:var(--ac)}.chart div:last-child{font-weight:700}
+nav{position:fixed;inset:auto 0 0;background:#fff;border-top:1px solid var(--line);z-index:5;padding-bottom:env(safe-area-inset-bottom)}nav .w{display:flex;padding:0 4px}
+nav button{flex:1;min-width:0;border:0;background:none;min-height:62px;font-size:13.5px;font-weight:600;color:var(--ink2);border-top:3px solid transparent;padding:4px 0}nav svg{display:block;margin:0 auto 3px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav [aria-current=page]{color:var(--ac);border-top-color:var(--ac)}
+#toast{position:fixed;left:50%;top:14px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);background:#1d1a1b;border:1px solid #fff;color:#fff;border-radius:8px;padding:10px 16px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}#toast.on{opacity:1}
+footer{text-align:center;color:var(--ink2);font-size:14px;padding:28px 0 12px}footer button{border:0;background:none;text-decoration:underline;min-height:44px}
+@media(max-width:560px){.job{flex-wrap:wrap}.job .tx{flex:1 1 calc(100% - 100px)}.job>.st{margin-left:96px}}
+@media(min-width:760px){.hero,.site .sh{grid-template-columns:1.05fr 1fr}.hero .tx{padding:26px}.kp{grid-template-columns:repeat(4,1fr)}.duo{grid-template-columns:1fr 1fr}.site .sh .tx,.pad{padding:36px}.site .sh h2{font-size:38px}nav button{font-size:14.5px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="demo" id="demo"></div>
+<header class="top"><div class="w"><div class="brand" id="brand"></div><button class="btn" data-novo>Agendar</button></div></header>
+<main class="w">
+<section class="view" id="v-painel">
+ <div class="hero"><div class="tx"><h2 id="ola"></h2><p id="resumo"></p><div class="nums" id="nums"></div></div><div data-fac style="display:grid"></div></div>
+ <div class="sec"><h2>Precisa de atenção</h2><div class="card rows" id="ins" style="margin-top:10px;padding:4px 16px"></div></div>
+ <div class="sec"><h2>O mês em números</h2><p class="lead">Números de exemplo. Toque para ver os últimos seis meses.</p><div class="kp" id="kp"></div></div>
+ <div class="sec"><h2>Achar um carro</h2><label class="field" style="margin-top:8px"><span>Placa, cliente ou modelo</span><input id="busca" type="search" autocomplete="off"></label><div class="list rows" id="hist"></div></div>
+</section>
+<section class="view" id="v-agenda" hidden><div class="days" id="days"></div><div class="bar"><h2 id="dt"></h2><span class="muted" id="cnt"></span></div><div class="list rows" id="slots"></div></section>
+<section class="view" id="v-patio" hidden><h2>Carros na oficina</h2><p class="lead">Toque em um carro para mudar a etapa, ver o orçamento e o histórico.</p><div class="board" id="board"></div></section>
+<section class="view" id="v-cliente" hidden>
+ <h2>O que o cliente vê no WhatsApp</h2><p class="lead">No mesmo número que a oficina já usa. Diagnóstico e preço sempre saem da equipe. Escolha uma situação:</p>
+ <div class="opts" id="cen"></div><div class="wa"><div class="wah"><b id="waN"></b><span id="waS"></span></div><div class="wab" id="chat" aria-live="polite" tabindex="0"></div></div><div class="note" id="nota"></div>
+ <div class="sec"><h2>Acompanhar o conserto pelo celular</h2><p class="lead">A equipe muda a etapa e o cliente vê na hora. Teste: toque em um botão da esquerda ou aprove o orçamento na direita.</p><div class="duo"><div class="ph" id="phO"></div><div class="ph" id="phC"></div></div></div>
+</section>
+<section class="view" id="v-site" hidden><h2>O site da oficina</h2><p class="lead">É o que abre quando alguém acha a oficina no Google ou recebe o link.</p><div class="site" id="site"></div></section>
+<section class="view" id="v-etapas" hidden><div id="etapas"></div></section>
+<footer>Demonstração preparada pela Liatres, Botucatu.<br>O que você mexer fica só neste aparelho.<br><button id="reset">Voltar aos dados de exemplo</button></footer>
+</main>
+<nav aria-label="Principal"><div class="w" id="nav"></div></nav>
+<dialog id="dlg" aria-labelledby="dT"></dialog><div id="toast" role="status"></div>
+<script>
+const C={"aceitaNome": false, "key": "donon-2", "nome": "Donon Reparos Automotivos", "curto": "Donon", "letreiro": "DONON", "equipe": "equipe Donon", "sub": "Reparos automotivos", "placa": "REPAROS AUTOMOTIVOS", "numero": "215", "zap": "5511995758331", "demo": "Demonstração feita para a Donon. Clientes, carros, placas e valores são inventados.", "servicos": ["Revisão preventiva", "Transmissão automática", "Módulo de airbag", "Diagnóstico eletrônico", "Freios e suspensão", "Outro"], "carros": [{"d": 0, "h": "08:00", "c": "Cliente Exemplo 1", "m": "Peugeot 208", "p": "EXE1A01", "s": "Revisão preventiva", "e": "pronto", "o": "Óleo, filtros e velas", "q": []}, {"d": 0, "h": "09:00", "c": "Cliente Exemplo 2", "m": "Citroën C4 Lounge", "p": "EXE2B02", "s": "Transmissão automática", "e": "diagnostico", "o": "Tranco ao passar de segunda para terceira", "q": []}, {"d": -1, "h": "10:00", "c": "Cliente Exemplo 3", "m": "Peugeot 308", "p": "EXE3C03", "s": "Módulo de airbag", "e": "aprovacao", "o": "Luz do airbag acesa no painel", "q": [["Reparo do módulo de airbag", "Mão de obra", 650], ["Conector do chicote", "Peça", 140], ["Leitura e teste final", "Mão de obra", 180]]}, {"d": 0, "h": "14:00", "c": "Cliente Exemplo 4", "m": "Citroën C3", "p": "EXE4D04", "s": "Freios e suspensão", "e": "agendado", "o": "Barulho na dianteira direita", "q": []}, {"d": 1, "h": "08:00", "c": "Cliente Exemplo 5", "m": "Peugeot 2008", "p": "EXE5E05", "s": "Revisão preventiva", "e": "agendado", "o": "", "q": []}, {"d": 1, "h": "13:00", "c": "Cliente Exemplo 6", "m": "Chevrolet Onix", "p": "EXE6F06", "s": "Diagnóstico eletrônico", "e": "agendado", "o": "Luz da injeção acesa", "q": []}, {"d": 2, "h": "09:00", "c": "Cliente Exemplo 7", "m": "Citroën Aircross", "p": "EXE7G07", "s": "Transmissão automática", "e": "agendado", "o": "", "q": []}, {"d": -3, "h": "09:00", "c": "Cliente Exemplo 8", "m": "Peugeot 408", "p": "EXE8H08", "s": "Transmissão automática", "e": "peca", "o": "Peça pedida, conferir o prazo", "q": []}, {"d": -2, "h": "15:00", "c": "Cliente Exemplo 9", "m": "Citroën C3", "p": "EXE9I09", "s": "Diagnóstico eletrônico", "e": "servico", "o": "Reparo no chicote", "q": []}, {"d": -190, "h": "08:00", "c": "Cliente Exemplo 10", "m": "Peugeot 207", "p": "EXE0J10", "s": "Revisão preventiva", "e": "entregue", "o": "Óleo e filtros", "q": []}, {"d": -95, "h": "10:00", "c": "Cliente Exemplo 4", "m": "Citroën C3", "p": "EXE4D04", "s": "Revisão preventiva", "e": "entregue", "o": "Óleo, filtros e fluido de freio", "q": []}], "kpis": [["Carros atendidos", [41, 44, 43, 48, 50, 53], "#", "3 a mais que no mês passado", "Quantos carros saíram prontos em cada mês."], ["Dias na oficina", [4.6, 4.4, 4.1, 3.9, 3.6, 3.4], "# dias", "média por carro", "Da entrada até o carro ficar pronto."], ["Orçamentos aprovados", [61, 63, 66, 68, 70, 74], "#%", "de cada 100 enviados", "De cada 100 orçamentos, quantos viraram serviço."], ["Clientes que voltaram", [38, 40, 41, 43, 44, 47], "#%", "nos últimos 12 meses", "Quem voltou pelo menos uma vez em um ano."]], "conversas": [{"t": "Carro com problema", "n": "Cliente Exemplo 2", "f": "Última etapa", "x": "O atendente anota tudo e passa para a equipe. Quem confirma o horário é a oficina.", "m": [["c", "Bom dia! Meu carro está dando um tranco quando troca de marcha."], ["o", "Bom dia! Vou anotar para a equipe. Qual é o carro e a placa?"], ["c", "C4 Lounge 2015, EXE2B02"], ["o", "Obrigado. Acontece com o carro frio, quente ou sempre?"], ["c", "Mais quando já está quente"], ["o", "Certo, já passei para a equipe. Eles confirmam com você o melhor horário para trazer o carro."]]}, {"t": "Orçamento para aprovar", "n": "Cliente Exemplo 3", "f": "Segunda etapa", "x": "A equipe monta o orçamento. O cliente recebe com peças e mão de obra separadas, e a aprovação fica registrada.", "m": [["o", "Olá! O diagnóstico do seu 308 ficou pronto."], ["o", "Reparo do módulo de airbag: R$ 650\nConector do chicote (peça): R$ 140\nLeitura e teste final: R$ 180\n\nTotal: R$ 970"], ["c", "Pode fazer. Fica pronto quando?"], ["o", "Aprovado, obrigado! A equipe confirma o prazo ainda hoje e avisa por aqui."]]}, {"t": "Já ficou pronto?", "n": "Cliente Exemplo 9", "f": "Última etapa", "x": "A resposta sai da etapa marcada no pátio. Ninguém precisa parar o serviço para responder.", "m": [["c", "Oi, meu carro já está pronto?"], ["o", "Olá! Seu C3 está em serviço agora. Assim que terminar, você recebe o aviso aqui."], ["c", "Beleza, obrigado"]]}, {"t": "Carro pronto", "n": "Cliente Exemplo 1", "f": "Segunda etapa", "x": "Sai quando a equipe marca o carro como pronto. Ajuda a liberar a vaga mais cedo.", "m": [["o", "Olá! Seu 208 está pronto para retirar. Trocamos o óleo, os filtros e as velas."], ["c", "Que ótimo! Passo aí às 17h"], ["o", "Combinado, até já."]]}, {"t": "Hora da revisão", "n": "Cliente Exemplo 10", "f": "Segunda etapa", "x": "O histórico pela placa mostra quem está há mais de seis meses sem revisão. A equipe escolhe quem chamar.", "m": [["o", "Olá! Faz seis meses da última revisão do seu 207. Quer deixar a próxima marcada?"], ["c", "Quero sim, pode ser semana que vem?"], ["o", "Pode! A equipe já te passa os horários livres."]]}], "site": {"titulo": "Especialistas em Citroën e Peugeot", "texto": "Câmbio automático, módulos de airbag e revisão. Também cuidamos de carros nacionais e importados de outras marcas.", "nota": ["4,8", "Nota no Google, com 28 avaliações de clientes"], "servT": "O que fazemos", "serv": [["Transmissão automática", "Diagnóstico e reparo do câmbio."], ["Módulos eletrônicos", "Com destaque para o módulo de airbag."], ["Revisão preventiva", "Para Citroën, Peugeot e outras marcas."]], "como": [["Conte o problema", "Pelo WhatsApp ou direto na oficina."], ["Receba o orçamento", "Peças e mão de obra separadas."], ["Acompanhe", "Você sabe em que etapa o carro está."]], "onde": "Rua Doutor Guimarães, 215, Botucatu.<br>Segunda a sexta. O horário exato confirmamos com vocês.", "mapa": "https://www.google.com/maps/search/?api=1&query=Donon+Reparos+Automotivos+Botucatu"}, "achados": [["Nota 4,8 no Google, com 28 avaliações", "Os clientes elogiam a honestidade, o atendimento e o conhecimento técnico."], ["A ficha do Google não tem site", "Quem procura um especialista em Citroën e Peugeot não encontra uma página com os serviços."], ["O horário aparece diferente em cada lugar", "O Google mostra pausa para o almoço e um guia da cidade mostra das 8h às 18h direto."], ["Não encontramos Instagram", "Pode existir com outro nome. Vale conferir com vocês."]], "perguntas": [["Onde ficam anotados os carros que vão chegar?", ["Caderno", "WhatsApp", "De cabeça", "Sistema"]], ["Quantos carros entram por semana?", ["Até 10", "10 a 20", "20 a 40", "Mais de 40"]], ["O que mais interrompe o serviço?", ["Perguntarem se ficou pronto", "Montar orçamento", "Esperar peça", "Encaixes"]], ["Quem precisa ver a agenda?", ["Só o dono", "Dono e recepção", "Toda a equipe"]]]};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+if(C.aceitaNome){const q=new URLSearchParams(location.search),n=(q.get("nome")||"").trim().slice(0,32),k=q.get("cor")||"";if(n){C.nome=n;C.curto=n;C.key+="-"+n.toLowerCase();document.title=n+" · demonstração"}if(/^[0-9a-f]{6}$/i.test(k))document.documentElement.style.setProperty("--ac","#"+k)}
+const brl=v=>"R$ "+Math.round(v).toLocaleString("pt-BR");
+/* Letreiro */
+const L={D:'<path d="M5 5H27a8 8 0 0 1 8 8V23a8 8 0 0 1-8 8H5Z"/>',O:'<rect x="5" y="5" width="30" height="26" rx="8"/>',N:'<path d="M5 36V13a8 8 0 0 1 8-8H27a8 8 0 0 1 8 8V36"/>'};
+const letras=()=>[...C.letreiro].map((l,i)=>`<g transform="translate(${i*48} 0)">${L[l]}</g>`).join("");
+const marca=()=>C.letreiro?`<svg viewBox="0 0 232 36" role="img" aria-label="${esc(C.nome)}" fill="none" stroke="#fff" stroke-width="10">${letras()}</svg>`:esc(C.curto);
+function fachada(){const n=esc(C.curto.toUpperCase()),fs=Math.min(30,Math.round(330/Math.max(8,C.curto.length)));
+ return`<svg class="fac" viewBox="0 0 420 250" role="img" aria-label="Ilustração da fachada da oficina"><path d="M0 250V74H420V250Z" fill="#ece8e6"/><path d="M20 22H400V98H20Z" fill="#4a4548"/><clipPath id="sg"><path d="M20 22H400V98H20Z"/></clipPath><g clip-path="url(#sg)"><path d="M20 22H262a92 92 0 0 0-22 44H20Z" fill="var(--ac)"/><circle cx="338" cy="84" r="96" fill="none" stroke="var(--ac)" stroke-width="9"/></g>
+ ${C.letreiro?`<g transform="translate(38 33) scale(.66)" fill="none" stroke="#fff" stroke-width="10">${letras()}</g>`:`<text x="36" y="${45+fs*.35}" fill="#fff" font-family="Saira,sans-serif" font-weight="800" font-size="${fs}">${n}</text>`}
+ <text x="38" y="86" fill="#fff" font-family="Barlow,sans-serif" font-weight="600" font-size="13">${esc(C.placa)}</text>
+ <path d="M44 118H318V250H44Z" fill="#2c292b"/><path d="M44 132H318M44 146H318" stroke="#454043" stroke-width="2"/><path d="M70 160h60M160 160h60M250 160h44" stroke="#fff2cf" stroke-width="4" stroke-linecap="round"/>
+ <path d="M98 225c-3-15 6-20 22-22 13-15 25-23 47-23h22c20 0 33 10 46 24 17 2 27 7 27 21z" fill="var(--ac)"/><path d="M136 203c8-10 17-14 32-14h3v14zM180 189h9c14 0 23 6 32 14h-41z" fill="#e3edf0"/><g fill="#171516" stroke="#c9c3c4" stroke-width="5"><circle cx="132" cy="226" r="13"/><circle cx="229" cy="226" r="13"/></g>
+ <path d="M342 138H392V178H342Z" fill="#4f6770" stroke="#fff" stroke-width="4"/><path d="M340 250c0-22 6-34 10-44 3 12 7 18 8 44zM360 250c1-26 8-34 14-46 3 14 6 24 5 46zM380 250c0-17 6-27 12-36 4 12 5 20 4 36z" fill="#3f7a4c"/>${C.numero?`<text x="331" y="134" font-family="Barlow,sans-serif" font-weight="700" font-size="12" fill="#4a4548" text-anchor="middle">${esc(C.numero)}</text>`:""}</svg>`}
+$("#brand").innerHTML=marca()+`<small>${esc(C.sub)}</small>`;$("#demo").textContent=C.demo;$$("[data-fac]").forEach(e=>e.innerHTML=fachada());
+/* Dados */
+const ST={agendado:"Agendado",diagnostico:"Em diagnóstico",aprovacao:"Esperando aprovação",peca:"Esperando peça",servico:"Em serviço",pronto:"Pronto",entregue:"Entregue"};
+const HORAS=["08:00","09:00","10:00","13:00","14:00","15:00","16:00","17:00"];
+const iso=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"),dia=s=>new Date(s+"T12:00"),curta=s=>dia(s).toLocaleDateString("pt-BR");
+const DIAS=(()=>{const a=[],d=new Date();d.setHours(12,0,0,0);while(a.length<10){if(d.getDay()%6)a.push(iso(d));d.setDate(d.getDate()+1)}return a})();
+const atras=n=>{const d=dia(DIAS[0]);d.setDate(d.getDate()-n);while(!(d.getDay()%6))d.setDate(d.getDate()-1);return iso(d)};
+const exemplo=()=>C.carros.map((c,i)=>({id:i+1,data:c.d>=0?DIAS[c.d]:atras(-c.d),hora:c.h,cliente:c.c,fone:"",carro:c.m,placa:c.p,servico:c.s,st:c.e,obs:c.o||"",orc:c.q||[]}));
+let db;try{db=JSON.parse(localStorage.getItem(C.key))}catch(e){}if(!Array.isArray(db))db=exemplo();
+let sel=DIAS[0],acomp=db.find(j=>j.st==="aprovacao")?.id||db[0]?.id;
+const salvar=()=>{try{localStorage.setItem(C.key,JSON.stringify(db))}catch(e){}render()};
+const total=j=>j.orc.reduce((t,o)=>t+o[2],0),chip=s=>`<span class="st" style="--c:var(--${s})">${ST[s]}</span>`;
+const job=(j,x,semChip)=>`<button class="job" data-id="${j.id}"><span class="plate">${esc(j.placa)}</span><span class="tx"><b>${esc(j.carro)}</b><small>${x||esc(j.cliente)+", "+esc(j.servico).toLowerCase()}</small></span>${semChip?"":chip(j.st)}</button>`;
+const patio=()=>db.filter(j=>!["agendado","entregue"].includes(j.st));
+const diasDe=j=>Math.max(0,Math.round((dia(DIAS[0])-dia(j.data))/864e5)),ha=n=>n===0?"hoje":n===1?"há 1 dia":`há ${n} dias`;
+function render(){
+ const hj=db.filter(j=>j.data===DIAS[0]),pt=patio(),pr=db.filter(j=>j.st==="pronto"),hr=new Date().getHours();
+ $("#ola").textContent=(hr<12?"Bom dia":hr<18?"Boa tarde":"Boa noite")+", "+C.equipe+"!";
+ const quando=DIAS[0]===iso(new Date())?"hoje":"no próximo dia útil",nn=(n,a,b)=>n+" "+(n===1?a:b);$("#resumo").textContent=`${nn(hj.length,"carro marcado","carros marcados")} para ${quando} e ${nn(pt.length,"carro","carros")} na oficina.`;
+ $("#nums").innerHTML=[["agenda",hj.length,"na agenda do dia"],["patio",pt.length,"na oficina agora"],["patio",pr.length,"para retirar"]].map(([v,n,t])=>`<button data-v="${v}"><b>${n}</b><span>${t}</span></button>`).join("");
+ const at=[];db.forEach(j=>{const n=diasDe(j);if(j.st==="aprovacao")at.push([j,"Orçamento esperando resposta",`${brl(total(j))}, carro na oficina ${n?"há "+n+(n>1?" dias":" dia"):"desde hoje"}`]);if(j.st==="peca")at.push([j,"Esperando peça",j.obs||"Conferir o prazo com o fornecedor"]);if(j.st==="pronto")at.push([j,"Pronto para retirar","Avisar o cliente e liberar a vaga"])});
+ const ult={};db.filter(j=>j.st==="entregue"&&/revis/i.test(j.servico)).forEach(j=>{if(!ult[j.placa]||ult[j.placa].data<j.data)ult[j.placa]=j});Object.values(ult).filter(j=>diasDe(j)>175&&!db.some(x=>x.placa===j.placa&&x.data>j.data)).forEach(j=>at.push([j,"Hora de chamar para revisão",`Última revisão em ${curta(j.data)}`]));
+ $("#ins").innerHTML=at.map(([j,t,x])=>`<button class="ins" data-id="${j.id}"><i style="--c:var(--${j.st})"></i><div><b>${esc(j.carro)} · ${t}</b><span>${esc(x)}</span></div></button>`).join("")||'<p class="muted" style="padding:14px 0">Nada pendente agora.</p>';
+ $("#kp").innerHTML=C.kpis.map((k,i)=>`<button data-k="${i}"><span>${k[0]}</span><b>${k[2].replace("#",String(k[1].at(-1)).replace(".",","))}</b><em>${k[3]}</em></button>`).join("");
+ const nz=s=>String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,""),q=nz($("#busca").value.trim());
+ const a=q?db.filter(j=>nz(j.placa+" "+j.cliente+" "+j.carro).includes(q)).sort((x,y)=>y.data.localeCompare(x.data)):[];
+ $("#hist").innerHTML=a.map(j=>job(j,curta(j.data)+", "+esc(j.servico).toLowerCase())).join("")||`<p class="muted" style="padding:14px 0">${q?"Nada encontrado. Tente só o começo da placa.":"Digite para ver tudo o que já foi feito no carro."}</p>`;
+ $("#days").innerHTML=DIAS.map(d=>{const n=db.filter(j=>j.data===d).length;return`<button data-d="${d}" aria-pressed="${d===sel}"><small>${dia(d).toLocaleDateString("pt-BR",{weekday:"short"}).replace(".","")}</small><b>${dia(d).getDate()}</b><small>${n?nn(n,"carro","carros"):"livre"}</small></button>`}).join("");
+ const h=db.filter(j=>j.data===sel),t=dia(sel).toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});$("#dt").textContent=t[0].toUpperCase()+t.slice(1);
+ $("#cnt").textContent=nn(HORAS.filter(x=>!h.some(j=>j.hora===x)).length,"horário livre","horários livres");
+ $("#slots").innerHTML=HORAS.map(x=>{const a=h.filter(j=>j.hora===x);return`<div class="slot"><time>${x}</time><div>${a.map(j=>job(j)).join("")||`<button class="free" data-h="${x}">Livre, agendar aqui</button>`}</div></div>`}).join("");
+ $("#board").innerHTML=["diagnostico","aprovacao","peca","servico","pronto"].map(s=>{const a=db.filter(j=>j.st===s);return`<div class="col" style="--c:var(--${s})"><h3><span>${ST[s]}</span><span>${a.length}</span></h3><div class="rows">${a.map(j=>job(j,esc(j.servico)+", entrou "+ha(diasDe(j)),1)).join("")||'<p class="muted" style="padding:8px 0">Nenhum carro nesta etapa.</p>'}</div></div>`}).join("");
+ acompanhar()}
+const tabela=j=>`<table>${j.orc.map(o=>`<tr><td>${esc(o[0])}<small>${o[1]}</small></td><td>${brl(o[2])}</td></tr>`).join("")}<tr class="tot"><td>Total</td><td>${brl(total(j))}</td></tr></table>`;
+function msg(j){const c=j.carro;return{agendado:`Olá! Seu ${c} está marcado para ${curta(j.data)}, às ${j.hora}. Podemos confirmar?`,diagnostico:`Olá! Seu ${c} já está em diagnóstico. Avisamos assim que tiver resultado.`,aprovacao:`Olá! O orçamento do seu ${c} ficou pronto${total(j)?": "+brl(total(j))+", com peças e mão de obra separadas":""}. Podemos seguir?`,peca:`Olá! A peça do seu ${c} já foi pedida. Avisamos quando chegar.`,servico:`Olá! O serviço do seu ${c} já começou. Avisamos quando terminar.`,pronto:`Olá! Seu ${c} está pronto para retirar.`,entregue:`Olá! Como está o ${c} depois do serviço? Qualquer coisa, é só chamar.`}[j.st]}
+const dlg=$("#dlg"),cab=(t,p="")=>`<div class="dh">${p}<h2 id="dT">${t}</h2><button type="button" class="x" data-x aria-label="Fechar">×</button></div>`;
+function abrir(id){const j=db.find(x=>x.id===id);if(!j)return;const ant=db.filter(x=>x.placa===j.placa&&x.id!==j.id).sort((a,b)=>b.data.localeCompare(a.data));
+ dlg.innerHTML=cab(esc(j.carro),`<span class="plate">${esc(j.placa)}</span>`)+`<p><b>${esc(j.cliente)}</b>${j.fone?", "+esc(j.fone):""}</p><p class="muted">${curta(j.data)} às ${j.hora}, ${esc(j.servico).toLowerCase()}</p>
+ <h3 style="margin-top:16px">Etapa</h3><div class="opts">${Object.keys(ST).map(s=>`<button data-st="${s}" aria-pressed="${s===j.st}" style="--c:var(--${s})">${ST[s]}</button>`).join("")}</div>
+ ${j.orc.length?`<h3>Orçamento</h3>${tabela(j)}`:""}<label class="field"><span>Anotações</span><textarea id="obs" rows="2">${esc(j.obs)}</textarea></label>
+ ${ant.length?`<h3>O que já foi feito neste carro</h3><table>${ant.map(a=>`<tr><td>${esc(a.servico)}<small>${esc(a.obs)}</small></td><td>${curta(a.data)}</td></tr>`).join("")}</table>`:""}
+ <h3>Mensagem para o cliente</h3><div class="msg" id="msg">${esc(msg(j))}</div><div class="acts"><button class="btn sec" id="cop">Copiar mensagem</button><button class="btn" id="sal">Salvar anotações</button></div>`;
+ dlg.querySelectorAll("[data-st]").forEach(b=>b.onclick=()=>{j.obs=$("#obs").value;j.st=b.dataset.st;salvar();abrir(id);toast("Etapa: "+ST[j.st])});
+ $("#cop").onclick=async()=>{try{await navigator.clipboard.writeText($("#msg").textContent);toast("Mensagem copiada")}catch(e){getSelection().selectAllChildren($("#msg"));toast("Texto selecionado para copiar")}};
+ $("#sal").onclick=()=>{j.obs=$("#obs").value;salvar();dlg.close();toast("Anotações salvas")};if(!dlg.open)dlg.showModal()}
+function novo(h){const op=(a,v)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]===v?" selected":""}>${esc(x[1])}</option>`).join("");
+ dlg.innerHTML=`<form id="f">${cab("Novo agendamento")}<div class="two"><label class="field"><span>Dia</span><select name="data">${op(DIAS.map(d=>[d,dia(d).toLocaleDateString("pt-BR",{weekday:"short",day:"2-digit",month:"2-digit"})]),sel)}</select></label><label class="field"><span>Hora</span><select name="hora">${op(HORAS.map(x=>[x,x]),h||HORAS.find(x=>!db.some(j=>j.data===sel&&j.hora===x)))}</select></label>
+ <label class="field"><span>Placa</span><input name="placa" required maxlength="8" autocapitalize="characters" autocomplete="off"></label><label class="field"><span>Carro</span><input name="carro" required maxlength="40" autocomplete="off"></label></div><label class="field"><span>Cliente</span><input name="cliente" required maxlength="60" autocomplete="off"></label><label class="field"><span>Telefone (opcional)</span><input name="fone" type="tel" maxlength="20" autocomplete="off"></label>
+ <label class="field"><span>Serviço</span><select name="servico">${op(C.servicos.map(x=>[x,x]))}</select></label><label class="field"><span>O que o cliente contou (opcional)</span><textarea name="obs" rows="2" maxlength="300"></textarea></label><button class="btn full">Salvar agendamento</button></form>`;
+ const f=$("#f"),lp=s=>s.toUpperCase().replace(/[^A-Z0-9]/g,"");f.placa.oninput=()=>{const a=db.filter(j=>j.placa===lp(f.placa.value)).pop();if(a&&!f.carro.value&&!f.cliente.value){f.carro.value=a.carro;f.cliente.value=a.cliente;f.fone.value=a.fone;toast("Carro já conhecido, dados preenchidos")}};
+ f.onsubmit=e=>{e.preventDefault();const o=Object.fromEntries(new FormData(f));o.placa=lp(o.placa);o.id=Math.max(0,...db.map(j=>j.id))+1;o.st="agendado";o.orc=[];db.push(o);sel=o.data;salvar();dlg.close();ver("agenda");toast("Agendamento salvo")};if(!dlg.open)dlg.showModal()}
+function kpi(i){const k=C.kpis[i],mx=Math.max(...k[1]),d=new Date();dlg.innerHTML=cab(esc(k[0]))+`<p class="muted">${esc(k[4])}</p><div class="chart">${k[1].map((v,n)=>{const m=new Date(d.getFullYear(),d.getMonth()-5+n,1);return`<div>${String(v).replace(".",",")}<i style="height:${v/mx*72}%"></i>${m.toLocaleDateString("pt-BR",{month:"short"}).replace(".","")}</div>`}).join("")}</div><p class="muted">Números inventados para a demonstração.</p>`;dlg.showModal()}
+/* WhatsApp */
+let rod=0;const calma=matchMedia("(prefers-reduced-motion:reduce)").matches,esp=ms=>new Promise(r=>setTimeout(r,calma?0:ms));
+$("#cen").innerHTML=C.conversas.map((c,i)=>`<button data-c="${i}">${c.t}</button>`).join("");
+async function conversa(i){const my=++rod,c=C.conversas[i],b=$("#chat");$$("#cen button").forEach((x,n)=>x.setAttribute("aria-pressed",n===i));$("#waN").textContent=c.n;$("#waS").textContent="conversa com "+C.curto;b.innerHTML="";$("#nota").innerHTML=`<b>${c.f}.</b> ${c.x}`;
+ for(const [w,t] of c.m){await esp(650);if(my!==rod)return;const e=document.createElement("div");e.className="m"+(w==="o"?" o":"");e.textContent=t.replace(/R\$ /g,"R$ ");b.append(e);b.scrollTop=b.scrollHeight}}
+/* Acompanhamento */
+function acompanhar(){const j=db.find(x=>x.id===acomp);if(!j)return;const ps=["Carro recebido","Diagnóstico","Orçamento","Serviço","Pronto para retirar"],n={agendado:0,diagnostico:1,aprovacao:2,peca:3,servico:3,pronto:4,entregue:4}[j.st];
+ $("#phO").innerHTML=`<p>No celular da oficina</p><h3>${esc(j.carro)}</h3><p class="muted">${esc(j.servico)}, ${esc(j.cliente)}</p><div class="opts" style="margin-bottom:0">${["diagnostico","aprovacao","peca","servico","pronto"].map(s=>`<button data-a="${s}" aria-pressed="${s===j.st}" style="--c:var(--${s});width:100%">${ST[s]}</button>`).join("")}</div>`;
+ $("#phC").innerHTML=`<p>No celular do cliente</p><h3>Seu ${esc(j.carro)}</h3><ol class="tl">${ps.map((p,i)=>`<li class="${i<n||n===4?"ok":i===n?"on":""}">${p}${i===3&&j.st==="peca"?", esperando a peça chegar":""}</li>`).join("")}</ol>${j.st==="aprovacao"&&j.orc.length?tabela(j)+'<button class="btn full" data-ap>Aprovar orçamento</button>':`<div class="msg">${esc(msg(j))}</div>`}`}
+/* Site */
+$("#site").innerHTML=`<div class="sh"><div class="tx"><div class="brand">${marca()}</div><h2>${esc(C.site.titulo)}</h2><p>${esc(C.site.texto)}</p><button class="btn" data-zap>Chamar no WhatsApp</button></div><div style="display:grid">${fachada().replaceAll("sg","sg2")}</div></div>
+${C.site.nota?`<div class="rate"><b>${C.site.nota[0]}</b><span>${C.site.nota[1]}</span></div>`:""}<div class="pad"><h3>${esc(C.site.servT)}</h3><div class="sv">${C.site.serv.map(s=>`<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join("")}</div></div>
+<div class="pad"><h3>Como funciona</h3><div class="sv">${C.site.como.map(s=>`<div><b>${esc(s[0])}</b><p>${esc(s[1])}</p></div>`).join("")}</div></div><div class="pad"><h3>Onde estamos</h3><p>${C.site.onde}</p><div class="acts" style="margin-top:14px">${C.site.mapa?`<a class="btn sec" href="${C.site.mapa}" target="_blank" rel="noopener">Abrir no mapa</a>`:""}<button class="btn" data-zap>Chamar no WhatsApp</button></div></div>`;
+/* Etapas */
+$("#etapas").innerHTML=(C.achados?`<h2>O que encontramos sobre a oficina</h2><p class="lead">Consulta pública feita em dezembro de 2026.</p><div class="card rows">${C.achados.map(a=>`<div style="padding:12px 0"><b>${a[0]}</b><p class="muted">${a[1]}</p></div>`).join("")}</div>`:"")+`<h2 class="sec">Um passo de cada vez</h2><p class="lead">A próxima etapa só começa se a anterior estiver ajudando no dia a dia.</p>${[["Para começar","Agenda da oficina","A equipe registra quem vem, com qual carro e para quê.",["Agenda do dia e etapa de cada carro","Histórico pela placa","Só a equipe acessa"]],["Depois","Avisos e orçamento no WhatsApp","O cliente recebe lembrete, aprova o orçamento e sabe quando o carro ficou pronto.",0],["Se fizer sentido","Atendente no WhatsApp e site","Responde dúvidas simples, anota o problema e passa para a equipe.",0]].map((p,i)=>`<div class="ph3${i?"":" now"}"><strong>${p[0]}</strong><h3>${p[1]}</h3><p>${p[2]}</p>${p[3]?`<ul>${p[3].map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`).join("")}
+<h2 class="sec">Como é hoje aí na oficina?</h2><p class="lead">Quatro perguntas rápidas. As respostas abrem prontas no seu WhatsApp, e só vão se você enviar.</p><div class="card" id="perg">${C.perguntas.map((p,i)=>`<h3>${p[0]}</h3><div class="opts" data-p="${i}">${p[1].map(o=>`<button aria-pressed="false">${o}</button>`).join("")}</div>`).join("")}<a class="btn full" id="env" target="_blank" rel="noopener">Mandar para a Liatres</a></div>`;
+const resp={};function link(){const n=Object.keys(resp).length;$("#env").href="https://wa.me/"+C.zap+"?text="+encodeURIComponent(`Olá! Vi a demonstração da ${C.nome}.`+(n?"\n\n"+Object.entries(resp).map(([i,r])=>C.perguntas[i][0]+" "+r).join("\n"):" Quero conversar."))}link();
+/* Navegação */
+const NV=[["painel","Painel","M4 11l8-7 8 7v9H4zM10 20v-5h4v5"],["agenda","Agenda","M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"],["patio","Pátio","M3 16v-4l2-1 3-5h8l3 5 2 1v4zM7 18.500v-2.500M17 18.500v-2.500M5 11h14"],["cliente","Cliente","M4 20l1.400-4A8 8 0 1 1 8.500 19z"],["site","Site","M4 5h16v14H4zM4 9h16M7 13h6M7 16h4"],["etapas","Etapas","M5 19V14M12 19V9M19 19V4"]];
+$("#nav").innerHTML=NV.map(n=>`<button data-v="${n[0]}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${n[2]}"/></svg>${n[1]}</button>`).join("");
+function ver(v){$$(".view").forEach(e=>e.hidden=e.id!=="v-"+v);$$("nav button").forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));scrollTo(0,0);if(v==="cliente")conversa(0);else rod++}
+let tt;function toast(t){const e=$("#toast");(dlg.open?dlg:document.body).append(e);e.textContent=t;e.className="on";clearTimeout(tt);tt=setTimeout(()=>e.className="",2200)}
+dlg.addEventListener("close",()=>document.body.append($("#toast")));
+document.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset,p=b.parentElement.dataset.p;
+ if(d.v)ver(d.v);else if(d.id)abrir(+d.id);else if(d.h)novo(d.h);else if("novo" in d)novo();else if(d.k)kpi(+d.k);else if(d.c)conversa(+d.c);else if("x" in d)dlg.close();
+ else if("zap" in d)toast("No site pronto, abre o WhatsApp da oficina");
+ else if(d.a||"ap" in d){const j=db.find(x=>x.id===acomp);j.st=d.a||"servico";salvar();toast(d.a?"O cliente já está vendo":"Aprovado, a oficina já está vendo")}
+ else if(d.d){const x=$("#days").scrollLeft;sel=d.d;render();$("#days").scrollLeft=x}
+ else if(p!==undefined){[...b.parentElement.children].forEach(x=>x.setAttribute("aria-pressed",x===b));resp[p]=b.textContent;link()}});
+$("#busca").oninput=render;$("#reset").onclick=()=>{db=exemplo();sel=DIAS[0];acomp=db.find(j=>j.st==="aprovacao").id;salvar();ver("painel");toast("Dados de exemplo restaurados")};
+render();ver("painel");
+</script>
+</body>
+</html>

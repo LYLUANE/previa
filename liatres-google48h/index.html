@@ -26,7 +26,11 @@ header p{color:#c9d6f0;margin-top:8px;max-width:340px}
 .toggle{display:flex;background:#fff;border:1px solid var(--nevoa);border-radius:99px;padding:4px;margin:4px 0 14px;box-shadow:var(--sh)}
 .toggle button{flex:1;border:0;background:none;border-radius:99px;padding:10px;font-weight:700;color:var(--aco)}
 .toggle button.on{background:var(--navy);color:#fff}
-/* ficha simulada */
+/* ficha simulada: as duas ocupam o mesmo espaço, então a troca não mexe na altura da página */
+#ficha{display:grid}
+#ficha>.gcard{grid-area:1/1;min-width:0;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+#ficha>.gcard.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){#ficha>.gcard{transition:none}}
 .gcard{background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden;border:1px solid var(--nevoa)}
 .photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:80px 80px;gap:3px;height:163px}
 .photos div{background:#e9eef6;display:grid;place-items:center;color:#9aa7bd;font-size:12px;font-weight:600}
@@ -124,9 +128,10 @@ const F={
   <div class="row"><span class="ic">🌐</span><span>Link de encomenda pelo WhatsApp</span></div>
   <div class="rev">"Encomendei e ninguém respondeu no telefone." ★★<div class="reply">Oi! Pedimos desculpas, agora atendemos pelo WhatsApp (14) 99800-0000 com resposta rápida. Esperamos você de novo! 💛</div></div></div></div>`};
 const box=document.getElementById("ficha"),bA=document.getElementById("bAntes"),bD=document.getElementById("bDepois");
-function show(k){box.innerHTML=F[k];bA.classList.toggle("on",k==="antes");bD.classList.toggle("on",k==="depois")}
+box.innerHTML=F.antes+F.depois;
+function show(k){box.children[0].classList.toggle("on",k==="antes");box.children[1].classList.toggle("on",k==="depois");bA.classList.toggle("on",k==="antes");bD.classList.toggle("on",k==="depois")}
 bA.onclick=()=>show("antes");bD.onclick=()=>show("depois");show("antes");
-let auto=setInterval(()=>show(bA.classList.contains("on")?"depois":"antes"),3500);
+let auto=matchMedia("(prefers-reduced-motion:reduce)").matches?0:setInterval(()=>show(bA.classList.contains("on")?"depois":"antes"),3500);
 [bA,bD].forEach(b=>b.addEventListener("click",()=>clearInterval(auto)));
 </script>
 </body>

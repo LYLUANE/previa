@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7A1F48">
+<meta property="og:title" content="Loucas por Esmaltes · como ficaria no Google">
+<meta property="og:description" content="A ficha do Google como esmalteria, com o botão Agendar ligado à agenda de vocês.">
+<title>Loucas por Esmaltes · como ficaria no Google</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#7A1F48;--ac2:#B23A6E;--bl:#F8E8EE;--bg:#FBF6F3;--ink:#2A1E24;--ink2:#62535A;--line:#E7D8DE;--ok:#1E6B45;--fa:#A3341A;--am:#8A5200;--g:#1A73E8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.55 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(30px,6vw,46px)}h2{font-size:clamp(23px,4vw,30px);margin-bottom:6px}
+.w{max-width:1040px;margin:0 auto;padding:0 20px}
+.lead{color:var(--ink2);max-width:62ch}
+.mut{color:var(--ink2);font-size:14px}
+a{color:var(--ac)}
+/* topo */
+.topo{background:var(--ac);color:#fff;padding:44px 0 40px}
+.topo .tag{display:inline-block;font-size:13px;font-weight:600;background:rgba(255,255,255,.16);padding:4px 10px;border-radius:99px;margin-bottom:16px}
+.topo h1 em{font-style:normal;color:#FFD3E3}
+.topo p{color:#F4DCE6;max-width:60ch;margin-top:14px;font-size:17px}
+.marca{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:700;letter-spacing:.01em;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.marca i{width:26px;height:34px;border-radius:13px 13px 6px 6px;background:linear-gradient(#FFD3E3,#fff);display:inline-block;position:relative}
+.marca i:after{content:"";position:absolute;left:8px;top:-9px;width:10px;height:10px;border-radius:2px;background:#fff}
+section.sec{padding:38px 0 8px}
+/* fatos */
+.fatos{display:grid;gap:10px;margin-top:16px}
+.fato{display:grid;grid-template-columns:84px 1fr;gap:12px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.fato b{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;padding:3px 0;border-radius:6px;text-align:center}
+.fato .t{background:#E3F2EA;color:var(--ok)}.fato .f{background:#FBE6DF;color:var(--fa)}.fato .a{background:#FCEFD8;color:var(--am)}
+/* busca */
+.duas{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:16px}
+@media(max-width:820px){.duas{grid-template-columns:1fr}}
+.cx{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.busca{display:flex;align-items:center;gap:8px;border:1px solid #dadce0;border-radius:99px;padding:9px 14px;font-size:15px;margin-bottom:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.busca:before{content:"";width:13px;height:13px;border:2px solid #70757a;border-radius:50%;flex:none}
+.res{list-style:none;counter-reset:r}
+.res li{counter-increment:r;display:grid;grid-template-columns:26px 1fr;gap:6px;padding:8px 4px;border-bottom:1px solid #f0eaed;font-size:14.5px}
+.res li:before{content:counter(r);color:#70757a;font-weight:600}
+.res li span{color:#70757a;font-size:13px;display:block}
+.res li.eu{background:var(--bl);border-radius:8px;border-bottom:0}
+.res li.eu b{color:var(--ac)}
+.res li.eu span.err{color:var(--fa);font-weight:600}
+.troca{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:99px;padding:4px;margin:14px 0 4px}
+.troca button{padding:8px 16px;border-radius:99px;font-weight:600;font-size:14.5px;color:var(--ink2)}
+.troca button[aria-pressed=true]{background:var(--ac);color:#fff}
+/* ficha google */
+.g{background:#fff;border:1px solid #dadce0;border-radius:14px;overflow:hidden;font-family:Roboto,Arial,sans-serif;max-width:420px}
+.gf{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:74px 74px;gap:2px}
+.gf div{background:#efe7ea;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:#6b5a62;padding:6px}
+.gf .f1{grid-row:span 2;background:#e9d5dd}
+.gf .vaga{background:repeating-linear-gradient(45deg,#f7eef2,#f7eef2 8px,#fff 8px,#fff 16px);border:1px dashed #c9a9b7;color:var(--ac)}
+.gb{padding:14px 16px 16px}
+.gn{font-size:21px;color:#202124;line-height:1.25}
+.gs{font-size:14px;color:#70757a;margin-top:3px}
+.est{color:#E37400}
+.gt{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 7px;border-radius:99px;margin-left:6px;vertical-align:1px;font-family:"Public Sans",sans-serif}
+.gt.f{background:#FBE6DF;color:var(--fa)}.gt.n{background:#E3F2EA;color:var(--ok)}.gt.a{background:#FCEFD8;color:var(--am)}
+.ga{display:flex;gap:8px;margin:14px 0 6px;overflow-x:auto}
+.ga div{flex:1;min-width:66px;text-align:center;font-size:12px;color:var(--g)}
+.ga div i{display:block;width:38px;height:38px;border-radius:50%;margin:0 auto 4px;border:1px solid #dadce0;position:relative}
+.ga div i:after{content:"";position:absolute;inset:11px;border-radius:3px;background:var(--g);opacity:.85}
+.ga div.cheio i{background:var(--g);border-color:var(--g)}.ga div.cheio i:after{background:#fff}
+.ga div.off{color:#b0b4b8}.ga div.off i:after{background:#c8cbcf}
+.gr{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:9px 0;border-top:1px solid #f1f3f4;font-size:14px;color:#3c4043}
+.gr:before{content:"";width:14px;height:14px;border-radius:3px;background:#9aa0a6;margin-top:3px}
+.mi{color:var(--g)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.chips span{border:1px solid #dadce0;border-radius:8px;padding:3px 9px;font-size:12.5px}
+.gav{border-top:1px solid #f1f3f4;padding-top:10px;margin-top:4px;font-size:14px;color:#3c4043}
+.gav small{display:block;color:#70757a;font-size:12px;margin-bottom:3px}
+.resp{margin-top:8px;background:#f8f9fa;border-radius:8px;padding:8px 10px}
+/* celular */
+.fone{width:290px;max-width:100%;margin:0 auto;border:9px solid #241a1f;border-radius:34px;background:#fff;overflow:hidden;min-height:520px;display:flex;flex-direction:column}
+.fone .bar{background:var(--ac);color:#fff;padding:12px 14px;font-weight:600;font-size:14.5px}
+.fone .in{padding:14px;flex:1;font-size:14.5px}
+.passo{display:flex;gap:6px;margin-bottom:10px}.passo i{flex:1;height:4px;border-radius:9px;background:var(--line)}.passo i.on{background:var(--ac2)}
+.op{display:grid;gap:8px;margin-top:10px}
+.op button{border:1px solid var(--line);border-radius:10px;padding:10px 12px;text-align:left;background:#fff}
+.op button:hover{border-color:var(--ac2)}
+.op button span{display:block;font-size:12.5px;color:var(--ink2)}
+.hrs{grid-template-columns:repeat(3,1fr)}.hrs button{text-align:center;padding:9px 4px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border-radius:10px;padding:11px 18px;font-weight:600;text-decoration:none}
+.btn.full{display:block;width:100%;text-align:center;margin-top:14px}
+.ok{background:#E3F2EA;color:var(--ok);border-radius:10px;padding:12px;margin-top:10px}
+.zap{background:#E9F7EE;border-radius:10px;padding:10px 12px;margin-top:10px;font-size:13.5px;white-space:pre-line}
+.zap small{display:block;color:var(--ok);font-weight:600;margin-bottom:4px}
+/* listas */
+.porque{list-style:none;display:grid;gap:12px;margin-top:12px;counter-reset:p}
+.porque li{counter-increment:p;display:grid;grid-template-columns:34px 1fr;gap:10px}
+.porque li:before{content:counter(p);width:30px;height:30px;border-radius:50%;background:var(--bl);color:var(--ac);font-weight:700;display:flex;align-items:center;justify-content:center}
+.porque b{display:block}.porque span{color:var(--ink2);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+@media(max-width:820px){.cards{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.card .n{font-size:12.5px;font-weight:700;color:var(--ac2);text-transform:uppercase;letter-spacing:.05em}
+.card b{display:block;font-size:17px;margin:4px 0 6px}
+.card span{color:var(--ink2);font-size:15px}
+.card .pr{display:block;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:14px;color:var(--ink)}
+.perg{display:grid;gap:10px;margin-top:14px}
+.perg div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.perg div span{display:block;color:var(--ink2);font-size:14px}
+.qr{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center}
+.cartao{width:170px;background:var(--bl);border-radius:12px;padding:14px;text-align:center;border:1px solid var(--line)}
+.cartao b{font-family:Fraunces,Georgia,serif;color:var(--ac);font-size:17px;display:block;line-height:1.15}
+.cartao .q{width:84px;height:84px;margin:10px auto;border:3px dashed var(--ac);border-radius:6px;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--ac);background:#fff}
+footer{padding:40px 0 50px;color:var(--ink2);font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90vw}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+  <div class="marca"><i aria-hidden="true"></i>Loucas por Esmaltes</div>
+  <span class="tag">Prévia para a conversa de 15/12, com dados de exemplo</span>
+  <h1>Vocês já têm a agenda digital. <em>Falta o Google mandar a cliente para ela.</em></h1>
+  <p>Hoje a ficha de vocês no Google aparece como "loja de produtos de beleza" e não tem nenhum link para marcar horário. A ideia é simples: trocar a categoria para manicure e colocar o botão Agendar direto na agenda que vocês já usam. Abaixo está o que vimos, como ficaria e como a cliente marca sozinha.</p>
+</div></header>
+
+<main class="w">
+<section class="sec">
+  <h2>Como a ficha está hoje</h2>
+  <p class="lead">Só o que vimos no Google Maps, aberto no navegador em 15/12/2026.</p>
+  <div class="fatos">
+    <div class="fato"><b class="t">Tem</b><div>Nota 5,0 com 8 avaliações. Elogios ao ambiente, ao atendimento e às profissionais pelo nome.</div></div>
+    <div class="fato"><b class="t">Tem</b><div>Endereço com número (R. Emílio Cani, 899, na galeria do Confiança), horário até as 20h e o telefone (14) 99673-8954.</div></div>
+    <div class="fato"><b class="f">Falta</b><div>Categoria certa. A ficha diz "Loja de produtos de beleza". As outras esmalterias da cidade estão como "Manicure".</div></div>
+    <div class="fato"><b class="f">Falta</b><div>Link para agendar. O Google mostra "Adicionar website" e não há botão para marcar horário nem para chamar no WhatsApp.</div></div>
+    <div class="fato"><b class="f">Falta</b><div>Fotos do proprietário. Na ficha aparecem fotos de interior e do Street View.</div></div>
+    <div class="fato"><b class="a">Atenção</b><div>O nome na ficha é "Loucas por Esmaltes - Botucatu". As regras do Google pedem o nome como a loja usa na fachada. Se a fachada não tem "Botucatu", vale tirar.</div></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>O que a cliente vê quando procura</h2>
+  <p class="lead">Duas buscas feitas no Google Maps em 15/12/2026. A posição muda conforme onde a pessoa está, então é uma foto do dia, não uma regra.</p>
+  <div class="duas">
+    <div class="cx">
+      <div class="busca">esmalteria Botucatu</div>
+      <ol class="res">
+        <li><div><b>Glossy Esmalteria Express</b><span>4,2 (41) · Manicure</span></div></li>
+        <li><div><b>Esmalteria de Repente Linda</b><span>4,4 (17) · Manicure</span></div></li>
+        <li><div><b>Esmalteria Divas Vip</b><span>4,5 (35) · Manicure</span></div></li>
+        <li><div><b>D'elas Esmalteria</b><span>5,0 (16) · Manicure</span></div></li>
+        <li><div><b>Vanusa Donini Esmalteria</b><span>5,0 (42) · Manicure</span></div></li>
+        <li class="eu"><div><b>Loucas por Esmaltes</b><span>5,0 (8) · <span class="err">Loja de produtos de beleza</span></span></div></li>
+      </ol>
+      <p class="mut" style="margin-top:8px">Aparece em 6º, depois de um anúncio pago. É a única da lista sem a categoria de manicure e a que tem menos avaliações.</p>
+    </div>
+    <div class="cx">
+      <div class="busca">manicure Botucatu</div>
+      <ol class="res">
+        <li><div><b>Ingrid Vitória Nail Designer</b><span>5,0 (116) · Manicure</span></div></li>
+        <li><div><b>Studio Carol Nogueira</b><span>Manicure</span></div></li>
+        <li><div><b>Ateliê Daiana Basso Manicure</b><span>Manicure</span></div></li>
+        <li style="list-style:none;counter-increment:none;display:block;color:#70757a;text-align:center">... mais de 25 nomes ...</li>
+        <li class="eu" style="counter-increment:none;grid-template-columns:1fr"><div><b>Loucas por Esmaltes</b><span>só aparece depois de rolar bastante a lista</span></div></li>
+      </ol>
+      <p class="mut" style="margin-top:8px">Quem procura "manicure", que é a palavra mais comum, quase não chega até vocês. A categoria é um dos sinais que o Google usa para decidir quem combina com a busca.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>A ficha, antes e depois</h2>
+  <p class="lead">Toque para trocar. O "depois" é uma proposta para vocês aprovarem.</p>
+  <div class="troca" role="group" aria-label="Ver a ficha"><button data-gv="0" aria-pressed="false">Antes: hoje</button><button data-gv="1" aria-pressed="true">Depois: proposta</button></div>
+  <div class="duas">
+    <div id="ficha"></div>
+    <div>
+      <h2 style="font-size:22px">Por que isso ajuda</h2>
+      <p class="lead" style="font-size:15px">Ninguém consegue comprar ou garantir posição no Google. Ele diz que olha três coisas: se a ficha combina com a busca, a distância de quem procura e o quanto a empresa é conhecida.</p>
+      <ol class="porque">
+        <li><div><b>Categoria Manicure</b><span>A ficha passa a combinar com "manicure" e "esmalteria". "Loja de produtos de beleza" pode ficar como segunda categoria, se vocês vendem esmalte e produtos.</span></div></li>
+        <li><div><b>Botão Agendar</b><span>O Google aceita colocar o link de agendamento na ficha. A cliente toca e cai direto na agenda que vocês já usam, sem precisar chamar ninguém.</span></div></li>
+        <li><div><b>Serviços e descrição</b><span>Mão, pé, alongamento, cabelo: o que estiver escrito na ficha ajuda a aparecer para quem procura aquilo.</span></div></li>
+        <li><div><b>Mais avaliações</b><span>As 8 avaliações são todas nota 5. Pedir a cada cliente depois do horário faz esse número crescer, sem brinde em troca, como pede a regra do Google.</span></div></li>
+        <li><div><b>Fotos de vocês</b><span>Unhas feitas, o espaço e a fachada na galeria. Fichas com fotos do dono passam mais confiança.</span></div></li>
+      </ol>
+      <p class="mut" style="margin-top:12px">Fonte: Ajuda do Perfil da Empresa no Google, "Dicas para melhorar sua classificação local". <a href="https://support.google.com/business/answer/7091?hl=pt-BR" target="_blank" rel="noopener">Abrir a página</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>A cliente marca sozinha</h2>
+  <p class="lead">Do Google até o horário marcado, sem ninguém parar o atendimento para responder mensagem. Toque nas opções do celular.</p>
+  <div class="duas">
+    <div class="fone" aria-live="polite"><div class="bar" id="fbar">Google Maps</div><div class="in" id="fin"></div></div>
+    <div>
+      <ol class="porque">
+        <li><div><b>Acha no Google</b><span>Procura "esmalteria" ou "manicure" e vê a ficha com nota 5, fotos e o botão Agendar.</span></div></li>
+        <li><div><b>Toca em Agendar</b><span>Abre a agenda digital de vocês, com os serviços e os horários livres de cada profissional.</span></div></li>
+        <li><div><b>Escolhe e confirma</b><span>O horário entra na agenda de vocês como já entra hoje. Nada muda no dia a dia da loja.</span></div></li>
+        <li><div><b>Depois do horário</b><span>Recebe a mensagem pedindo a avaliação. É assim que as 8 viram 30, 50.</span></div></li>
+      </ol>
+      <p class="mut" style="margin-top:12px">A tela de agenda do celular é só um exemplo. Na prática, abre a agenda que vocês já usam, do jeito que ela é.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Pedir avaliação sem constranger</h2>
+  <p class="lead">Duas formas, as duas com o link direto da ficha de vocês.</p>
+  <div class="duas">
+    <div class="cx">
+      <b>Mensagem depois do horário</b>
+      <div class="zap"><small>WhatsApp da loja</small>Oi, Ana! Obrigada por vir hoje, ficou lindo! 💅
+Se puder, conta no Google como foi. Leva um minuto e ajuda muito a gente:
+[link de avaliação da Loucas por Esmaltes]</div>
+    </div>
+    <div class="cx qr">
+      <div class="cartao"><b>Amou as unhas?</b><div class="q">QR</div><span class="mut">aponte a câmera e conte no Google</span></div>
+      <div><b>Cartãozinho no balcão</b><p class="mut" style="margin-top:4px">Com o QR da ficha, para a cliente avaliar enquanto a unha seca. Sai na impressora comum.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>O que fazemos, se vocês quiserem</h2>
+  <div class="cards">
+    <div class="card"><span class="n">Parte 1</span><b>Ficha do Google arrumada</b><span>Categoria, nome, descrição, serviços, horário e fotos, tudo revisado com vocês.</span><span class="pr">Fica pronto: a ficha completa, com vocês como donas verificadas.</span></div>
+    <div class="card"><span class="n">Parte 2</span><b>Botão Agendar ligado à agenda</b><span>O link da agenda digital de vocês no lugar certo da ficha, testado do celular de uma cliente.</span><span class="pr">Fica pronto: a cliente marca pelo Google sem chamar no WhatsApp.</span></div>
+    <div class="card"><span class="n">Parte 3</span><b>Avaliações chegando</b><span>A mensagem pronta para mandar depois do horário e o cartão com QR para o balcão.</span><span class="pr">Fica pronto: o texto, o link certo e o cartão para imprimir.</span></div>
+  </div>
+</section>
+
+<section class="sec">
+  <h2>Para a conversa de hoje</h2>
+  <p class="lead">O que só vocês sabem e muda o que a gente faz.</p>
+  <div class="perg">
+    <div><b>Qual é a agenda digital que vocês usam?</b><span>O nome do aplicativo e se ele tem um link que a cliente abre sozinha.</span></div>
+    <div><b>Quem é a dona da ficha do Google?</b><span>Se alguém já entra no Perfil da Empresa, ou se a ficha está sem dono.</span></div>
+    <div><b>O que vocês fazem além de mão e pé?</b><span>As avaliações citam cabelo e alongamento. Isso entra na lista de serviços.</span></div>
+    <div><b>Vocês também vendem produtos?</b><span>Se sim, "loja de produtos de beleza" fica como segunda categoria.</span></div>
+    <div><b>A fachada tem "Botucatu" no nome?</b><span>Para saber se o nome da ficha fica como está ou só "Loucas por Esmaltes".</span></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w">Prévia feita pela Liatres para a Loucas por Esmaltes. A busca e os dados da ficha foram vistos no Google Maps em 15/12/2026. Clientes, horários e avaliação do "depois" são exemplos, não dados reais. Nada aqui foi publicado na ficha de vocês.</div></footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const $=s=>document.querySelector(s);
+const toast=t=>{const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove("on"),2600)};
+const ga=a=>`<div class="ga">${a.map(([n,c])=>`<div class="${c||""}"><i></i>${n}</div>`).join("")}</div>`;
+const gr=t=>`<div class="gr"><div>${t}</div></div>`;
+const antes=`<div class="g" aria-label="Ficha como está hoje"><div class="gf"><div class="f1">Foto de interior</div><div>Interior</div><div>Street View</div></div><div class="gb"><div class="gn">Loucas por Esmaltes - Botucatu</div><div class="gs">5,0 <span class="est">★★★★★</span> (8)</div><div class="gs">Loja de produtos de beleza <span class="gt f">categoria errada</span></div>${ga([["Rotas"],["Salvar"],["Próximo"],["Agendar","off"]])}${gr("R. Emílio Cani, 899, Vila Santa Therezinha, Botucatu, SP")}${gr("Aberto · Fecha 20:00")}${gr("(14) 99673-8954")}${gr('<span class="mi">Adicionar website</span> <span class="gt f">sem link</span>')}<div class="gav"><small>Avaliação real que está na ficha</small>"Excelente lugar para fazer as unhas, manicures muito especiais."</div></div></div>`;
+const depois=`<div class="g" aria-label="Ficha proposta"><div class="gf"><div class="f1 vaga">Unhas feitas por vocês<br>(foto real, a tirar)</div><div class="vaga">O espaço<br>(foto real)</div><div class="vaga">Fachada na galeria<br>(foto real)</div></div><div class="gb"><div class="gn">Loucas por Esmaltes</div><div class="gs">5,0 <span class="est">★★★★★</span> (8) <span class="gt n">crescendo</span></div><div class="gs">Manicure · Pedicure · Loja de produtos de beleza <span class="gt a">confirmar</span></div>${ga([["Agendar","cheio"],["Rotas"],["Ligar"],["WhatsApp"]])}${gr("R. Emílio Cani, 899, na galeria do Confiança, Vila Santa Therezinha, Botucatu, SP")}${gr("Aberto · Fecha 20:00")}${gr('Agendar online: <span class="mi">link da agenda digital de vocês</span> <span class="gt n">novo</span>')}${gr('Esmalteria na galeria do Confiança, em Botucatu. Mão, pé, alongamento e esmaltação, com horário marcado pela agenda online. <span class="gt a">texto proposto</span>')}${gr('Serviços <span class="gt a">confirmar com vocês</span><div class="chips">'+["Manicure","Pedicure","Pé e mão","Alongamento","Esmaltação em gel","Spa dos pés"].map(s=>`<span>${s}</span>`).join("")+"</div>")}<div class="gav"><small>Resposta de exemplo, só para mostrar onde aparece</small>"Excelente lugar para fazer as unhas, manicures muito especiais."<div class="resp"><small>Resposta do proprietário</small>Obrigada pelo carinho! Esperamos você de novo. 💅</div></div></div></div>`;
+let gv=1;const ficha=()=>{$("#ficha").innerHTML=gv?depois:antes;document.querySelectorAll("[data-gv]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.gv===gv))};
+document.querySelectorAll("[data-gv]").forEach(b=>b.onclick=()=>{gv=+b.dataset.gv;ficha()});ficha();
+/* celular */
+const SERV=[["Mão","40 min"],["Pé e mão","1h20"],["Alongamento","2h"]],PROF=["Karina","Amanda","Tanto faz"],HR=["9:00","10:30","13:00","14:30","16:00","18:00"];
+let st={p:0};
+const passo=n=>`<div class="passo">${[0,1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+function tela(){const b=$("#fbar"),i=$("#fin");
+ if(st.p===0){b.textContent="Google Maps";i.innerHTML=`<div class="busca" style="font-size:13.5px">esmalteria Botucatu</div><b style="font-size:16px">Loucas por Esmaltes</b><div class="mut">5,0 ★★★★★ (8) · Manicure</div><div class="mut">Aberto · Fecha 20:00</div><button class="btn full" data-ir="1">Agendar</button><p class="mut" style="margin-top:10px">Toque em Agendar.</p>`}
+ else if(st.p===1){b.textContent="Agenda da Loucas por Esmaltes";i.innerHTML=passo(0)+`<b>Qual serviço?</b><div class="op">${SERV.map((s,k)=>`<button data-s="${k}">${s[0]}<span>${s[1]}</span></button>`).join("")}</div>`}
+ else if(st.p===2){b.textContent="Agenda da Loucas por Esmaltes";i.innerHTML=passo(1)+`<b>Com quem?</b><div class="op">${PROF.map(s=>`<button data-pr="${s}">${s}</button>`).join("")}</div>`}
+ else if(st.p===3){b.textContent="Agenda da Loucas por Esmaltes";i.innerHTML=passo(2)+`<b>Quinta, 17/12</b><div class="op hrs">${HR.map((h,k)=>`<button data-h="${h}" ${k===2?'disabled style="opacity:.35;text-decoration:line-through"':""}>${h}</button>`).join("")}</div><p class="mut" style="margin-top:8px">Horário riscado já está ocupado.</p>`}
+ else{b.textContent="Agenda da Loucas por Esmaltes";i.innerHTML=passo(3)+`<div class="ok"><b>Horário marcado!</b><br>${SERV[st.s][0]} com ${st.pr}, quinta 17/12 às ${st.h}.</div><div class="zap"><small>Depois do horário, no WhatsApp</small>Oi! Obrigada por vir hoje, ficou lindo! Se puder, conta no Google como foi:
+[link de avaliação]</div><button class="btn full" data-ir="0" style="background:#fff;color:var(--ac);border:1px solid var(--ac)">Ver de novo</button>`}}
+document.addEventListener("click",e=>{const t=e.target.closest("button");if(!t||!t.closest(".fone"))return;const d=t.dataset;
+ if(d.ir){st={p:+d.ir}}else if(d.s){st.s=+d.s;st.p=2}else if(d.pr){st.pr=d.pr;st.p=3}else if(d.h){st.h=d.h;st.p=4;toast("Na agenda de vocês, o horário aparece como já aparece hoje")}tela()});
+tela();
+</script>
+</body>
+</html>

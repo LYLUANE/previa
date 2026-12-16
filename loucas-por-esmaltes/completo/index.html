@@ -439,7 +439,7 @@ function abre(id){tabs.forEach(b=>{const on=b.dataset.t===id;b.setAttribute('ari
 tabs.forEach(b=>b.onclick=()=>abre(b.dataset.t));
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>abre(b.dataset.ir));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.15});
-function observa(){document.querySelectorAll('section.tab.on .sobe:not(.vis)').forEach(x=>io.observe(x))}
+function observa(){const els=document.querySelectorAll('section.tab.on .sobe:not(.vis)');els.forEach(x=>io.observe(x));setTimeout(()=>els.forEach(x=>x.classList.add('vis')),1800)}
 function anima(){document.querySelectorAll('#whats .tela').forEach(t=>{const ms=[...t.querySelectorAll('.msg')];ms.forEach(m=>m.classList.remove('vis'));ms.forEach((m,i)=>setTimeout(()=>m.classList.add('vis'),300+i*650))})}
 
 const IMG={"Mãos e pés":'img/maos_vinho.webp',"Gel e alongamento":'img/gel_3d.webp',"Spa dos pés":'img/spa_pes.webp',"Cabelo":'img/esmaltes2.webp',"Sobrancelha e maquiagem":'img/esmaltes.webp'};

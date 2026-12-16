@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7A1F48">
+<title>Loucas por Esmaltes · site, agenda e caixa (prévia)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ac:#7A1F48;--ac2:#B23A6E;--bl:#F8E8EE;--bg:#FBF6F3;--ink:#2A1E24;--ink2:#62535A;--line:#E7D8DE;--ok:#1E6B45;--okb:#E3F2EA;--am:#8A5200;--amb:#FCEFD8;--wa:#E7FFDB;--wab:#EFEAE2}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:400 16px/1.5 "Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink)}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ac2);outline-offset:2px}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(28px,6vw,42px)}h2{font-size:clamp(22px,4vw,28px);margin-bottom:6px}h3{font-size:19px;margin-bottom:6px}
+.w{max-width:1060px;margin:0 auto;padding:0 18px}
+.mut{color:var(--ink2);font-size:14px}
+.lead{color:var(--ink2);max-width:64ch}
+a{color:var(--ac)}
+.ex{display:inline-block;background:var(--amb);color:var(--am);font-size:12.5px;font-weight:700;padding:3px 9px;border-radius:99px}
+/* topo */
+.topo{background:var(--ac);color:#fff;padding:34px 0 26px}
+.topo p{color:#F4DCE6;max-width:62ch;margin-top:10px}
+.topo .ex{margin-bottom:12px}
+.marca{font-family:Fraunces,Georgia,serif;font-size:19px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.marca i{width:22px;height:30px;border-radius:11px 11px 5px 5px;background:linear-gradient(#FFD3E3,#fff);display:inline-block;position:relative}
+.marca i:after{content:"";position:absolute;left:6px;top:-8px;width:10px;height:9px;border-radius:2px;background:#fff}
+/* abas */
+.abas{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line)}
+.abas .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-top:8px;padding-bottom:8px}
+.abas button{white-space:nowrap;padding:9px 14px;border-radius:99px;font-weight:600;font-size:14.5px;color:var(--ink2)}
+.abas button[aria-selected=true]{background:var(--ac);color:#fff}
+section.tab{display:none;padding:26px 0 40px}
+section.tab.on{display:block}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:820px){.g2,.g3{grid-template-columns:1fr}}
+.pill{display:inline-block;font-size:12.5px;font-weight:600;padding:2px 9px;border-radius:99px;background:var(--bl);color:var(--ac)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--ac);color:#fff;font-weight:700;padding:11px 18px;border-radius:12px}
+.btn.sec{background:#fff;color:var(--ac);border:1.5px solid var(--ac)}
+.btn.ok{background:var(--ok)}
+.nota{background:var(--bl);border-radius:12px;padding:12px 14px;font-size:14.5px;margin-top:14px}
+/* celular */
+.cel{max-width:370px;margin:0 auto;background:#fff;border:9px solid #241A1F;border-radius:34px;overflow:hidden;box-shadow:0 14px 36px rgba(60,20,40,.18)}
+.cel .bar{height:26px;background:#241A1F}
+/* SITE */
+.s-hero{background:linear-gradient(160deg,#7A1F48,#B23A6E);color:#fff;padding:26px 18px 22px;text-align:center}
+.s-hero h3{font-size:24px;color:#fff}
+.s-hero p{color:#FBE3EC;font-size:14px;margin:6px 0 14px}
+.s-hero .btn{background:#fff;color:var(--ac)}
+.s-sec{padding:16px 18px;border-bottom:1px solid #f1e6ea}
+.s-sec h4{font-size:15px;margin-bottom:8px}
+.s-cats{display:flex;gap:6px;flex-wrap:wrap}
+.s-cats span{background:var(--bl);color:var(--ac);font-size:13px;font-weight:600;padding:5px 10px;border-radius:99px}
+.s-equipe{display:flex;gap:10px;justify-content:space-between}
+.s-equipe div{text-align:center;font-size:13px;font-weight:600;flex:1}
+.s-equipe i{display:block;width:56px;height:56px;border-radius:50%;margin:0 auto 4px;background:linear-gradient(135deg,#F3C6D7,#B23A6E)}
+.estrelas{color:#E8A317;letter-spacing:1px}
+/* AGENDA cliente */
+.ag-h{background:var(--ac);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px}
+.ag-h button{color:#fff;font-size:20px;width:28px}
+.ag-h b{font-size:15px}
+.ag-passos{display:flex;gap:4px;padding:10px 16px 0}
+.ag-passos i{flex:1;height:4px;border-radius:4px;background:#efe1e7}
+.ag-passos i.on{background:var(--ac2)}
+.ag-c{padding:14px 16px 18px;min-height:430px}
+.ag-c h4{font-size:16px;margin-bottom:10px}
+.op{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:8px;background:#fff}
+.op:hover{border-color:var(--ac2)}
+.op small{display:block;color:var(--ink2);font-size:12.5px}
+.op .v{font-weight:700;color:var(--ac);white-space:nowrap;margin-left:8px}
+.dias{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:10px}
+.dias button{min-width:52px;border:1px solid var(--line);border-radius:10px;padding:6px 4px;font-size:13px;text-align:center}
+.dias button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.dias button:disabled{opacity:.35;cursor:not-allowed}
+.horas{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.horas button{border:1px solid var(--line);border-radius:9px;padding:8px 0;font-weight:600;font-size:14px}
+.horas button:hover{border-color:var(--ac2);color:var(--ac)}
+.resumo{background:var(--bl);border-radius:12px;padding:12px;font-size:14.5px;margin-bottom:12px}
+.campo{display:block;width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;margin-bottom:8px}
+/* PAINEL */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi small{color:var(--ink2);font-size:12.5px;display:block}
+.kpi b{font-size:22px;font-family:Fraunces,Georgia,serif}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media(max-width:820px){.cols{grid-template-columns:1fr}}
+.col h4{font-size:15px;margin-bottom:8px;display:flex;justify-content:space-between}
+.at{border:1px solid var(--line);border-left:4px solid var(--ac2);border-radius:10px;padding:8px 10px;margin-bottom:7px;font-size:14px;background:#fff}
+.at small{display:block;color:var(--ink2);font-size:12.5px}
+.at.pago{border-left-color:var(--ok);background:#F6FBF8}
+.at.pago small b{color:var(--ok)}
+.at.agora{border-left-color:#E8A317}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #f1e6ea}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink2)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.novo{animation:pisca 1.6s ease}
+@keyframes pisca{0%{background:#FFF3C4}100%{background:transparent}}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:99px}
+.tag.ok{background:var(--okb);color:var(--ok)}.tag.am{background:var(--amb);color:var(--am)}
+.fluxo{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 4px;font-size:14px}
+.fluxo span{background:#fff;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-weight:600}
+.fluxo em{font-style:normal;color:var(--ac2);font-weight:700}
+.sel{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.sel button{border:1px solid var(--line);border-radius:99px;padding:6px 12px;font-size:14px;font-weight:600;background:#fff}
+.sel button[aria-pressed=true]{background:var(--ac);color:#fff;border-color:var(--ac)}
+/* barras */
+.barras{display:grid;gap:10px;margin-top:8px}
+.barra{display:grid;grid-template-columns:96px 1fr 74px;gap:10px;align-items:center;font-size:14px}
+.barra .t{height:14px;background:#f4e9ee;border-radius:4px;position:relative}
+.barra .t i{position:absolute;left:0;top:0;bottom:0;background:var(--ac2);border-radius:0 4px 4px 0}
+.barra b{text-align:right;font-variant-numeric:tabular-nums}
+/* WHATSAPP */
+.wa{background:var(--wab);padding:12px 10px;min-height:420px;display:flex;flex-direction:column;gap:6px}
+.wa-h{background:#075E54;color:#fff;padding:10px 14px;font-weight:600;font-size:15px}
+.wa-h small{display:block;font-weight:400;opacity:.85;font-size:12px}
+.msg{max-width:86%;padding:7px 10px 16px;border-radius:9px;font-size:14px;position:relative;white-space:pre-line;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.msg.in{background:#fff;align-self:flex-start}
+.msg.out{background:var(--wa);align-self:flex-end}
+.msg time{position:absolute;right:8px;bottom:3px;font-size:10.5px;color:#7b8a87}
+.msg .bt{display:block;margin-top:6px;text-align:center;color:#027EB5;font-weight:600;border-top:1px solid #e3e3e3;padding-top:5px}
+.dia{align-self:center;background:#E1F2FB;color:#4a5b63;font-size:12px;padding:3px 10px;border-radius:7px}
+.foto{width:100%;height:120px;border-radius:7px;margin-bottom:6px;background:linear-gradient(135deg,#F7D3E0,#C2577F 60%,#7A1F48)}
+footer{padding:26px 0 40px;color:var(--ink2);font-size:13.5px}
+</style>
+</head>
+<body>
+<header class="topo"><div class="w">
+  <div class="marca"><i></i> Loucas por Esmaltes</div>
+  <span class="ex">Prévia com dados de exemplo</span>
+  <h1>Agenda, caixa e semana das manicures num lugar só</h1>
+  <p>Feita a partir da conversa com a Rita. Os serviços e preços são os da agenda online de vocês. Clientes, horários e valores do caixa são de exemplo.</p>
+</div></header>
+
+<nav class="abas" aria-label="Partes da prévia"><div class="w" role="tablist">
+  <button role="tab" aria-selected="true" data-t="site">1. Site</button>
+  <button role="tab" aria-selected="false" data-t="agenda">2. Agenda da cliente</button>
+  <button role="tab" aria-selected="false" data-t="hoje">3. Painel: hoje</button>
+  <button role="tab" aria-selected="false" data-t="caixa">4. Caixa e maquininha</button>
+  <button role="tab" aria-selected="false" data-t="semana">5. Semana das manicures</button>
+  <button role="tab" aria-selected="false" data-t="numeros">6. Números</button>
+  <button role="tab" aria-selected="false" data-t="whats">7. WhatsApp</button>
+  <button role="tab" aria-selected="false" data-t="aval">8. Avaliações</button>
+</div></nav>
+
+<main class="w">
+
+<!-- 1 SITE -->
+<section class="tab on" id="site">
+  <div class="g2">
+    <div>
+      <h2>Um site simples, feito para marcar</h2>
+      <p class="lead">Quem acha vocês no Google ou no Instagram cai aqui: vê os serviços por tipo, a equipe, as avaliações e marca em poucos toques. O botão "Agendar" do Google também aponta para cá.</p>
+      <div class="nota"><b>Muda o quê?</b> Hoje a cliente vê 31 serviços numa lista só e, nos dias que testamos, a agenda mostrava "Sem horários disponíveis". Aqui os serviços ficam separados por tipo, e os horários livres de cada manicure aparecem sozinhos.</div>
+      <p class="mut" style="margin-top:12px">A ficha do Google como esmalteria já está na <a href="../">primeira prévia</a>.</p>
+    </div>
+    <div class="cel"><div class="bar"></div>
+      <div class="s-hero"><h3>Loucas por Esmaltes</h3><p>Esmalteria em Botucatu · Vila Santa Terezinha</p><button class="btn" data-ir="agenda">Agendar horário</button></div>
+      <div class="s-sec"><h4>Serviços</h4><div class="s-cats"><span>Mãos e pés</span><span>Gel e alongamento</span><span>Spa dos pés</span><span>Cabelo</span><span>Sobrancelha e maquiagem</span></div></div>
+      <div class="s-sec"><h4>Nossa equipe</h4><div class="s-equipe"><div><i></i>Thamiriz</div><div><i></i>Camila</div><div><i></i>Isadora</div></div></div>
+      <div class="s-sec"><h4>Avaliações no Google</h4><p class="estrelas">★★★★★</p><p class="mut">"Atendimento caprichado e a unha durou mais de duas semanas." <i>(exemplo)</i></p></div>
+      <div class="s-sec"><h4>Onde fica</h4><p class="mut">R. Emílio Cani, 899, galeria do Confiança. Botão para o WhatsApp e para o Maps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 AGENDA CLIENTE -->
+<section class="tab" id="agenda">
+  <div class="g2">
+    <div>
+      <h2>Agenda da cliente, em 4 passos</h2>
+      <p class="lead">Tipo de serviço, serviço, manicure (ou "a primeira livre") e horário. Só aparecem horários que cabem na duração do serviço, então ninguém marca em cima de ninguém.</p>
+      <div class="nota">Experimente ao lado. No fim, a cliente recebe a confirmação no WhatsApp e a Rita vê o horário no painel, sem digitar nada.</div>
+      <p class="mut" style="margin-top:12px">A Rita continua podendo marcar, mudar e bloquear horários pelo painel, como faz hoje.</p>
+    </div>
+    <div class="cel"><div class="bar"></div>
+      <div class="ag-h"><button id="ag-volta" aria-label="Voltar">‹</button><b>Agendar · Loucas por Esmaltes</b></div>
+      <div class="ag-passos"><i></i><i></i><i></i><i></i></div>
+      <div class="ag-c" id="ag-c"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 HOJE -->
+<section class="tab" id="hoje">
+  <h2>Painel da Rita: o dia de hoje</h2>
+  <p class="lead">As três agendas lado a lado. Verde é atendimento já pago, amarelo é quem está sendo atendida agora.</p>
+  <div class="kpis">
+    <div class="kpi"><small>Atendimentos hoje</small><b id="k-at">0</b></div>
+    <div class="kpi"><small>Já recebido</small><b id="k-rec">R$ 0</b></div>
+    <div class="kpi"><small>A receber hoje</small><b id="k-arec">R$ 0</b></div>
+    <div class="kpi"><small>Horários livres</small><b>5</b></div>
+  </div>
+  <div class="cols" id="cols"></div>
+</section>
+
+<!-- 4 CAIXA -->
+<section class="tab" id="caixa">
+  <h2>Caixa do dia, com a maquininha</h2>
+  <p class="lead">A cliente paga na maquininha do Mercado Pago e o pagamento aparece aqui sozinho, já ligado ao atendimento e à manicure. No fim do dia, a Rita confere e fecha o caixa com um toque.</p>
+  <div class="fluxo"><span>Maquininha</span><em>→</em><span>Conta Mercado Pago</span><em>→</em><span>Sistema</span><em>→</em><span>Caixa e semana da manicure</span></div>
+  <p style="margin:14px 0"><button class="btn" id="simular">Simular: cliente pagou na maquininha</button></p>
+  <div class="card" style="overflow-x:auto">
+    <table><thead><tr><th>Hora</th><th>Cliente</th><th>Manicure</th><th>Forma</th><th class="n">Valor</th><th>Status</th></tr></thead><tbody id="tb-caixa"></tbody></table>
+  </div>
+  <div class="kpis" id="k-formas"></div>
+  <p><button class="btn ok" id="fechar">Fechar o caixa de hoje</button></p>
+  <div class="nota" id="fechado" hidden></div>
+  <div class="nota"><b>E se a integração não funcionar?</b> O caixa continua: cada atendimento ganha um botão "recebido" com a forma de pagamento, em dois toques. E esse item sai da conta.</div>
+</section>
+
+<!-- 5 SEMANA -->
+<section class="tab" id="semana">
+  <h2>Semana das manicures</h2>
+  <p class="lead">O valor de cada manicure vai se somando sozinho durante a semana. No sábado cedo a Rita recebe o resumo no WhatsApp e só confere antes de pagar.</p>
+  <div class="sel" id="sel-sem"></div>
+  <div class="card" style="overflow-x:auto">
+    <table><thead><tr><th>Manicure</th><th class="n">Atendimentos</th><th class="n">Total feito</th><th class="n">Parte dela</th><th>Pagamento</th></tr></thead><tbody id="tb-sem"></tbody></table>
+  </div>
+  <p class="mut" style="margin-top:10px">Parte de cada uma: percentual combinado por manicure (aqui, 50% de exemplo). Dá para descontar material ou vale, se vocês usarem.</p>
+</section>
+
+<!-- 6 NUMEROS -->
+<section class="tab" id="numeros">
+  <h2>Números do mês</h2>
+  <p class="lead">O que a Rita precisa para decidir e o que a contadora pede, prontos para baixar.</p>
+  <div class="kpis">
+    <div class="kpi"><small>Faturamento do mês</small><b>R$ 14.320</b></div>
+    <div class="kpi"><small>Atendimentos</small><b>186</b></div>
+    <div class="kpi"><small>Ticket médio</small><b>R$ 77</b></div>
+    <div class="kpi"><small>Faltas</small><b>9</b></div>
+  </div>
+  <div class="g2">
+    <div class="card"><h3>Serviços que mais faturam</h3><div class="barras" id="b-serv"></div></div>
+    <div class="card"><h3>Como as clientes pagam</h3><div class="barras" id="b-forma"></div></div>
+  </div>
+  <p style="margin-top:14px"><button class="btn sec">Baixar planilha do mês para a contadora</button> <span class="ex">exemplo</span></p>
+</section>
+
+<!-- 7 WHATSAPP -->
+<section class="tab" id="whats">
+  <h2>Como fica no WhatsApp</h2>
+  <p class="lead">As mensagens saem sozinhas. A Rita para de digitar confirmação e lembrete, e recebe o caixa e a semana prontos.</p>
+  <div class="g3">
+    <div><h3>Para a cliente</h3><div class="cel"><div class="wa-h">Loucas por Esmaltes<small>conta comercial</small></div><div class="wa">
+      <span class="dia">Hoje</span>
+      <div class="msg out">Oi, Ana! Seu horário está confirmado 💅
+Mãos com esmaltação, com a Camila
+Quinta, 18/12, às 14h00<time>10:02</time></div>
+      <span class="dia">Quinta</span>
+      <div class="msg out">Lembrete: hoje às 14h00 com a Camila. Se precisar mudar, toque abaixo.<span class="bt">Confirmar</span><span class="bt">Remarcar</span><time>08:00</time></div>
+      <div class="msg in">Confirmar<time>08:12</time></div>
+      <div class="msg out">Obrigada pela visita, Ana! Se puder, conta como foi no Google. Ajuda muito a gente 💗
+g.page/loucasporesmaltes/review<time>15:40</time></div>
+    </div></div></div>
+    <div><h3>Para a Rita, no dia</h3><div class="cel"><div class="wa-h">Sistema Loucas<small>avisos para a Rita</small></div><div class="wa">
+      <span class="dia">Hoje</span>
+      <div class="msg in">💳 Pagamento recebido
+R$ 45,00 · débito
+Ana · Mãos com esmaltação · Camila<time>15:31</time></div>
+      <div class="msg in">💳 Pagamento recebido
+R$ 135,00 · crédito 2x
+Bruna · Banho em gel com decoração · Thamiriz<time>16:05</time></div>
+      <div class="msg in">⚠️ Um pagamento de R$ 50,00 (Pix, 16:20) não bateu com nenhum atendimento. Toque para ligar à manicure certa.<span class="bt">Resolver</span><time>16:21</time></div>
+      <div class="msg in">Caixa de hoje pronto para fechar:
+14 atendimentos · R$ 1.085,00
+Crédito R$ 520 · Débito R$ 310 · Pix R$ 255<span class="bt">Conferir e fechar</span><time>18:05</time></div>
+    </div></div></div>
+    <div><h3>Para a Rita, no sábado</h3><div class="cel"><div class="wa-h">Sistema Loucas<small>avisos para a Rita</small></div><div class="wa">
+      <span class="dia">Sábado</span>
+      <div class="msg in">Bom dia, Rita! Semana de 08 a 13/12:
+
+Thamiriz · 31 atend. · R$ 1.245,00
+Camila · 27 atend. · R$ 1.020,00
+Isadora · 22 atend. · R$ 860,00
+
+(parte de cada uma, já calculada)<span class="bt">Ver detalhes</span><span class="bt">Marcar como pago</span><time>07:00</time></div>
+      <div class="msg out">Marcar como pago<time>09:14</time></div>
+      <div class="msg in">Feito ✅ Semana registrada como paga.<time>09:14</time></div>
+    </div></div></div>
+  </div>
+  <p class="mut" style="margin-top:12px">Valores e nomes de clientes são de exemplo.</p>
+</section>
+
+<!-- 8 AVALIACOES -->
+<section class="tab" id="aval">
+  <h2>Avaliações: mais boas e prova contra as falsas</h2>
+  <div class="g2">
+    <div>
+      <h3>1. Pedir a todas, do jeito certo</h3>
+      <p class="lead">Depois do pagamento, toda cliente recebe o link de avaliação no WhatsApp, e tem um QR code no balcão. Sem filtrar quem gostou e sem dar brinde em troca, que é o que o Google exige. Quanto mais avaliações reais, menos pesa uma injusta.</p>
+      <h3 style="margin-top:18px">2. Registro do atendimento</h3>
+      <p class="lead">Ao terminar, a manicure tira a foto da unha pronta (com o OK da cliente) e marca no sistema: "cliente aprovou". Fica guardado com data, hora, serviço e pagamento.</p>
+      <h3 style="margin-top:18px">3. Avaliação falsa ou injusta</h3>
+      <p class="lead">A Rita denuncia a avaliação pelo próprio Google e responde com educação. O registro ajuda a mostrar se a pessoa nem foi atendida ou se aprovou o serviço na hora. Quem decide se a avaliação sai é o Google.</p>
+    </div>
+    <div class="cel"><div class="bar"></div><div style="padding:16px">
+      <span class="pill">Atendimento concluído</span>
+      <div class="foto" style="margin-top:10px"></div>
+      <p><b>Ana</b> · Mãos com esmaltação · Camila</p>
+      <p class="mut">Quinta, 18/12, 14h00 às 14h50 · pago R$ 45,00 no débito</p>
+      <div class="resumo" style="margin-top:10px">✅ Cliente aprovou o resultado<br>📷 Foto autorizada pela cliente</div>
+      <button class="btn" style="width:100%;justify-content:center">Salvar e enviar link de avaliação</button>
+    </div></div>
+  </div>
+</section>
+</main>
+
+<footer class="w">Prévia feita pela <b>Liatres</b>, Botucatu. Não é um sistema funcionando: os botões mostram como ficaria. Dados de clientes, horários e valores são de exemplo.</footer>
+
+<script>
+// abas
+const tabs=[...document.querySelectorAll('[role=tab]')];
+function abre(id){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:document.querySelector('.abas').offsetTop,behavior:'smooth'})}
+tabs.forEach(b=>b.onclick=()=>abre(b.dataset.t));
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>abre(b.dataset.ir));
+const R=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+
+// serviços (da agenda online deles)
+const CATS={"Mãos e pés":[["Manicure e Pedicure",95,120],["Mãos com esmaltação",45,50],["Pés com esmaltação",50,50],["Mãos sem esmaltação",35,40],["Pés sem esmaltação",40,40],["Só esmaltação",25,30],["Só cutilagem",25,30],["Corte e lixamento de unha",15,20],["Decoração normal (o par)",15,15],["Top coat",15,15]],
+"Gel e alongamento":[["Esmalte em gel",85,90],["Banho de gel",100,120],["Esmaltação em gel + decoração simples",100,120],["Esmaltação em gel + decoração 3D",105,120],["Banho em gel com esmaltação comum",125,120],["Banho em gel com esmaltação decorada",145,120],["Banho em gel com decoração em gel simples",135,120],["Banho em gel com decoração 3D",150,120],["Remoção de esmalte em gel",15,30],["Remoção de alongamento",50,60],["Reconstrução de alongamento (cada unha)",15,20]],
+"Spa dos pés":[["Spa dos Pés",90,120]],
+"Cabelo":[["Lavagem de cabelo com secador",30,40],["Escova",65,60],["Coloração",45,60],["Coloração com lavagem e escova",110,90],["Lavagem com escova e hidratação",100,90]],
+"Sobrancelha e maquiagem":[["Sobrancelha",35,30],["Sobrancelha com henna",55,30],["Maquiagem",70,60]]};
+const MANI=["Thamiriz","Camila","Isadora"];
+let st={p:0};
+const c=document.getElementById('ag-c'),passos=[...document.querySelectorAll('.ag-passos i')];
+const min=m=>m>=60?(Math.floor(m/60)+'h'+(m%60?String(m%60).padStart(2,'0'):'')):m+' min';
+function ag(){
+  passos.forEach((x,i)=>x.classList.toggle('on',i<=Math.min(st.p,3)));
+  if(st.p===0){c.innerHTML='<h4>O que você vai fazer?</h4>'+Object.keys(CATS).map(k=>`<button class="op" data-c="${k}"><span>${k}<small>${CATS[k].length} serviço${CATS[k].length>1?'s':''}</small></span><span class="v">›</span></button>`).join('');
+    c.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{st.cat=b.dataset.c;st.p=1;ag()})}
+  else if(st.p===1){c.innerHTML=`<h4>${st.cat}</h4>`+CATS[st.cat].map((s,i)=>`<button class="op" data-i="${i}"><span>${s[0]}<small>${min(s[2])}</small></span><span class="v">${R(s[1])}</span></button>`).join('');
+    c.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{st.sv=CATS[st.cat][b.dataset.i];st.p=2;ag()})}
+  else if(st.p===2){c.innerHTML='<h4>Com quem?</h4>'+['A primeira livre',...MANI].map(m=>`<button class="op" data-m="${m}"><span>${m}${m==='A primeira livre'?'<small>mais horários para escolher</small>':''}</span><span class="v">›</span></button>`).join('');
+    c.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{st.m=b.dataset.m;st.p=3;st.d=1;ag()})}
+  else if(st.p===3){const hoje=new Date();const dias=[...Array(10)].map((_,i)=>{const d=new Date(hoje);d.setDate(d.getDate()+i);return d});
+    const nome=['Dom','Seg','Ter','Qua','Qui','Sex','Sáb'];
+    const hs=['08:00','09:00','10:30','13:00','14:00','15:30','16:30'].filter((h,i)=>(i+st.d)%3!==0);
+    c.innerHTML=`<h4>Quando?</h4><div class="dias">${dias.map((d,i)=>`<button data-d="${i}" class="${i===st.d?'on':''}" ${d.getDay()===0?'disabled':''}>${nome[d.getDay()]}<br><b>${d.getDate()}</b></button>`).join('')}</div><div class="horas">${hs.map(h=>`<button data-h="${h}">${h}</button>`).join('')}</div><p class="mut" style="margin-top:10px">Só horários em que cabem ${min(st.sv[2])}.</p>`;
+    c.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{st.d=+b.dataset.d;ag()});
+    c.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const d=dias[st.d];st.quando=`${nome[d.getDay()]}, ${d.getDate()}/${d.getMonth()+1}, às ${b.dataset.h}`;st.p=4;ag()})}
+  else if(st.p===4){c.innerHTML=`<h4>Confirmar</h4><div class="resumo"><b>${st.sv[0]}</b><br>${st.m==='A primeira livre'?'Camila (a primeira livre)':st.m} · ${st.quando}<br>${R(st.sv[1])} · ${min(st.sv[2])}</div><input class="campo" placeholder="Seu nome" value="Ana"><input class="campo" placeholder="WhatsApp" value="(14) 9XXXX-XXXX"><button class="btn" id="conf" style="width:100%;justify-content:center">Confirmar horário</button>`;
+    document.getElementById('conf').onclick=()=>{st.p=5;ag()}}
+  else{c.innerHTML=`<div style="text-align:center;padding-top:40px"><div style="font-size:44px">💅</div><h4>Horário confirmado!</h4><p class="mut">Você vai receber a confirmação no WhatsApp e um lembrete no dia.</p><p style="margin-top:16px"><button class="btn sec" id="nova">Marcar outro</button></p></div>`;document.getElementById('nova').onclick=()=>{st={p:0};ag()}}
+}
+document.getElementById('ag-volta').onclick=()=>{if(st.p>0&&st.p<5){st.p--;ag()}};
+ag();
+
+// dia de hoje (exemplo)
+const AT=[
+ ["08:00","Thamiriz","Patrícia","Manicure e Pedicure",95,"pago","crédito"],["10:30","Thamiriz","Bruna","Banho em gel com decoração em gel simples",135,"pago","crédito 2x"],["13:00","Thamiriz","Lúcia","Esmalte em gel",85,"agora"],["15:30","Thamiriz","Renata","Mãos com esmaltação",45,""],["16:30","Thamiriz","Sônia","Pés com esmaltação",50,""],
+ ["08:00","Camila","Fernanda","Mãos com esmaltação",45,"pago","Pix"],["09:00","Camila","Gisele","Spa dos Pés",90,"pago","débito"],["13:00","Camila","Ana","Mãos com esmaltação",45,"agora"],["14:00","Camila","Carla","Esmaltação em gel + decoração 3D",105,""],["16:30","Camila","Márcia","Sobrancelha com henna",55,""],
+ ["09:00","Isadora","Joana","Escova",65,"pago","Pix"],["10:30","Isadora","Helena","Banho de gel",100,"pago","débito"],["14:00","Isadora","Vera","Coloração com lavagem e escova",110,""],["16:30","Isadora","Paula","Sobrancelha",35,""]];
+function hoje(){
+  document.getElementById('cols').innerHTML=MANI.map(m=>{const l=AT.filter(a=>a[1]===m);return `<div class="col"><h4>${m}<span class="mut">${l.length} hoje</span></h4>${l.map(a=>`<div class="at ${a[5]}">${a[0]} · <b>${a[2]}</b><small>${a[3]} · ${R(a[4])}${a[5]==='pago'?' · <b>pago ('+a[6]+')</b>':a[5]==='agora'?' · em atendimento':''}</small></div>`).join('')}</div>`}).join('');
+  document.getElementById('k-at').textContent=AT.length;
+  document.getElementById('k-rec').textContent=R(AT.filter(a=>a[5]==='pago').reduce((s,a)=>s+a[4],0));
+  document.getElementById('k-arec').textContent=R(AT.filter(a=>a[5]!=='pago').reduce((s,a)=>s+a[4],0));
+}
+hoje();
+
+// caixa
+const tb=document.getElementById('tb-caixa');
+function caixa(novo){
+  const pg=AT.filter(a=>a[5]==='pago');
+  tb.innerHTML=pg.map((a,i)=>`<tr class="${novo&&i===pg.length-1?'novo':''}"><td>${a[7]||a[0]}</td><td>${a[2]}</td><td>${a[1]}</td><td>${a[6]}</td><td class="n">${R(a[4])}</td><td><span class="tag ok">ligado</span></td></tr>`).join('')+(ex?`<tr><td>16:20</td><td>?</td><td>?</td><td>Pix</td><td class="n">${R(50)}</td><td><span class="tag am">conferir</span></td></tr>`:'');
+  const f={};pg.forEach(a=>{const k=a[6].startsWith('crédito')?'Crédito':a[6]==='débito'?'Débito':'Pix';f[k]=(f[k]||0)+a[4]});if(ex)f.Pix=(f.Pix||0)+50;
+  const tot=Object.values(f).reduce((s,v)=>s+v,0);
+  document.getElementById('k-formas').innerHTML=['Crédito','Débito','Pix'].map(k=>`<div class="kpi"><small>${k}</small><b>${R(f[k]||0)}</b></div>`).join('')+`<div class="kpi"><small>Total recebido</small><b>${R(tot)}</b></div>`;
+}
+let ex=false,seq=0;const fila=[["Lúcia","débito","13:58"],["Ana","Pix","13:52"]];
+document.getElementById('simular').onclick=()=>{
+  const p=fila[seq];
+  if(p){const a=AT.find(x=>x[2]===p[0]);a[5]='pago';a[6]=p[1];a[7]=p[2];seq++;}
+  else if(!ex){ex=true}
+  else{alert('Fim da simulação: todos os atendidos já pagaram.');return}
+  caixa(true);hoje();
+};
+caixa();
+document.getElementById('fechar').onclick=()=>{const n=document.getElementById('fechado');n.hidden=false;n.innerHTML=ex?'<b>Falta 1 pagamento para conferir</b> (Pix de R$ 50,00 às 16:20). Depois de ligar à manicure certa, o caixa fecha e o resumo vai para a planilha da contadora.':'<b>Caixa fechado.</b> O resumo do dia foi guardado e já entrou na semana de cada manicure e na planilha do mês.'};
+
+// semana
+const SEM={"08 a 13/12":[["Thamiriz",31,2490],["Camila",27,2040],["Isadora",22,1720]],"01 a 06/12":[["Thamiriz",29,2310],["Camila",28,2105],["Isadora",20,1580]],"24 a 29/11":[["Thamiriz",33,2655],["Camila",25,1890],["Isadora",23,1765]]};
+const sel=document.getElementById('sel-sem');let semAt="08 a 13/12";
+function semana(){sel.innerHTML=Object.keys(SEM).map(k=>`<button aria-pressed="${k===semAt}" data-s="${k}">${k}</button>`).join('');
+  sel.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{semAt=b.dataset.s;semana()});
+  const l=SEM[semAt];document.getElementById('tb-sem').innerHTML=l.map(x=>`<tr><td>${x[0]}</td><td class="n">${x[1]}</td><td class="n">${R(x[2])}</td><td class="n"><b>${R(x[2]*.5)}</b></td><td>${semAt==="08 a 13/12"?'<span class="tag am">a pagar no sábado</span>':'<span class="tag ok">pago</span>'}</td></tr>`).join('')+`<tr><td><b>Total</b></td><td class="n"><b>${l.reduce((s,x)=>s+x[1],0)}</b></td><td class="n"><b>${R(l.reduce((s,x)=>s+x[2],0))}</b></td><td class="n"><b>${R(l.reduce((s,x)=>s+x[2]*.5,0))}</b></td><td></td></tr>`}
+semana();
+
+// números
+function barras(id,d){const mx=Math.max(...d.map(x=>x[1]));document.getElementById(id).innerHTML=d.map(x=>`<div class="barra"><span>${x[0]}</span><span class="t"><i style="width:${x[1]/mx*100}%"></i></span><b>${R(x[1]).replace(',00','')}</b></div>`).join('')}
+barras('b-serv',[["Gel",5480],["Mãos e pés",4210],["Cabelo",2150],["Spa dos pés",1440],["Sobrancelha",1040]]);
+barras('b-forma',[["Crédito",6870],["Pix",4150],["Débito",3300]]);
+</script>
+</body>
+</html>

@@ -97,7 +97,9 @@ section.tab.on{display:block}
 .at.pago small b{color:var(--ok)}
 .at.agora{border-left-color:#E8A317}
 table{width:100%;border-collapse:collapse;font-size:14.5px}
-th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #f1e6ea}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid #f1e6ea;vertical-align:middle}
+@media(max-width:600px){table{font-size:13px}th,td{padding:8px 5px}.card{padding:10px}.so-pc{display:none}}
+.g3 h3,.g2>div>h3:first-child{margin-top:16px}
 th{font-size:12.5px;text-transform:uppercase;letter-spacing:.03em;color:var(--ink2)}
 td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.novo{animation:pisca 1.6s ease}
@@ -207,7 +209,7 @@ footer{padding:26px 0 40px;color:var(--ink2);font-size:13.5px}
   <div class="fluxo"><span>Maquininha</span><em>→</em><span>Conta Mercado Pago</span><em>→</em><span>Sistema</span><em>→</em><span>Caixa e semana da manicure</span></div>
   <p style="margin:14px 0"><button class="btn" id="simular">Simular: cliente pagou na maquininha</button></p>
   <div class="card" style="overflow-x:auto">
-    <table><thead><tr><th>Hora</th><th>Cliente</th><th>Manicure</th><th>Forma</th><th class="n">Valor</th><th>Status</th></tr></thead><tbody id="tb-caixa"></tbody></table>
+    <table><thead><tr><th>Hora</th><th>Cliente</th><th>Manicure</th><th>Forma</th><th class="n">Valor</th><th class="so-pc">Status</th></tr></thead><tbody id="tb-caixa"></tbody></table>
   </div>
   <div class="kpis" id="k-formas"></div>
   <p><button class="btn ok" id="fechar">Fechar o caixa de hoje</button></p>
@@ -257,7 +259,7 @@ Quinta, 18/12, às 14h00<time>10:02</time></div>
       <div class="msg out">Lembrete: hoje às 14h00 com a Camila. Se precisar mudar, toque abaixo.<span class="bt">Confirmar</span><span class="bt">Remarcar</span><time>08:00</time></div>
       <div class="msg in">Confirmar<time>08:12</time></div>
       <div class="msg out">Obrigada pela visita, Ana! Se puder, conta como foi no Google. Ajuda muito a gente 💗
-g.page/loucasporesmaltes/review<time>15:40</time></div>
+(link de avaliação do Google)<time>15:40</time></div>
     </div></div></div>
     <div><h3>Para a Rita, no dia</h3><div class="cel"><div class="wa-h">Sistema Loucas<small>avisos para a Rita</small></div><div class="wa">
       <span class="dia">Hoje</span>
@@ -317,7 +319,7 @@ Isadora · 22 atend. · R$ 860,00
 <script>
 // abas
 const tabs=[...document.querySelectorAll('[role=tab]')];
-function abre(id){tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===id));document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:document.querySelector('.abas').offsetTop,behavior:'smooth'})}
+function abre(id){tabs.forEach(b=>{b.setAttribute('aria-selected',b.dataset.t===id);if(b.dataset.t===id)b.scrollIntoView({block:'nearest',inline:'center'})});document.querySelectorAll('section.tab').forEach(s=>s.classList.toggle('on',s.id===id));window.scrollTo({top:document.querySelector('.abas').offsetTop,behavior:'smooth'})}
 tabs.forEach(b=>b.onclick=()=>abre(b.dataset.t));
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>abre(b.dataset.ir));
 const R=v=>'R$ '+v.toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -370,7 +372,7 @@ hoje();
 const tb=document.getElementById('tb-caixa');
 function caixa(novo){
   const pg=AT.filter(a=>a[5]==='pago');
-  tb.innerHTML=pg.map((a,i)=>`<tr class="${novo&&i===pg.length-1?'novo':''}"><td>${a[7]||a[0]}</td><td>${a[2]}</td><td>${a[1]}</td><td>${a[6]}</td><td class="n">${R(a[4])}</td><td><span class="tag ok">ligado</span></td></tr>`).join('')+(ex?`<tr><td>16:20</td><td>?</td><td>?</td><td>Pix</td><td class="n">${R(50)}</td><td><span class="tag am">conferir</span></td></tr>`:'');
+  tb.innerHTML=pg.map((a,i)=>`<tr class="${novo&&i===pg.length-1?'novo':''}"><td>${a[7]||a[0]}</td><td>${a[2]}</td><td>${a[1]}</td><td>${a[6]}</td><td class="n">${R(a[4])}</td><td class="so-pc"><span class="tag ok">ligado</span></td></tr>`).join('')+(ex?`<tr><td>16:20</td><td>?</td><td>?</td><td>Pix</td><td class="n">${R(50)}</td><td class="so-pc"><span class="tag am">conferir</span></td></tr>`:'');
   const f={};pg.forEach(a=>{const k=a[6].startsWith('crédito')?'Crédito':a[6]==='débito'?'Débito':'Pix';f[k]=(f[k]||0)+a[4]});if(ex)f.Pix=(f.Pix||0)+50;
   const tot=Object.values(f).reduce((s,v)=>s+v,0);
   document.getElementById('k-formas').innerHTML=['Crédito','Débito','Pix'].map(k=>`<div class="kpi"><small>${k}</small><b>${R(f[k]||0)}</b></div>`).join('')+`<div class="kpi"><small>Total recebido</small><b>${R(tot)}</b></div>`;
